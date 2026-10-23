@@ -1,0 +1,1285 @@
+{
+  "evaluation_protocol": "Leave-One-Family-Out (LOFO) Cross-Validation",
+  "labels": "Verified source-diff ground-truth (zero WL dilation, no rename noise)",
+  "ranking_evaluation": true,
+  "n_seeds": 5,
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "models": [
+    "B0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M1_shuffled"
+  ],
+  "families": [
+    "AES",
+    "PIC16F84",
+    "RS232",
+    "wb_conmax"
+  ],
+  "macro_summary": {
+    "B0": {
+      "macro_roc_auc": 0.6015,
+      "macro_pr_auc": 0.099,
+      "macro_recall_top_1%": 0.188,
+      "macro_recall_top_5%": 0.2046
+    },
+    "M1": {
+      "macro_roc_auc": 0.6875,
+      "macro_pr_auc": 0.0708,
+      "macro_recall_top_1%": 0.0741,
+      "macro_recall_top_5%": 0.1768
+    },
+    "M2": {
+      "macro_roc_auc": 0.6227,
+      "macro_pr_auc": 0.0769,
+      "macro_recall_top_1%": 0.0586,
+      "macro_recall_top_5%": 0.1408
+    },
+    "M3": {
+      "macro_roc_auc": 0.5873,
+      "macro_pr_auc": 0.0437,
+      "macro_recall_top_1%": 0.0865,
+      "macro_recall_top_5%": 0.1404
+    },
+    "M4": {
+      "macro_roc_auc": 0.6814,
+      "macro_pr_auc": 0.0851,
+      "macro_recall_top_1%": 0.0221,
+      "macro_recall_top_5%": 0.1141
+    },
+    "M5": {
+      "macro_roc_auc": 0.6996,
+      "macro_pr_auc": 0.0969,
+      "macro_recall_top_1%": 0.1317,
+      "macro_recall_top_5%": 0.2303
+    },
+    "M1_shuffled": {
+      "macro_roc_auc": 0.3949,
+      "macro_pr_auc": 0.0352,
+      "macro_recall_top_1%": 0.0251,
+      "macro_recall_top_5%": 0.0553
+    }
+  },
+  "delta_m1_vs_m2": {
+    "delta_roc_auc_macro": 0.0648,
+    "delta_pr_auc_macro": -0.0061
+  },
+  "family_results": {
+    "AES": {
+      "B0": {
+        "roc_auc": 0.7045,
+        "roc_auc_ci95": [
+          0.6492,
+          0.7539
+        ],
+        "pr_auc": 0.2496,
+        "pr_auc_ci95": [
+          0.1738,
+          0.32
+        ],
+        "recall_top_1%": 0.6602,
+        "recall_top_1%_ci95": [
+          0.5988,
+          0.7183
+        ],
+        "recall_top_5%": 0.6634,
+        "recall_top_5%_ci95": [
+          0.6008,
+          0.7218
+        ]
+      },
+      "M1": {
+        "roc_auc": 0.8357,
+        "roc_auc_ci95": [
+          0.8209,
+          0.8514
+        ],
+        "pr_auc": 0.0606,
+        "pr_auc_ci95": [
+          0.0439,
+          0.0793
+        ],
+        "recall_top_1%": 0.2239,
+        "recall_top_1%_ci95": [
+          0.142,
+          0.3211
+        ],
+        "recall_top_5%": 0.3614,
+        "recall_top_5%_ci95": [
+          0.2865,
+          0.4398
+        ]
+      },
+      "M2": {
+        "roc_auc": 0.6361,
+        "roc_auc_ci95": [
+          0.6017,
+          0.6732
+        ],
+        "pr_auc": 0.0576,
+        "pr_auc_ci95": [
+          0.0374,
+          0.079
+        ],
+        "recall_top_1%": 0.1043,
+        "recall_top_1%_ci95": [
+          0.0657,
+          0.1494
+        ],
+        "recall_top_5%": 0.1165,
+        "recall_top_5%_ci95": [
+          0.0777,
+          0.1634
+        ]
+      },
+      "M3": {
+        "roc_auc": 0.8462,
+        "roc_auc_ci95": [
+          0.8143,
+          0.8791
+        ],
+        "pr_auc": 0.023,
+        "pr_auc_ci95": [
+          0.0078,
+          0.0406
+        ],
+        "recall_top_1%": 0.3378,
+        "recall_top_1%_ci95": [
+          0.2361,
+          0.4518
+        ],
+        "recall_top_5%": 0.4111,
+        "recall_top_5%_ci95": [
+          0.2925,
+          0.5379
+        ]
+      },
+      "M4": {
+        "roc_auc": 0.6005,
+        "roc_auc_ci95": [
+          0.5543,
+          0.6487
+        ],
+        "pr_auc": 0.0074,
+        "pr_auc_ci95": [
+          0.0029,
+          0.0125
+        ],
+        "recall_top_1%": 0.0316,
+        "recall_top_1%_ci95": [
+          0.015,
+          0.0511
+        ],
+        "recall_top_5%": 0.2009,
+        "recall_top_5%_ci95": [
+          0.1219,
+          0.2919
+        ]
+      },
+      "M5": {
+        "roc_auc": 0.885,
+        "roc_auc_ci95": [
+          0.8629,
+          0.9081
+        ],
+        "pr_auc": 0.0635,
+        "pr_auc_ci95": [
+          0.042,
+          0.0872
+        ],
+        "recall_top_1%": 0.3782,
+        "recall_top_1%_ci95": [
+          0.2586,
+          0.5014
+        ],
+        "recall_top_5%": 0.5146,
+        "recall_top_5%_ci95": [
+          0.4065,
+          0.6287
+        ]
+      },
+      "M1_shuffled": {
+        "roc_auc": 0.4261,
+        "roc_auc_ci95": [
+          0.3671,
+          0.4885
+        ],
+        "pr_auc": 0.0013,
+        "pr_auc_ci95": [
+          0.0009,
+          0.0016
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0147,
+        "recall_top_5%_ci95": [
+          0.0078,
+          0.021
+        ]
+      },
+      "delta_roc_auc_m1_vs_m2": 0.1996,
+      "delta_pr_auc_m1_vs_m2": 0.003
+    },
+    "PIC16F84": {
+      "B0": {
+        "roc_auc": 0.5259,
+        "roc_auc_ci95": [
+          0.4924,
+          0.5426
+        ],
+        "pr_auc": 0.0303,
+        "pr_auc_ci95": [
+          0.0274,
+          0.0317
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "M1": {
+        "roc_auc": 0.7384,
+        "roc_auc_ci95": [
+          0.6289,
+          0.7952
+        ],
+        "pr_auc": 0.1352,
+        "pr_auc_ci95": [
+          0.0456,
+          0.266
+        ],
+        "recall_top_1%": 0.0723,
+        "recall_top_1%_ci95": [
+          0.0027,
+          0.2033
+        ],
+        "recall_top_5%": 0.2611,
+        "recall_top_5%_ci95": [
+          0.0734,
+          0.4489
+        ]
+      },
+      "M2": {
+        "roc_auc": 0.6667,
+        "roc_auc_ci95": [
+          0.6049,
+          0.7122
+        ],
+        "pr_auc": 0.0864,
+        "pr_auc_ci95": [
+          0.0399,
+          0.154
+        ],
+        "recall_top_1%": 0.0378,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.1134
+        ],
+        "recall_top_5%": 0.2067,
+        "recall_top_5%_ci95": [
+          0.0462,
+          0.4218
+        ]
+      },
+      "M3": {
+        "roc_auc": 0.7744,
+        "roc_auc_ci95": [
+          0.7284,
+          0.82
+        ],
+        "pr_auc": 0.0572,
+        "pr_auc_ci95": [
+          0.0445,
+          0.0699
+        ],
+        "recall_top_1%": 0.0027,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0082
+        ],
+        "recall_top_5%": 0.1186,
+        "recall_top_5%_ci95": [
+          0.0381,
+          0.1892
+        ]
+      },
+      "M4": {
+        "roc_auc": 0.8244,
+        "roc_auc_ci95": [
+          0.7692,
+          0.872
+        ],
+        "pr_auc": 0.0764,
+        "pr_auc_ci95": [
+          0.057,
+          0.0956
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0082,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.0163
+        ]
+      },
+      "M5": {
+        "roc_auc": 0.878,
+        "roc_auc_ci95": [
+          0.8214,
+          0.9091
+        ],
+        "pr_auc": 0.2054,
+        "pr_auc_ci95": [
+          0.0862,
+          0.3611
+        ],
+        "recall_top_1%": 0.1245,
+        "recall_top_1%_ci95": [
+          0.0244,
+          0.2512
+        ],
+        "recall_top_5%": 0.3235,
+        "recall_top_5%_ci95": [
+          0.1114,
+          0.4788
+        ]
+      },
+      "M1_shuffled": {
+        "roc_auc": 0.4278,
+        "roc_auc_ci95": [
+          0.3759,
+          0.4748
+        ],
+        "pr_auc": 0.0244,
+        "pr_auc_ci95": [
+          0.0218,
+          0.0269
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0027,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.0082
+        ]
+      },
+      "delta_roc_auc_m1_vs_m2": 0.0717,
+      "delta_pr_auc_m1_vs_m2": 0.0488
+    },
+    "RS232": {
+      "B0": {
+        "roc_auc": 0.5164,
+        "roc_auc_ci95": [
+          0.4878,
+          0.5537
+        ],
+        "pr_auc": 0.1106,
+        "pr_auc_ci95": [
+          0.0503,
+          0.1925
+        ],
+        "recall_top_1%": 0.0134,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0327
+        ],
+        "recall_top_5%": 0.062,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.146
+        ]
+      },
+      "M1": {
+        "roc_auc": 0.5707,
+        "roc_auc_ci95": [
+          0.5344,
+          0.6095
+        ],
+        "pr_auc": 0.0843,
+        "pr_auc_ci95": [
+          0.0626,
+          0.1165
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0486,
+        "recall_top_5%_ci95": [
+          0.0232,
+          0.0759
+        ]
+      },
+      "M2": {
+        "roc_auc": 0.6374,
+        "roc_auc_ci95": [
+          0.5967,
+          0.6866
+        ],
+        "pr_auc": 0.1437,
+        "pr_auc_ci95": [
+          0.108,
+          0.1908
+        ],
+        "recall_top_1%": 0.0297,
+        "recall_top_1%_ci95": [
+          0.0126,
+          0.0499
+        ],
+        "recall_top_5%": 0.1728,
+        "recall_top_5%_ci95": [
+          0.1324,
+          0.2256
+        ]
+      },
+      "M3": {
+        "roc_auc": 0.6425,
+        "roc_auc_ci95": [
+          0.5931,
+          0.6915
+        ],
+        "pr_auc": 0.0932,
+        "pr_auc_ci95": [
+          0.0642,
+          0.1301
+        ],
+        "recall_top_1%": 0.0055,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0146
+        ],
+        "recall_top_5%": 0.0318,
+        "recall_top_5%_ci95": [
+          0.0119,
+          0.0528
+        ]
+      },
+      "M4": {
+        "roc_auc": 0.6901,
+        "roc_auc_ci95": [
+          0.6282,
+          0.7588
+        ],
+        "pr_auc": 0.25,
+        "pr_auc_ci95": [
+          0.1457,
+          0.3773
+        ],
+        "recall_top_1%": 0.0569,
+        "recall_top_1%_ci95": [
+          0.0266,
+          0.092
+        ],
+        "recall_top_5%": 0.2378,
+        "recall_top_5%_ci95": [
+          0.1853,
+          0.2912
+        ]
+      },
+      "M5": {
+        "roc_auc": 0.631,
+        "roc_auc_ci95": [
+          0.5759,
+          0.6865
+        ],
+        "pr_auc": 0.117,
+        "pr_auc_ci95": [
+          0.071,
+          0.1889
+        ],
+        "recall_top_1%": 0.0242,
+        "recall_top_1%_ci95": [
+          0.0096,
+          0.0429
+        ],
+        "recall_top_5%": 0.0761,
+        "recall_top_5%_ci95": [
+          0.04,
+          0.1231
+        ]
+      },
+      "M1_shuffled": {
+        "roc_auc": 0.5123,
+        "roc_auc_ci95": [
+          0.4615,
+          0.5626
+        ],
+        "pr_auc": 0.1089,
+        "pr_auc_ci95": [
+          0.0725,
+          0.1498
+        ],
+        "recall_top_1%": 0.033,
+        "recall_top_1%_ci95": [
+          0.0127,
+          0.0542
+        ],
+        "recall_top_5%": 0.0671,
+        "recall_top_5%_ci95": [
+          0.0409,
+          0.0919
+        ]
+      },
+      "delta_roc_auc_m1_vs_m2": -0.0667,
+      "delta_pr_auc_m1_vs_m2": -0.0594
+    },
+    "wb_conmax": {
+      "B0": {
+        "roc_auc": 0.6593,
+        "roc_auc_ci95": [
+          0.6013,
+          0.7173
+        ],
+        "pr_auc": 0.0057,
+        "pr_auc_ci95": [
+          0.0024,
+          0.009
+        ],
+        "recall_top_1%": 0.0785,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.1571
+        ],
+        "recall_top_5%": 0.0929,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.1857
+        ]
+      },
+      "M1": {
+        "roc_auc": 0.6053,
+        "roc_auc_ci95": [
+          0.4823,
+          0.7283
+        ],
+        "pr_auc": 0.0033,
+        "pr_auc_ci95": [
+          0.0022,
+          0.0045
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.036,
+        "recall_top_5%_ci95": [
+          0.0095,
+          0.0625
+        ]
+      },
+      "M2": {
+        "roc_auc": 0.5505,
+        "roc_auc_ci95": [
+          0.4769,
+          0.6242
+        ],
+        "pr_auc": 0.02,
+        "pr_auc_ci95": [
+          0.0033,
+          0.0368
+        ],
+        "recall_top_1%": 0.0625,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.125
+        ],
+        "recall_top_5%": 0.0673,
+        "recall_top_5%_ci95": [
+          0.0095,
+          0.125
+        ]
+      },
+      "M3": {
+        "roc_auc": 0.0861,
+        "roc_auc_ci95": [
+          0.0706,
+          0.1015
+        ],
+        "pr_auc": 0.0016,
+        "pr_auc_ci95": [
+          0.0009,
+          0.0023
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "M4": {
+        "roc_auc": 0.6106,
+        "roc_auc_ci95": [
+          0.3999,
+          0.8212
+        ],
+        "pr_auc": 0.0067,
+        "pr_auc_ci95": [
+          0.0012,
+          0.0122
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0095,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.019
+        ]
+      },
+      "M5": {
+        "roc_auc": 0.4042,
+        "roc_auc_ci95": [
+          0.3303,
+          0.4781
+        ],
+        "pr_auc": 0.0018,
+        "pr_auc_ci95": [
+          0.001,
+          0.0026
+        ],
+        "recall_top_1%": 0.0,
+        "recall_top_1%_ci95": [
+          0.0,
+          0.0
+        ],
+        "recall_top_5%": 0.0072,
+        "recall_top_5%_ci95": [
+          0.0,
+          0.0143
+        ]
+      },
+      "M1_shuffled": {
+        "roc_auc": 0.2135,
+        "roc_auc_ci95": [
+          0.0602,
+          0.3669
+        ],
+        "pr_auc": 0.0064,
+        "pr_auc_ci95": [
+          0.0061,
+          0.0067
+        ],
+        "recall_top_1%": 0.0673,
+        "recall_top_1%_ci95": [
+          0.0095,
+          0.125
+        ],
+        "recall_top_5%": 0.1369,
+        "recall_top_5%_ci95": [
+          0.0238,
+          0.25
+        ]
+      },
+      "delta_roc_auc_m1_vs_m2": 0.0548,
+      "delta_pr_auc_m1_vs_m2": -0.0167
+    }
+  },
+  "benchmark_metrics_m1": {
+    "AES-T100": {
+      "roc_auc": 0.8228,
+      "pr_auc": 0.0144,
+      "norm_trojan_rank": 0.8224,
+      "recall_top_0.5%": 0.0166,
+      "recall_top_1.0%": 0.0166,
+      "recall_top_2.0%": 0.3478,
+      "recall_top_5.0%": 0.3561,
+      "recall_top_10.0%": 0.3561,
+      "n_total": 368053,
+      "n_pos": 483,
+      "benchmark": "AES-T100"
+    },
+    "AES-T1000": {
+      "roc_auc": 0.8119,
+      "pr_auc": 0.0127,
+      "norm_trojan_rank": 0.8115,
+      "recall_top_0.5%": 0.0258,
+      "recall_top_1.0%": 0.0258,
+      "recall_top_2.0%": 0.0258,
+      "recall_top_5.0%": 0.3472,
+      "recall_top_10.0%": 0.3631,
+      "n_total": 368074,
+      "n_pos": 504,
+      "benchmark": "AES-T1000"
+    },
+    "AES-T1100": {
+      "roc_auc": 0.8232,
+      "pr_auc": 0.0684,
+      "norm_trojan_rank": 0.8227,
+      "recall_top_0.5%": 0.0967,
+      "recall_top_1.0%": 0.0984,
+      "recall_top_2.0%": 0.1019,
+      "recall_top_5.0%": 0.3849,
+      "recall_top_10.0%": 0.3989,
+      "n_total": 368139,
+      "n_pos": 569,
+      "benchmark": "AES-T1100"
+    },
+    "AES-T1200": {
+      "roc_auc": 0.817,
+      "pr_auc": 0.0137,
+      "norm_trojan_rank": 0.8165,
+      "recall_top_0.5%": 0.0176,
+      "recall_top_1.0%": 0.0196,
+      "recall_top_2.0%": 0.0216,
+      "recall_top_5.0%": 0.3431,
+      "recall_top_10.0%": 0.3549,
+      "n_total": 368080,
+      "n_pos": 510,
+      "benchmark": "AES-T1200"
+    },
+    "AES-T1300": {
+      "roc_auc": 0.8332,
+      "pr_auc": 0.1286,
+      "norm_trojan_rank": 0.8326,
+      "recall_top_0.5%": 0.3275,
+      "recall_top_1.0%": 0.3392,
+      "recall_top_2.0%": 0.5022,
+      "recall_top_5.0%": 0.5095,
+      "recall_top_10.0%": 0.5125,
+      "n_total": 368251,
+      "n_pos": 681,
+      "benchmark": "AES-T1300"
+    },
+    "AES-T1400": {
+      "roc_auc": 0.8076,
+      "pr_auc": 0.1076,
+      "norm_trojan_rank": 0.807,
+      "recall_top_0.5%": 0.143,
+      "recall_top_1.0%": 0.143,
+      "recall_top_2.0%": 0.1444,
+      "recall_top_5.0%": 0.3583,
+      "recall_top_10.0%": 0.4011,
+      "n_total": 368318,
+      "n_pos": 748,
+      "benchmark": "AES-T1400"
+    },
+    "AES-T1500": {
+      "roc_auc": 0.8274,
+      "pr_auc": 0.1741,
+      "norm_trojan_rank": 0.8268,
+      "recall_top_0.5%": 0.312,
+      "recall_top_1.0%": 0.4717,
+      "recall_top_2.0%": 0.5007,
+      "recall_top_5.0%": 0.5051,
+      "recall_top_10.0%": 0.508,
+      "n_total": 368259,
+      "n_pos": 689,
+      "benchmark": "AES-T1500"
+    },
+    "AES-T1800": {
+      "roc_auc": 0.8474,
+      "pr_auc": 0.0252,
+      "norm_trojan_rank": 0.8471,
+      "recall_top_0.5%": 0.04,
+      "recall_top_1.0%": 0.04,
+      "recall_top_2.0%": 0.04,
+      "recall_top_5.0%": 0.0444,
+      "recall_top_10.0%": 0.0533,
+      "n_total": 367795,
+      "n_pos": 225,
+      "benchmark": "AES-T1800"
+    },
+    "AES-T1900": {
+      "roc_auc": 0.8273,
+      "pr_auc": 0.0295,
+      "norm_trojan_rank": 0.8271,
+      "recall_top_0.5%": 0.0345,
+      "recall_top_1.0%": 0.0388,
+      "recall_top_2.0%": 0.0474,
+      "recall_top_5.0%": 0.0474,
+      "recall_top_10.0%": 0.0517,
+      "n_total": 367802,
+      "n_pos": 232,
+      "benchmark": "AES-T1900"
+    },
+    "AES-T200": {
+      "roc_auc": 0.8271,
+      "pr_auc": 0.0124,
+      "norm_trojan_rank": 0.8267,
+      "recall_top_0.5%": 0.0144,
+      "recall_top_1.0%": 0.0164,
+      "recall_top_2.0%": 0.345,
+      "recall_top_5.0%": 0.3532,
+      "recall_top_10.0%": 0.3532,
+      "n_total": 368057,
+      "n_pos": 487,
+      "benchmark": "AES-T200"
+    },
+    "AES-T2000": {
+      "roc_auc": 0.8506,
+      "pr_auc": 0.1165,
+      "norm_trojan_rank": 0.8503,
+      "recall_top_0.5%": 0.1688,
+      "recall_top_1.0%": 0.1688,
+      "recall_top_2.0%": 0.1719,
+      "recall_top_5.0%": 0.1969,
+      "recall_top_10.0%": 0.2156,
+      "n_total": 367890,
+      "n_pos": 320,
+      "benchmark": "AES-T2000"
+    },
+    "AES-T2100": {
+      "roc_auc": 0.8207,
+      "pr_auc": 0.0182,
+      "norm_trojan_rank": 0.8204,
+      "recall_top_0.5%": 0.0577,
+      "recall_top_1.0%": 0.0577,
+      "recall_top_2.0%": 0.0769,
+      "recall_top_5.0%": 0.0885,
+      "recall_top_10.0%": 0.0885,
+      "n_total": 367830,
+      "n_pos": 260,
+      "benchmark": "AES-T2100"
+    },
+    "AES-T2300": {
+      "roc_auc": 0.9062,
+      "pr_auc": 0.057,
+      "norm_trojan_rank": 0.9062,
+      "recall_top_0.5%": 0.5833,
+      "recall_top_1.0%": 0.5833,
+      "recall_top_2.0%": 0.5833,
+      "recall_top_5.0%": 0.5833,
+      "recall_top_10.0%": 0.8333,
+      "n_total": 367586,
+      "n_pos": 12,
+      "benchmark": "AES-T2300"
+    },
+    "AES-T2400": {
+      "roc_auc": 0.9012,
+      "pr_auc": 0.038,
+      "norm_trojan_rank": 0.9012,
+      "recall_top_0.5%": 0.5833,
+      "recall_top_1.0%": 0.5833,
+      "recall_top_2.0%": 0.5833,
+      "recall_top_5.0%": 0.5833,
+      "recall_top_10.0%": 0.75,
+      "n_total": 367586,
+      "n_pos": 12,
+      "benchmark": "AES-T2400"
+    },
+    "AES-T2500": {
+      "roc_auc": 0.8182,
+      "pr_auc": 0.0359,
+      "norm_trojan_rank": 0.8182,
+      "recall_top_0.5%": 0.4444,
+      "recall_top_1.0%": 0.4444,
+      "recall_top_2.0%": 0.4444,
+      "recall_top_5.0%": 0.4444,
+      "recall_top_10.0%": 0.6667,
+      "n_total": 367592,
+      "n_pos": 9,
+      "benchmark": "AES-T2500"
+    },
+    "AES-T2600": {
+      "roc_auc": 0.865,
+      "pr_auc": 0.1042,
+      "norm_trojan_rank": 0.865,
+      "recall_top_0.5%": 0.4444,
+      "recall_top_1.0%": 0.4444,
+      "recall_top_2.0%": 0.5556,
+      "recall_top_5.0%": 0.5556,
+      "recall_top_10.0%": 0.6111,
+      "n_total": 367601,
+      "n_pos": 18,
+      "benchmark": "AES-T2600"
+    },
+    "AES-T2700": {
+      "roc_auc": 0.8892,
+      "pr_auc": 0.0739,
+      "norm_trojan_rank": 0.8891,
+      "recall_top_0.5%": 0.6667,
+      "recall_top_1.0%": 0.6667,
+      "recall_top_2.0%": 0.6667,
+      "recall_top_5.0%": 0.6667,
+      "recall_top_10.0%": 0.7619,
+      "n_total": 367610,
+      "n_pos": 21,
+      "benchmark": "AES-T2700"
+    },
+    "AES-T2800": {
+      "roc_auc": 0.9286,
+      "pr_auc": 0.0885,
+      "norm_trojan_rank": 0.9286,
+      "recall_top_0.5%": 0.5556,
+      "recall_top_1.0%": 0.5556,
+      "recall_top_2.0%": 0.7037,
+      "recall_top_5.0%": 0.7037,
+      "recall_top_10.0%": 0.8148,
+      "n_total": 367619,
+      "n_pos": 27,
+      "benchmark": "AES-T2800"
+    },
+    "AES-T300": {
+      "roc_auc": 0.8195,
+      "pr_auc": 0.0825,
+      "norm_trojan_rank": 0.8189,
+      "recall_top_0.5%": 0.2894,
+      "recall_top_1.0%": 0.3015,
+      "recall_top_2.0%": 0.3076,
+      "recall_top_5.0%": 0.4894,
+      "recall_top_10.0%": 0.503,
+      "n_total": 368230,
+      "n_pos": 660,
+      "benchmark": "AES-T300"
+    },
+    "AES-T500": {
+      "roc_auc": 0.8578,
+      "pr_auc": 0.1378,
+      "norm_trojan_rank": 0.8575,
+      "recall_top_0.5%": 0.1644,
+      "recall_top_1.0%": 0.1644,
+      "recall_top_2.0%": 0.1678,
+      "recall_top_5.0%": 0.1781,
+      "recall_top_10.0%": 0.2055,
+      "n_total": 367862,
+      "n_pos": 292,
+      "benchmark": "AES-T500"
+    },
+    "AES-T600": {
+      "roc_auc": 0.8187,
+      "pr_auc": 0.0335,
+      "norm_trojan_rank": 0.8184,
+      "recall_top_0.5%": 0.0788,
+      "recall_top_1.0%": 0.0925,
+      "recall_top_2.0%": 0.0959,
+      "recall_top_5.0%": 0.1336,
+      "recall_top_10.0%": 0.1507,
+      "n_total": 367862,
+      "n_pos": 292,
+      "benchmark": "AES-T600"
+    },
+    "AES-T700": {
+      "roc_auc": 0.7783,
+      "pr_auc": 0.0142,
+      "norm_trojan_rank": 0.7777,
+      "recall_top_0.5%": 0.0144,
+      "recall_top_1.0%": 0.0172,
+      "recall_top_2.0%": 0.2514,
+      "recall_top_5.0%": 0.2629,
+      "recall_top_10.0%": 0.3218,
+      "n_total": 368266,
+      "n_pos": 696,
+      "benchmark": "AES-T700"
+    },
+    "AES-T800": {
+      "roc_auc": 0.7858,
+      "pr_auc": 0.0532,
+      "norm_trojan_rank": 0.7852,
+      "recall_top_0.5%": 0.0721,
+      "recall_top_1.0%": 0.0721,
+      "recall_top_2.0%": 0.0747,
+      "recall_top_5.0%": 0.2883,
+      "recall_top_10.0%": 0.3014,
+      "n_total": 368333,
+      "n_pos": 763,
+      "benchmark": "AES-T800"
+    },
+    "AES-T900": {
+      "roc_auc": 0.7722,
+      "pr_auc": 0.0136,
+      "norm_trojan_rank": 0.7717,
+      "recall_top_0.5%": 0.0128,
+      "recall_top_1.0%": 0.0128,
+      "recall_top_2.0%": 0.0213,
+      "recall_top_5.0%": 0.2486,
+      "recall_top_10.0%": 0.2628,
+      "n_total": 368274,
+      "n_pos": 704,
+      "benchmark": "AES-T900"
+    },
+    "PIC16F84-T100": {
+      "roc_auc": 0.7966,
+      "pr_auc": 0.3234,
+      "norm_trojan_rank": 0.7893,
+      "recall_top_0.5%": 0.1279,
+      "recall_top_1.0%": 0.2674,
+      "recall_top_2.0%": 0.3721,
+      "recall_top_5.0%": 0.5116,
+      "recall_top_10.0%": 0.5116,
+      "n_total": 3446,
+      "n_pos": 86,
+      "benchmark": "PIC16F84-T100"
+    },
+    "PIC16F84-T200": {
+      "roc_auc": 0.5749,
+      "pr_auc": 0.0295,
+      "norm_trojan_rank": 0.5729,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0109,
+      "recall_top_10.0%": 0.0217,
+      "n_total": 3449,
+      "n_pos": 92,
+      "benchmark": "PIC16F84-T200"
+    },
+    "PIC16F84-T300": {
+      "roc_auc": 0.791,
+      "pr_auc": 0.094,
+      "norm_trojan_rank": 0.7833,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0109,
+      "recall_top_2.0%": 0.0652,
+      "recall_top_5.0%": 0.2609,
+      "recall_top_10.0%": 0.5109,
+      "n_total": 3450,
+      "n_pos": 92,
+      "benchmark": "PIC16F84-T300"
+    },
+    "PIC16F84-T400": {
+      "roc_auc": 0.7911,
+      "pr_auc": 0.0939,
+      "norm_trojan_rank": 0.7834,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0109,
+      "recall_top_2.0%": 0.0652,
+      "recall_top_5.0%": 0.2609,
+      "recall_top_10.0%": 0.5109,
+      "n_total": 3450,
+      "n_pos": 92,
+      "benchmark": "PIC16F84-T400"
+    },
+    "RS232-T100": {
+      "roc_auc": 0.6829,
+      "pr_auc": 0.2528,
+      "norm_trojan_rank": 0.6593,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0619,
+      "recall_top_10.0%": 0.268,
+      "n_total": 743,
+      "n_pos": 97,
+      "benchmark": "RS232-T100"
+    },
+    "RS232-T200": {
+      "roc_auc": 0.594,
+      "pr_auc": 0.1223,
+      "norm_trojan_rank": 0.5843,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0,
+      "recall_top_10.0%": 0.0526,
+      "n_total": 731,
+      "n_pos": 76,
+      "benchmark": "RS232-T200"
+    },
+    "RS232-T2100": {
+      "roc_auc": 0.5973,
+      "pr_auc": 0.0713,
+      "norm_trojan_rank": 0.5933,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.1429,
+      "recall_top_10.0%": 0.25,
+      "n_total": 674,
+      "n_pos": 28,
+      "benchmark": "RS232-T2100"
+    },
+    "RS232-T2200": {
+      "roc_auc": 0.5684,
+      "pr_auc": 0.0617,
+      "norm_trojan_rank": 0.5659,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0741,
+      "recall_top_10.0%": 0.1481,
+      "n_total": 673,
+      "n_pos": 27,
+      "benchmark": "RS232-T2200"
+    },
+    "RS232-T2300": {
+      "roc_auc": 0.5778,
+      "pr_auc": 0.0682,
+      "norm_trojan_rank": 0.5749,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0645,
+      "recall_top_10.0%": 0.1935,
+      "n_total": 676,
+      "n_pos": 31,
+      "benchmark": "RS232-T2300"
+    },
+    "RS232-T2400": {
+      "roc_auc": 0.5525,
+      "pr_auc": 0.1052,
+      "norm_trojan_rank": 0.5483,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.1346,
+      "recall_top_10.0%": 0.2308,
+      "n_total": 700,
+      "n_pos": 52,
+      "benchmark": "RS232-T2400"
+    },
+    "RS232-T300": {
+      "roc_auc": 0.5308,
+      "pr_auc": 0.033,
+      "norm_trojan_rank": 0.5299,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0,
+      "recall_top_10.0%": 0.0952,
+      "n_total": 671,
+      "n_pos": 21,
+      "benchmark": "RS232-T300"
+    },
+    "RS232-T400": {
+      "roc_auc": 0.7301,
+      "pr_auc": 0.0566,
+      "norm_trojan_rank": 0.725,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.125,
+      "recall_top_10.0%": 0.25,
+      "n_total": 675,
+      "n_pos": 16,
+      "benchmark": "RS232-T400"
+    },
+    "RS232-T500": {
+      "roc_auc": 0.5178,
+      "pr_auc": 0.0311,
+      "norm_trojan_rank": 0.5173,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0,
+      "recall_top_10.0%": 0.0,
+      "n_total": 683,
+      "n_pos": 21,
+      "benchmark": "RS232-T500"
+    },
+    "RS232-T600": {
+      "roc_auc": 0.5304,
+      "pr_auc": 0.0624,
+      "norm_trojan_rank": 0.5285,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0233,
+      "recall_top_10.0%": 0.0465,
+      "n_total": 705,
+      "n_pos": 43,
+      "benchmark": "RS232-T600"
+    },
+    "RS232-T700": {
+      "roc_auc": 0.5402,
+      "pr_auc": 0.0696,
+      "norm_trojan_rank": 0.5376,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0,
+      "recall_top_10.0%": 0.0213,
+      "n_total": 705,
+      "n_pos": 47,
+      "benchmark": "RS232-T700"
+    },
+    "RS232-T800": {
+      "roc_auc": 0.4098,
+      "pr_auc": 0.1004,
+      "norm_trojan_rank": 0.4207,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0111,
+      "recall_top_10.0%": 0.0667,
+      "n_total": 739,
+      "n_pos": 90,
+      "benchmark": "RS232-T800"
+    },
+    "RS232-T900": {
+      "roc_auc": 0.579,
+      "pr_auc": 0.073,
+      "norm_trojan_rank": 0.5742,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0217,
+      "recall_top_10.0%": 0.0217,
+      "n_total": 726,
+      "n_pos": 46,
+      "benchmark": "RS232-T900"
+    },
+    "RS232-T901": {
+      "roc_auc": 0.5789,
+      "pr_auc": 0.0726,
+      "norm_trojan_rank": 0.574,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0217,
+      "recall_top_10.0%": 0.0217,
+      "n_total": 726,
+      "n_pos": 46,
+      "benchmark": "RS232-T901"
+    },
+    "wb_conmax-T200": {
+      "roc_auc": 0.4823,
+      "pr_auc": 0.0045,
+      "norm_trojan_rank": 0.4823,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0095,
+      "recall_top_10.0%": 0.2238,
+      "n_total": 59890,
+      "n_pos": 210,
+      "benchmark": "wb_conmax-T200"
+    },
+    "wb_conmax-T300": {
+      "roc_auc": 0.7283,
+      "pr_auc": 0.0022,
+      "norm_trojan_rank": 0.7281,
+      "recall_top_0.5%": 0.0,
+      "recall_top_1.0%": 0.0,
+      "recall_top_2.0%": 0.0,
+      "recall_top_5.0%": 0.0625,
+      "recall_top_10.0%": 0.1719,
+      "n_total": 59981,
+      "n_pos": 64,
+      "benchmark": "wb_conmax-T300"
+    }
+  },
+  "runtime_seconds": 613.9
+}

@@ -37,3 +37,10 @@
 - Implemented scripts/scan.py CLI supporting --target, --top, --format (text/json), --threshold. Smoke tested on trojan_trigger.v (14/14 trojan nodes flagged, exit code 1).
 - Authored docs/PIPELINE_SUMMARY.md (headline metrics, biggest win, biggest fail, GNN vs trees analysis, next steps).
 - Pipeline complete end-to-end with all deliverables verified and committed.
+
+## Phase 6 — Label Audit & LOFO V2 (Ground-Truth & Ranking) ✅
+- Audited labels: resolved WL-3 3-hop dilation, Pyverilog `_rn` counter shifts, and AES `top.AES.` wrapper prefix mismatch.
+- Ground-truth baserates normalized: AES 0.104%, PIC 2.624%, RS232 6.523%, wb_conmax 0.229% (0 designs >13% positives).
+- LOFO V2 evaluation (5 seeds, B=1000 design bootstrap CI): M1 macro ROC-AUC = 0.6875, M5 ensemble = 0.6996, M1_shuffled = 0.3949.
+- Control ablation: Delta Macro ROC-AUC (M1 - M2) = +0.0648 (+0.1996 AES, +0.0717 PIC, +0.0548 wb_conmax, -0.0667 RS232).
+- Practical inspection ranking: Top-5% node inspection retrieves 51.46% (AES) and 32.35% (PIC16F84) of all trojans with M5.
