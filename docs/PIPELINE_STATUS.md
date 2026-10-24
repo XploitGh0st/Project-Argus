@@ -1,6 +1,16 @@
 # Pipeline Status
 
-## Phase 0 — Verify ✅
+<!-- CACHE PATHS -->
+<!-- Digraphs: .cache/digraphs/ -->
+<!-- Labels:    .cache/labels/ -->
+<!-- Features:  .cache/features/ -->
+
+## Phase 0 (Improvement) — Orientation & Verification ✅
+- Git commit: `d0b9a517c79687084b958a7226ebe8c628e2ec01`, recorded in `results/RUN_META.json`.
+- Cached paths: `.cache/digraphs/`, `.cache/labels/`, `.cache/features/`.
+- Exclusions: 4 designs (AES-T400, T1600, T1700 [Bind dest empty], memctrl-T100 [DFEvalValue, no clean]) documented in `results/exclusions.json`.
+- AES elaboration documented in `docs/GRAPH_BUILD_NOTES.md` (full SBox elaboration, flat case patch >32, no blackboxing).
+
 - Branch: version1-trojan-pipeline
 - Modules found: verilog_ast_parser, ast_to_cfg, ast_to_dfg, dependency_digraph, argus_ml, argus_controller
 - merge.py fixed: generic control_dep logic (was FSM-only). trojan_trigger.v now gives 3 control_dep edges (spec said 4; decision: 3 is correct — trojan_active is a wire traced through, not a root)

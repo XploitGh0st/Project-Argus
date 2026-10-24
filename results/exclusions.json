@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AES-T400",
+    "family": "AES",
+    "language": "Verilog",
+    "variant": "infected",
+    "stage": "parsed",
+    "error": "Bind dest is empty",
+    "reason": "Pyverilog Dataflow BindVisitor failed with 'Bind dest is empty' on elaborated instance binding."
+  },
+  {
+    "id": "AES-T1600",
+    "family": "AES",
+    "language": "Verilog",
+    "variant": "infected",
+    "stage": "parsed",
+    "error": "Bind dest is empty",
+    "reason": "Pyverilog Dataflow BindVisitor failed with 'Bind dest is empty' on elaborated instance binding."
+  },
+  {
+    "id": "AES-T1700",
+    "family": "AES",
+    "language": "Verilog",
+    "variant": "infected",
+    "stage": "parsed",
+    "error": "Bind dest is empty",
+    "reason": "Pyverilog Dataflow BindVisitor failed with 'Bind dest is empty' on elaborated instance binding."
+  },
+  {
+    "id": "memctrl-T100",
+    "family": "memctrl",
+    "language": "Verilog",
+    "variant": "infected",
+    "stage": "parsed",
+    "error": "Can not infer the value from non DFEvalValue object",
+    "reason": "Pyverilog Dataflow evaluation failed on complex macro expressions ('Can not infer the value from non DFEvalValue object') and TrustHub provides no TjFree clean baseline."
+  }
+]
