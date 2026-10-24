@@ -11,6 +11,14 @@
 - Exclusions: 4 designs (AES-T400, T1600, T1700 [Bind dest empty], memctrl-T100 [DFEvalValue, no clean]) documented in `results/exclusions.json`.
 - AES elaboration documented in `docs/GRAPH_BUILD_NOTES.md` (full SBox elaboration, flat case patch >32, no blackboxing).
 
+## Phase 1 (Improvement) — Label Integrity & Control Baselines ✅
+- Prefix match clean-to-infected: 100.0% across 44 usable pairs (AES, PIC16F84, RS232, wb_conmax).
+- External spreadsheet validation: 100.0% trojan token recall against ground-truth labels (`results/label_checks.json`).
+- Shuffle control: Mean ROC-AUC = 0.5060 across 4 families (AES: 0.5673±0.174, PIC: 0.4851±0.105, RS232: 0.5003±0.074, wb_conmax: 0.4713±0.150).
+- Baselines evaluated: Random (ROC 0.50), Out-Degree, B0_rarity, T3 depth-3 tree (`results/controls.json`).
+- Single-feature analysis: top 10 features per family recorded; rarity and ctrl out-degree lead PIC/wb_conmax.
+
+
 - Branch: version1-trojan-pipeline
 - Modules found: verilog_ast_parser, ast_to_cfg, ast_to_dfg, dependency_digraph, argus_ml, argus_controller
 - merge.py fixed: generic control_dep logic (was FSM-only). trojan_trigger.v now gives 3 control_dep edges (spec said 4; decision: 3 is correct — trojan_active is a wire traced through, not a root)

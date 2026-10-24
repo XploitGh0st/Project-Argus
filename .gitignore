@@ -43,3 +43,9 @@ TrustHub - Dataset/
 
 # Pipeline cache
 .cache/
+
+# External benchmarks / spreadsheets
+benchmarks/external/
+ProjectArgusDemo.pyproj
+demo_presentation.py
+

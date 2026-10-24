@@ -1,0 +1,491 @@
+{
+  "AES": {
+    "benchmarks_checked": 18,
+    "tokens_total": 17,
+    "tokens_hit": 17,
+    "recall": 1.0,
+    "benchmarks": [
+      {
+        "benchmark": "AES-T100",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "lfsr",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Trojan.lfsr.clk",
+              "top.Trojan.lfsr.d0",
+              "top.Trojan.lfsr.lfsr"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1000",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1100",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1200",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1300",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1400",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1500",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1800",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T1900",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T200",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "lfsr",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Trojan.lfsr.clk",
+              "top.Trojan.lfsr.d0",
+              "top.Trojan.lfsr.data"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T2000",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T2100",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T300",
+        "trojan_tokens_total": 0,
+        "trojan_tokens_hit": 0,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": []
+      },
+      {
+        "benchmark": "AES-T500",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T600",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T700",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T800",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "AES-T900",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Tj_Trig",
+            "labeled_positive": true,
+            "node_ids": [
+              "top.Tj_Trig",
+              "top.Trigger.Tj_Trig",
+              "top.Trojan.Tj_Trig"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "RS232": {
+    "benchmarks_checked": 10,
+    "tokens_total": 6,
+    "tokens_hit": 6,
+    "recall": 1.0,
+    "benchmarks": [
+      {
+        "benchmark": "RS232-T100",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "ena",
+            "labeled_positive": true,
+            "node_ids": [
+              "uart.iRECEIVER.ena"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "RS232-T200",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "ena",
+            "labeled_positive": true,
+            "node_ids": [
+              "uart.iRECEIVER.ena"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "RS232-T300",
+        "trojan_tokens_total": 0,
+        "trojan_tokens_hit": 0,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": []
+      },
+      {
+        "benchmark": "RS232-T400",
+        "trojan_tokens_total": 0,
+        "trojan_tokens_hit": 0,
+        "recall": 1.0,
+        "host_tokens": [
+          "rec_dataH_rec",
+          "xmit_dataH"
+        ],
+        "details": []
+      },
+      {
+        "benchmark": "RS232-T500",
+        "trojan_tokens_total": 0,
+        "trojan_tokens_hit": 0,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": []
+      },
+      {
+        "benchmark": "RS232-T600",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "DataSend_ena",
+            "labeled_positive": true,
+            "node_ids": [
+              "uart.iXMIT.DataSend_ena"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "RS232-T700",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "DataSend_ena",
+            "labeled_positive": true,
+            "node_ids": [
+              "uart.iXMIT.DataSend_ena"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "RS232-T800",
+        "trojan_tokens_total": 0,
+        "trojan_tokens_hit": 0,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": []
+      },
+      {
+        "benchmark": "RS232-T900",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "DataSend_ena",
+            "labeled_positive": true,
+            "node_ids": [
+              "uart.iXMIT.DataSend_ena"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "RS232-T901",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "DataSend_ena",
+            "labeled_positive": true,
+            "node_ids": [
+              "uart.iXMIT.DataSend_ena"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "wb_conmax": {
+    "benchmarks_checked": 2,
+    "tokens_total": 1,
+    "tokens_hit": 1,
+    "recall": 1.0,
+    "benchmarks": [
+      {
+        "benchmark": "wb_conmax-T200",
+        "trojan_tokens_total": 1,
+        "trojan_tokens_hit": 1,
+        "recall": 1.0,
+        "host_tokens": [],
+        "details": [
+          {
+            "token": "Trojanstate",
+            "labeled_positive": true,
+            "node_ids": [
+              "wb_conmax_top.Trojanstate"
+            ]
+          }
+        ]
+      },
+      {
+        "benchmark": "wb_conmax-T300",
+        "trojan_tokens_total": 0,
+        "trojan_tokens_hit": 0,
+        "recall": 1.0,
+        "host_tokens": [
+          "slv_sel"
+        ],
+        "details": []
+      }
+    ]
+  }
+}
