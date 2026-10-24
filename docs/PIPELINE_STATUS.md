@@ -18,6 +18,14 @@
 - Baselines evaluated: Random (ROC 0.50), Out-Degree, B0_rarity, T3 depth-3 tree (`results/controls.json`).
 - Single-feature analysis: top 10 features per family recorded; rarity and ctrl out-degree lead PIC/wb_conmax.
 
+## Phase 2 (Improvement) — Method Enhancements & Feature Expansion ✅
+- Extracted 13 NEW guard/control-derived features in `modules/argus_ml/src/argus_ml/nodefeat_ctrl.py`.
+- Features cached in `.cache/features_ctrl/<bid>/features.npz`: 0 NaNs across all 8,974,462 nodes in 44 designs.
+- Column counts verified: V_ctrl = 75 features (62 baseline + 13 new guard features), V_noctrl = 56 features (all 6 ctrl features stripped).
+- Score smoothing implemented: 2-iteration normalized neighbor mean with inner LOFO selection of alpha in {0.0, 0.3, 0.6}.
+- Zero-leakage preserved: strictly no signal names, instance names, or node IDs used in feature matrices.
+
+
 
 - Branch: version1-trojan-pipeline
 - Modules found: verilog_ast_parser, ast_to_cfg, ast_to_dfg, dependency_digraph, argus_ml, argus_controller
