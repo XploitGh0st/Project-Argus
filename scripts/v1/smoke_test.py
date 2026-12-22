@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "v1"))
 
 from audit_pipeline import run_one
-TRUSTHUB = ROOT / "TrustHub - Dataset"
+TRUSTHUB = ROOT / "data" / "trusthub" / "raw"
 
 for variant, d in [("clean", "AES-T100/src/TjFree"), ("infected", "AES-T100/src/TjIn")]:
     r = run_one("AES-T100", variant, TRUSTHUB / d)

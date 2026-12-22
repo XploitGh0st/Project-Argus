@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-TRUSTHUB = ROOT / "TrustHub - Dataset"
+TRUSTHUB = ROOT / "data" / "trusthub" / "raw"
 MANIFEST = ROOT / "data" / "trusthub" / "manifest.json"
 CACHE = ROOT / ".cache" / "digraphs"
 RESULTS = ROOT / "results" / "v1" / "audit.json"

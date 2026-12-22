@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-TRUSTHUB = Path(__file__).resolve().parents[2] / "TrustHub - Dataset"
+TRUSTHUB = Path(__file__).resolve().parents[2] / "data" / "trusthub" / "raw"
 OUT = Path(__file__).resolve().parents[2] / "data" / "trusthub" / "manifest.json"
 
 # Families
@@ -29,7 +29,7 @@ def list_verilog(d: Path) -> list[str]:
     out = []
     for f in sorted(d.rglob("*.v")):
         if not TB_RE.search(f.stem):
-            out.append(str(f.relative_to(TRUSTHUB)))
+            out.append(f.relative_to(TRUSTHUB).as_posix())
     return out
 
 
@@ -82,27 +82,27 @@ def build_manifest():
 
         if tjfree and tjin:
             # Standard paired layout
-            entry["clean_dir"] = str(tjfree.relative_to(TRUSTHUB))
-            entry["infected_dir"] = str(tjin.relative_to(TRUSTHUB))
+            entry["clean_dir"] = tjfree.relative_to(TRUSTHUB).as_posix()
+            entry["infected_dir"] = tjin.relative_to(TRUSTHUB).as_posix()
             entry["design_files_clean"] = list_verilog(tjfree)
             entry["design_files_infected"] = list_verilog(tjin)
         elif bench_id in FLAT_RS232:
             # Flat RS232 (infected only), use RS232-T2100/src/TjFree as clean base
             clean_base = TRUSTHUB / RS232_CLEAN_BASE / "src" / "TjFree"
-            entry["clean_dir"] = str(clean_base.relative_to(TRUSTHUB)) if clean_base.exists() else None
-            entry["infected_dir"] = str(src.relative_to(TRUSTHUB))
+            entry["clean_dir"] = clean_base.relative_to(TRUSTHUB).as_posix() if clean_base.exists() else None
+            entry["infected_dir"] = src.relative_to(TRUSTHUB).as_posix()
             entry["design_files_clean"] = list_verilog(clean_base) if clean_base.exists() else []
             entry["design_files_infected"] = list_verilog(src)
         elif rtl.exists():
             # memctrl style: rtl/verilog, no clean
             entry["clean_dir"] = None
-            entry["infected_dir"] = str(rtl.relative_to(TRUSTHUB))
+            entry["infected_dir"] = rtl.relative_to(TRUSTHUB).as_posix()
             entry["design_files_infected"] = list_verilog(rtl)
             entry["status"] = "no_clean"
             entry["reason"] = "no clean reference available"
         elif src.exists() and not tjfree and not tjin:
             # Flat src with no TjFree/TjIn - infected only
-            entry["infected_dir"] = str(src.relative_to(TRUSTHUB))
+            entry["infected_dir"] = src.relative_to(TRUSTHUB).as_posix()
             entry["design_files_infected"] = list_verilog(src)
             entry["status"] = "no_clean"
             entry["reason"] = "flat layout, no clean reference identified"
