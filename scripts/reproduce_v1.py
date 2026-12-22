@@ -256,7 +256,7 @@ def main() -> int:
             "by_commit": _git("rev-parse", "HEAD"),
             "at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         }
-        OUT_JSON.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        OUT_JSON.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"[reproduce-v1] status: {record['status']} -> {OUT_JSON.relative_to(ROOT)}")
         return 0 if record["status"] == "pass" else 1
 
@@ -265,7 +265,9 @@ def main() -> int:
         verdict = evaluate(ref_doc, new_doc)
         if args.out:
             verdict = {"reference": args.compare[0], "reproduced": args.compare[1], **verdict}
-            args.out.write_text(json.dumps(verdict, indent=2) + "\n", encoding="utf-8")
+            args.out.write_text(
+                json.dumps(verdict, indent=2) + "\n", encoding="utf-8", newline="\n"
+            )
         return 0 if verdict["status"] == "pass" else 1
 
     if os.environ.get("PYTHONHASHSEED") != "0":
@@ -371,7 +373,7 @@ def main() -> int:
                 "audit_runs": len(audit_new),
             }
         )
-    OUT_JSON.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"[reproduce-v1] status: {record['status']} -> {OUT_JSON.relative_to(ROOT)}")
     return 0 if record["status"] == "pass" else 1
 

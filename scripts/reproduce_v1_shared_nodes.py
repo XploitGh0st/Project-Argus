@@ -118,7 +118,7 @@ def main() -> int:
     ev.RESULTS_JSON = OUT
     OUT.parent.mkdir(parents=True, exist_ok=True)
     ev.main()
-    REMOVED.write_text(json.dumps(removed, indent=2) + "\n", encoding="utf-8")
+    REMOVED.write_text(json.dumps(removed, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"removed nodes per benchmark -> {REMOVED.relative_to(ROOT)}")
     return 0
 
