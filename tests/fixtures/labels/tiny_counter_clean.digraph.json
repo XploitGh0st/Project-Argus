@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "id": "top.clk",
+      "type": "signal",
+      "termtype": "Input"
+    },
+    {
+      "id": "top.rst",
+      "type": "signal",
+      "termtype": "Input"
+    },
+    {
+      "id": "top.count",
+      "type": "signal",
+      "termtype": "Reg"
+    },
+    {
+      "id": "c1",
+      "type": "const",
+      "label": "1"
+    },
+    {
+      "id": "op_add",
+      "type": "operator",
+      "label": "Plus"
+    },
+    {
+      "id": "top.out",
+      "type": "signal",
+      "termtype": "Output"
+    }
+  ],
+  "edges": [
+    {
+      "src": "top.count",
+      "dst": "op_add",
+      "kind": "dataflow"
+    },
+    {
+      "src": "c1",
+      "dst": "op_add",
+      "kind": "dataflow"
+    },
+    {
+      "src": "op_add",
+      "dst": "top.count",
+      "kind": "dataflow"
+    }
+  ]
+}

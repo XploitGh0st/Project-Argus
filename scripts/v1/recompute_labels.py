@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-from argus.labels.wl import diff_graphs
+from argus.labels.source_diff import diff_graphs
 
 def main():
     manifest_p = ROOT / "data/trusthub/manifest.json"

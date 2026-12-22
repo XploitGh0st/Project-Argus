@@ -442,7 +442,6 @@ def main():
 
     out_file = RESULTS_DIR / "lofo_results_v2.json"
     out_file.write_text(json.dumps(v2_output, indent=2), encoding="utf-8")
-    (RESULTS_DIR / "v1" / "lofo_results.json").write_text(json.dumps(v2_output, indent=2), encoding="utf-8")
 
     print(f"\n=======================================================", flush=True)
     print(f"=== LOFO V2 EVALUATION COMPLETE (Runtime: {time.time()-t_start:.1f}s) ===", flush=True)
