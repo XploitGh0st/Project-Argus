@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 import difflib
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def audit_labels():
-    results_file = ROOT / "results/lofo_results.json"
+    results_file = ROOT / "results/v1/lofo_results.json"
     data = json.loads(results_file.read_text())
     
     # Collect all benchmarks across families

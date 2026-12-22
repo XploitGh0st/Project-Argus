@@ -13,11 +13,11 @@ Incorporates:
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def generate_report():
     data_p = ROOT / "results/lofo_results_v2.json"
-    manifest_p = ROOT / "benchmarks/manifest.json"
+    manifest_p = ROOT / "data/trusthub/manifest.json"
     data = json.loads(data_p.read_text())
     manifest = json.loads(manifest_p.read_text())
 

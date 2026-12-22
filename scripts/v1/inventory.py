@@ -11,8 +11,8 @@ import re
 import sys
 from pathlib import Path
 
-TRUSTHUB = Path(__file__).resolve().parent.parent / "TrustHub - Dataset"
-OUT = Path(__file__).resolve().parent.parent / "benchmarks" / "manifest.json"
+TRUSTHUB = Path(__file__).resolve().parents[2] / "TrustHub - Dataset"
+OUT = Path(__file__).resolve().parents[2] / "data" / "trusthub" / "manifest.json"
 
 # Families
 VHDL_FAMILIES = {"BasicRSA", "b19", "MC8051"}

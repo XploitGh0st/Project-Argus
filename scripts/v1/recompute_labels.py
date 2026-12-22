@@ -7,12 +7,11 @@ import json
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "modules/argus_ml/src"))
-from argus_ml.labeling import diff_graphs
+ROOT = Path(__file__).resolve().parents[2]
+from argus.labels.wl import diff_graphs
 
 def main():
-    manifest_p = ROOT / "benchmarks/manifest.json"
+    manifest_p = ROOT / "data/trusthub/manifest.json"
     manifest = json.loads(manifest_p.read_text())
     labels_dir = ROOT / ".cache/labels"
     labels_dir.mkdir(parents=True, exist_ok=True)

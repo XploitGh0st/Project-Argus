@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 d = json.loads((ROOT / "results/lofo_results_v2.json").read_text())
 
 print("=== FAMILY RESULTS (95% Bootstrap CI over Designs) ===")

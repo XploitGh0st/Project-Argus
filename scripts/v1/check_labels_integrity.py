@@ -9,10 +9,10 @@ from pathlib import Path
 import numpy as np
 import openpyxl
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def check_prefix_match():
-    manifest = json.loads((ROOT / "benchmarks/manifest.json").read_text())
+    manifest = json.loads((ROOT / "data/trusthub/manifest.json").read_text())
     rates_by_fam = {}
     pair_rates = {}
 
@@ -95,7 +95,7 @@ def check_external_sheet():
 
     print(f"Column mappings found: {col_map}")
 
-    manifest = json.loads((ROOT / "benchmarks/manifest.json").read_text())
+    manifest = json.loads((ROOT / "data/trusthub/manifest.json").read_text())
     our_benches = {b["id"]: b for b in manifest if b.get("status") == "ok" and b.get("clean_dir")}
 
     keywords = {"if", "else", "blck", "req", "efct", "cntr", "leak", "dos", "obf", "init", "reg", "wire", "assign", "always"}

@@ -32,8 +32,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import RGCNConv
 
-ROOT = Path(__file__).resolve().parent.parent
-MANIFEST_PATH = ROOT / "benchmarks" / "manifest.json"
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_PATH = ROOT / "data" / "trusthub" / "manifest.json"
 CACHE_FEAT = ROOT / ".cache" / "features"
 CACHE_DIGRAPH = ROOT / ".cache" / "digraphs"
 CACHE_LABELS = ROOT / ".cache" / "labels"
@@ -442,7 +442,7 @@ def main():
 
     out_file = RESULTS_DIR / "lofo_results_v2.json"
     out_file.write_text(json.dumps(v2_output, indent=2), encoding="utf-8")
-    (RESULTS_DIR / "lofo_results.json").write_text(json.dumps(v2_output, indent=2), encoding="utf-8")
+    (RESULTS_DIR / "v1" / "lofo_results.json").write_text(json.dumps(v2_output, indent=2), encoding="utf-8")
 
     print(f"\n=======================================================", flush=True)
     print(f"=== LOFO V2 EVALUATION COMPLETE (Runtime: {time.time()-t_start:.1f}s) ===", flush=True)

@@ -14,15 +14,12 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "modules" / "argus_ml" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "verilog_ast_parser" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "dependency_digraph" / "src"))
+ROOT = Path(__file__).resolve().parents[2]
 
-from argus_ml.labeling import diff_graphs, validate_labeling
-from argus_ml.nodefeat import FEATURE_COLUMNS, node_features
+from argus.labels.wl import diff_graphs, validate_labeling
+from argus.features.legacy import FEATURE_COLUMNS, node_features
 
-MANIFEST = ROOT / "benchmarks" / "manifest.json"
+MANIFEST = ROOT / "data" / "trusthub" / "manifest.json"
 CACHE_DIGRAPHS = ROOT / ".cache" / "digraphs"
 CACHE_LABELS = ROOT / ".cache" / "labels"
 CACHE_FEATURES = ROOT / ".cache" / "features"

@@ -21,16 +21,11 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "modules" / "verilog_ast_parser" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "ast_to_cfg" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "ast_to_dfg" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "dependency_digraph" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "argus_ml" / "src"))
+ROOT = Path(__file__).resolve().parents[2]
 
 TB_RE = re.compile(r"(^test|^tb|_tb$|_test$)", re.IGNORECASE)
-DEFAULT_MODEL_PATH = ROOT / "models" / "best" / "model.joblib"
-DEFAULT_META_PATH = ROOT / "models" / "best" / "metadata.json"
+DEFAULT_MODEL_PATH = ROOT / "models" / "v1-hgb" / "model.joblib"
+DEFAULT_META_PATH = ROOT / "models" / "v1-hgb" / "metadata.json"
 
 
 def parse_args():
@@ -77,16 +72,16 @@ def main():
     threshold = args.threshold if args.threshold is not None else metadata.get("decision_threshold", 0.05)
 
     # 1. Apply pyverilog patches
-    from argus_ast.patch_pyverilog import apply_pyverilog_patches
+    from argus._pyverilog.patches import apply_pyverilog_patches
     apply_pyverilog_patches()
 
     # 2. Preprocess & Normalize
-    from argus_ast.preprocess import normalize_verilog, find_top_module
-    from argus_ast import parse_verilog_text
-    from argus_cfg import build_cfg
-    from argus_dfg import build_dfg
-    from argus_digraph.merge import merge_graphs
-    from argus_ml.nodefeat import node_features
+    from argus.frontend.preprocess import normalize_verilog, find_top_module
+    from argus.frontend import parse_verilog_text
+    from argus.graph.fsm import build_cfg
+    from argus.graph.dfg import build_dfg
+    from argus.graph.merge_v1 import merge_graphs
+    from argus.features.legacy import node_features
 
     files = load_target_files(target_path)
     normalized_text, norm_log = normalize_verilog(files)

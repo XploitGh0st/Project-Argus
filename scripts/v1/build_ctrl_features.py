@@ -14,15 +14,14 @@ from pathlib import Path
 import numpy as np
 
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "modules/argus_ml/src"))
-from argus_ml.nodefeat_ctrl import extract_ctrl_features, CTRL_FEATURE_COLUMNS
+from argus.features.legacy_ctrl import extract_ctrl_features, CTRL_FEATURE_COLUMNS
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def main():
     print("=== EXTRACTING 13 NEW GUARD/CONTROL FEATURES ===", flush=True)
     t0 = time.time()
-    manifest = json.loads((ROOT / "benchmarks/manifest.json").read_text())
+    manifest = json.loads((ROOT / "data/trusthub/manifest.json").read_text())
     out_dir = ROOT / ".cache/features_ctrl"
     out_dir.mkdir(parents=True, exist_ok=True)
 

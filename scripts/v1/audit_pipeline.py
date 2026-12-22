@@ -9,16 +9,12 @@ import time
 import traceback
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "modules" / "verilog_ast_parser" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "ast_to_cfg" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "ast_to_dfg" / "src"))
-sys.path.insert(0, str(ROOT / "modules" / "dependency_digraph" / "src"))
+ROOT = Path(__file__).resolve().parents[2]
 
 TRUSTHUB = ROOT / "TrustHub - Dataset"
-MANIFEST = ROOT / "benchmarks" / "manifest.json"
+MANIFEST = ROOT / "data" / "trusthub" / "manifest.json"
 CACHE = ROOT / ".cache" / "digraphs"
-RESULTS = ROOT / "results" / "audit.json"
+RESULTS = ROOT / "results" / "v1" / "audit.json"
 
 TB_RE = re.compile(r"(^test|^tb|_tb$|_test$)", re.IGNORECASE)
 
@@ -34,14 +30,14 @@ def load_design_files(design_dir: Path) -> dict[str, str]:
 
 def run_one(bench_id: str, variant: str, design_dir: Path, timeout: int = 300) -> dict:
     """Run full pipeline on one design variant."""
-    from argus_ast.patch_pyverilog import apply_pyverilog_patches
+    from argus._pyverilog.patches import apply_pyverilog_patches
     apply_pyverilog_patches()
 
-    from argus_ast.preprocess import normalize_verilog
-    from argus_ast import parse_verilog_text
-    from argus_cfg import build_cfg
-    from argus_dfg import build_dfg
-    from argus_digraph.merge import merge_graphs
+    from argus.frontend.preprocess import normalize_verilog
+    from argus.frontend import parse_verilog_text
+    from argus.graph.fsm import build_cfg
+    from argus.graph.dfg import build_dfg
+    from argus.graph.merge_v1 import merge_graphs
 
     result = {
         "id": bench_id,

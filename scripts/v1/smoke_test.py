@@ -2,12 +2,8 @@
 """Quick smoke test: one design pair."""
 import sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "modules/verilog_ast_parser/src"))
-sys.path.insert(0, str(ROOT / "modules/ast_to_cfg/src"))
-sys.path.insert(0, str(ROOT / "modules/ast_to_dfg/src"))
-sys.path.insert(0, str(ROOT / "modules/dependency_digraph/src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "v1"))
 
 from audit_pipeline import run_one
 TRUSTHUB = ROOT / "TrustHub - Dataset"

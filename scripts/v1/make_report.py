@@ -16,11 +16,11 @@ import json
 from pathlib import Path
 from collections import Counter
 
-ROOT = Path(__file__).resolve().parent.parent
-MANIFEST_PATH = ROOT / "benchmarks" / "manifest.json"
-AUDIT_PATH = ROOT / "results" / "audit.json"
-LOFO_PATH = ROOT / "results" / "lofo_results.json"
-REPORT_MD = ROOT / "results" / "REPORT.md"
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_PATH = ROOT / "data" / "trusthub" / "manifest.json"
+AUDIT_PATH = ROOT / "results" / "v1" / "audit.json"
+LOFO_PATH = ROOT / "results" / "v1" / "lofo_results.json"
+REPORT_MD = ROOT / "results" / "v1" / "REPORT.md"
 
 
 def main():

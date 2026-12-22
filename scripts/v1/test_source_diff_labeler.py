@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def normalize_sig(s: str) -> str:
     """Normalize hierarchical signal ID across wrapper layers."""
@@ -108,7 +108,7 @@ def extract_trojan_nodes(bench_id: str, clean_g: dict, inf_g: dict) -> set[str]:
     return trojan_nodes
 
 def main():
-    manifest = json.loads((ROOT / "benchmarks/manifest.json").read_text())
+    manifest = json.loads((ROOT / "data/trusthub/manifest.json").read_text())
     print(f"{'Benchmark':20s} {'Family':10s} {'Total N':>10s} {'Trojan N':>10s} {'Rate':>10s}")
     print("-" * 65)
 

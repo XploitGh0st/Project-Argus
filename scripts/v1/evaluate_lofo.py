@@ -47,12 +47,12 @@ random.seed(SEED)
 np.random.seed(SEED)
 torch.manual_seed(SEED)
 
-ROOT = Path(__file__).resolve().parent.parent
-MANIFEST_PATH = ROOT / "benchmarks" / "manifest.json"
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_PATH = ROOT / "data" / "trusthub" / "manifest.json"
 CACHE_FEAT = ROOT / ".cache" / "features"
 CACHE_DIGRAPH = ROOT / ".cache" / "digraphs"
 RESULTS_DIR = ROOT / "results"
-RESULTS_JSON = RESULTS_DIR / "lofo_results.json"
+RESULTS_JSON = RESULTS_DIR / "v1" / "lofo_results.json"
 
 
 # ---------------------------------------------------------------------------

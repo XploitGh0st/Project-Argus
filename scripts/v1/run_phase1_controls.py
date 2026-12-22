@@ -16,10 +16,10 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 def load_data():
-    manifest = json.loads((ROOT / "benchmarks/manifest.json").read_text())
+    manifest = json.loads((ROOT / "data/trusthub/manifest.json").read_text())
     data = {}
     cols = []
     for b in manifest:

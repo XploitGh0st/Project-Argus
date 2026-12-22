@@ -15,10 +15,10 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_curve
 
 SEED = 42
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 CACHE_FEAT = ROOT / ".cache" / "features"
-MANIFEST_PATH = ROOT / "benchmarks" / "manifest.json"
-MODEL_DIR = ROOT / "models" / "best"
+MANIFEST_PATH = ROOT / "data" / "trusthub" / "manifest.json"
+MODEL_DIR = ROOT / "models" / "v1-hgb"
 MODEL_PATH = MODEL_DIR / "model.joblib"
 METADATA_PATH = MODEL_DIR / "metadata.json"
 

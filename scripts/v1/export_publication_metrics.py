@@ -8,10 +8,10 @@ from pathlib import Path
 from collections import defaultdict, Counter
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
-LOFO_PATH = ROOT / "results" / "lofo_results.json"
-AUDIT_PATH = ROOT / "results" / "audit.json"
-MANIFEST_PATH = ROOT / "benchmarks" / "manifest.json"
+ROOT = Path(__file__).resolve().parents[2]
+LOFO_PATH = ROOT / "results" / "v1" / "lofo_results.json"
+AUDIT_PATH = ROOT / "results" / "v1" / "audit.json"
+MANIFEST_PATH = ROOT / "data" / "trusthub" / "manifest.json"
 OUT_MD = ROOT / "results" / "RESEARCH_PUBLICATION_METRICS.md"
 
 
