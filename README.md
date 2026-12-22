@@ -1,6 +1,6 @@
 # Project Argus
 
-**Project Argus** is a state-of-the-art cybersecurity framework designed to analyze hardware designs (like computer chips and processors) to detect malicious tampering (Hardware Trojans) and intellectual property theft (IP Piracy). 
+**Project Argus** is a state-of-the-art cybersecurity framework designed to analyze hardware designs (like computer chips and processors) to detect malicious tampering (Hardware Trojans) and intellectual property theft (IP Piracy).
 
 By reading the blueprints of a hardware chip (written in Verilog), Argus translates the code into a mathematical graph. It maps out how data moves around the chip and how decisions are made, and then feeds this vast web of connections into a Graph Neural Network (AI) to spot hidden vulnerabilities.
 
@@ -8,7 +8,7 @@ By reading the blueprints of a hardware chip (written in Verilog), Argus transla
 
 ## How It Works (The Big Picture)
 
-Imagine you have a complex blueprint for a factory. It's incredibly hard to spot a hidden, malicious conveyor belt just by reading thousands of pages of text. 
+Imagine you have a complex blueprint for a factory. It's incredibly hard to spot a hidden, malicious conveyor belt just by reading thousands of pages of text.
 
 Project Argus solves this by automatically drawing out a map of the factory:
 1. **Reading the Blueprint:** It reads the raw code of the chip.
@@ -26,7 +26,7 @@ graph TD
     D -->|Data Pipes| E
     E -->|Unified Hardware Graph| F(Argus ML / AI Engine)
     F -->|Inference| G((Security Verdict))
-    
+
     style A fill:#f9f,stroke:#333,stroke-width:2px
     style G fill:#bbf,stroke:#333,stroke-width:2px
 ```
