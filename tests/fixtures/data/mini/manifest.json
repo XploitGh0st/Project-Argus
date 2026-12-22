@@ -1,0 +1,8 @@
+[
+  {"id": "X-T100", "family": "X", "language": "Verilog", "clean_dir": "X-T100/src/TjFree",
+   "infected_dir": "X-T100/src/TjIn", "design_files_clean": ["X-T100/src/TjFree/x.v"],
+   "design_files_infected": ["X-T100/src/TjIn/x.v"], "status": "ok", "reason": ""},
+  {"id": "Y-T100", "family": "Y", "language": "VHDL", "clean_dir": null,
+   "infected_dir": null, "design_files_clean": [], "design_files_infected": [],
+   "status": "excluded", "reason": "VHDL out of scope"}
+]

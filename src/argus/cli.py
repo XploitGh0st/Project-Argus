@@ -1,4 +1,4 @@
-"""Command line interface: ``argus parse | graph | scan``.
+"""Command line interface: ``argus parse | graph | scan | data``.
 
 Examples::
 
@@ -8,6 +8,7 @@ Examples::
     argus graph fsm out/ast.pkl --out out/              # cfg.json
     argus graph merge out/cfg.json out/dfg.json --out out/
     argus scan design.v --format json                   # Phase 1 HGB model
+    argus data verify data/trusthub                     # check benchmarks against SHA256SUMS
 
 ``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
 and exit codes of the former ``argus-ast``, ``argus-dfg``, ``argus-cfg`` and
@@ -189,6 +190,41 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     return 1 if report["status"] == "trojan_suspect" else 0
 
 
+# --------------------------------------------------------------------------- data
+def _cmd_data_verify(args: argparse.Namespace) -> int:
+    from argus.data import verify
+
+    data_dir = Path(args.data_dir)
+    root = Path(args.root) if args.root else None
+    try:
+        result = verify(data_dir, root)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for rel in result.missing:
+        print(f"MISSING   {rel}")
+    for rel in result.mismatched:
+        print(f"MISMATCH  {rel}")
+    print(
+        f"checked {result.checked} files: {len(result.missing)} missing, "
+        f"{len(result.mismatched)} mismatched"
+    )
+    return 0 if result.ok else 1
+
+
+def _cmd_data_checksums(args: argparse.Namespace) -> int:
+    from argus.data import write_sha256sums
+
+    try:
+        out = write_sha256sums(Path(args.data_dir), Path(args.root) if args.root else None)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    n = sum(1 for _ in out.read_text(encoding="utf-8").splitlines())
+    print(f"wrote {out} ({n} files)")
+    return 0
+
+
 # --------------------------------------------------------------------------- parser
 def _build_parser() -> argparse.ArgumentParser:
     from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
@@ -248,6 +284,17 @@ def _build_parser() -> argparse.ArgumentParser:
     s.add_argument("--metadata", default=str(DEFAULT_META_PATH), help="path to metadata.json")
     s.add_argument("--graph-out", default=None, help="also write the digraph JSON here")
     s.set_defaults(func=_cmd_scan)
+
+    dat = sub.add_parser("data", help="dataset checksums")
+    dsub = dat.add_subparsers(dest="data_command", required=True)
+    v = dsub.add_parser("verify", help="check benchmark files against <data_dir>/SHA256SUMS")
+    v.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
+    v.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
+    v.set_defaults(func=_cmd_data_verify)
+    c = dsub.add_parser("checksums", help="write <data_dir>/SHA256SUMS from manifest.json")
+    c.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
+    c.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
+    c.set_defaults(func=_cmd_data_checksums)
     return ap
 
 
