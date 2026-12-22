@@ -33,7 +33,35 @@ graph TD
 
 ---
 
+## Status
+
+Project Argus v2 is being built in work packages (see `CHANGELOG.md`). A full rewrite of this
+README is part of WP0 Step C.
+
+| Work package | Status |
+| --- | --- |
+| WP0 Open-source restructure and reproducible baseline | In progress: Steps A (restructure into `src/argus`) and B (lint, CI, checksums, `make reproduce-v1`) done; Steps C and D not started |
+| WP1 Source provenance | Not started |
+| WP2 Exact labels from source diffs | Not started |
+| WP3 Honest re-baseline of Phase I models | Not started |
+| WP4 Generated Trojan dataset with a quality gate | Not started |
+| WP5 Graph v2 | Not started |
+| WP6 Line embeddings | Not started |
+| WP7 Fusion GNN | Not started |
+| WP8 Formal confirmation stage | Not started |
+| WP9 Evaluation harness, paper and release | Not started |
+
+Phase 1 results (`results/v1/`) are historical and were measured with noisy labels; they are not
+the performance of the current method.
+
+---
+
 ## Technical Architecture
+
+> **Out of date:** this section describes the Phase 1 modules. Since WP0 they are one package,
+> `argus` (`src/argus/`): `argus_ast` is `argus.frontend`, `argus_cfg` is `argus.graph.fsm`,
+> `argus_dfg` is `argus.graph.dfg`, `argus_digraph` is `argus.graph.merge_v1`; the GNN code of
+> `argus_ml` and `argus_controller` were removed. See `docs/schemas.md`.
 
 Project Argus has been strictly decoupled into independent, isolated micro-modules. This "Zero Cross-Dependency" architecture allows researchers to work on, test, and upgrade individual components without breaking the rest of the pipeline.
 
@@ -71,31 +99,19 @@ Project Argus has been strictly decoupled into independent, isolated micro-modul
 
 ## Quickstart & Usage
 
-### Running the Full Pipeline
-To run the pipeline from end-to-end, checkout the `core/argus-controller` branch and run the master orchestrator:
+Python 3.10 or newer.
 
 ```bash
-# Activate the Python environment
-.\.venv\Scripts\activate
-
-# Run the controller on a Verilog design
-python modules/argus_controller/src/argus_controller/pipeline.py path/to/design.v --top my_top_module --out ./final_out/
+pip install -e ".[dev]"                      # add ,ml for the Phase 1 training scripts
+argus scan tests/fixtures/verilog/trojan_trigger.v
+argus graph build tests/fixtures/verilog/trojan_trigger.v -o out/digraph.json
+pytest
 ```
-*This will output the final merged dependency graph ready for the ML engine.*
 
-### Running Modules Independently
-Because of the decoupled architecture, you can run any module individually if you have the required input file:
-
-```bash
-# Generate the AST only
-python -m argus_ast path/to/design.v --top my_top_module --out ./out/
-
-# Generate the DFG from an existing AST
-python -m argus_dfg ./out/ast.pkl --out ./out/
-
-# Train the ML model on generated graphs
-python -m argus_ml train --config config.yaml
-```
+`argus scan` scores every graph node with the Phase 1 model in `models/v1-hgb/` and exits with 1
+when it flags nodes. To re-run Phase 1 on Trust-Hub (not redistributed; see
+`data/trusthub/README.md`): `make reproduce-v1`.
 
 ## Contributing
-Each feature module resides on its own `feature/*` branch and contains a `CONTRACT.md` defining its strict I/O boundaries. When making changes, ensure your module passes its independent `pytest` suite before requesting a merge into the `core/argus-controller` integration branch.
+Run `make setup` (installs the pre-commit hooks), then `make lint` and `make test` before opening a pull
+request. CI runs the same checks on Linux, macOS and Windows.
