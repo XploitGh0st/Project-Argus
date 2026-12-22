@@ -3,6 +3,7 @@ from pathlib import Path
 
 import networkx as nx
 import pytest
+from ast_builders import ALL_BUILDERS, build_no_fsm, build_traffic_light, build_two_fsms
 
 from argus.graph.fsm import build_cfg
 from argus.graph.fsm_types import (
@@ -14,7 +15,6 @@ from argus.graph.fsm_types import (
 )
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures"
-from ast_builders import ALL_BUILDERS, build_no_fsm, build_traffic_light, build_two_fsms
 
 
 def _fsm(result: CFGResult, suffix: str):
@@ -120,7 +120,8 @@ def test_any_state_transition_expands_to_every_state():
 @pytest.mark.parametrize("name", sorted(ALL_BUILDERS))
 def test_matches_golden(name: str):
     ast, top = ALL_BUILDERS[name]()
-    expected = json.loads((FIXTURES / "golden" / "v1" / "cfg" / f"{name}.cfg.json").read_text("utf-8"))
+    golden = FIXTURES / "golden" / "v1" / "cfg" / f"{name}.cfg.json"
+    expected = json.loads(golden.read_text("utf-8"))
     assert build_cfg(ast, top).to_dict() == expected
 
 

@@ -3,22 +3,17 @@ Consolidated runtime patches for Pyverilog bugs and performance bottlenecks
 encountered on real Trust-Hub benchmark circuits.
 """
 
-import sys
-import copy
-import re
-
-import pyverilog.utils.verror as verror
-from pyverilog.utils.scope import ScopeChain, ScopeLabel
-import pyverilog.utils.signaltype as signaltype
-import pyverilog.vparser.ast as vast
-from pyverilog.dataflow.dataflow import DFIntConst, Term, Bind
-import pyverilog.dataflow.signalvisitor as sv
-from pyverilog.dataflow.signalvisitor import SignalVisitor
-from pyverilog.dataflow.bindvisitor import BindVisitor
-from pyverilog.dataflow.optimizer import VerilogOptimizer, DFEvalValue
 import pyverilog.dataflow.merge as df_merge
+import pyverilog.dataflow.signalvisitor as sv
+import pyverilog.utils.signaltype as signaltype
+import pyverilog.utils.verror as verror
+import pyverilog.vparser.ast as vast
 from pyverilog.controlflow.controlflow_analyzer import VerilogControlflowAnalyzer
-
+from pyverilog.dataflow.bindvisitor import BindVisitor
+from pyverilog.dataflow.dataflow import Bind, DFIntConst, Term
+from pyverilog.dataflow.optimizer import DFEvalValue, VerilogOptimizer
+from pyverilog.dataflow.signalvisitor import SignalVisitor
+from pyverilog.utils.scope import ScopeChain, ScopeLabel
 
 _PATCHED = False
 
@@ -29,7 +24,8 @@ def apply_pyverilog_patches():
         return
     _PATCHED = True
 
-    # 1. ScopeLabel & ScopeChain fast hashing and slicing (avoids deepcopy and tuple conversion overhead)
+    # 1. ScopeLabel & ScopeChain fast hashing and slicing
+    #    (avoids deepcopy and tuple conversion overhead)
     def _scope_label_hash(self):
         if not hasattr(self, "_cached_hash"):
             self._cached_hash = hash((self.scopename, self.scopeloop))
@@ -105,7 +101,8 @@ def apply_pyverilog_patches():
 
     BindVisitor.getRenamedDst = _patched_getRenamedDst
 
-    # 3. Finite loop in setInstanceConstants & copyFrameInfo (breaks when no forward progress, skips non-module scopes)
+    # 3. Finite loop in setInstanceConstants & copyFrameInfo
+    #    (breaks when no forward progress, skips non-module scopes)
     def _patched_setInstanceConstants(self):
         current = self.frames.getCurrent()
         if not self.frames.dict[current].isModule():
@@ -201,26 +198,42 @@ def apply_pyverilog_patches():
         clock_name, clock_edge, clock_bit = None, None, 0
         reset_name, reset_edge, reset_bit = None, None, 0
         senslist = []
-        for l in node.sens_list.list:
-            if l.type == "level":
-                senslist.append(l)
+        for sens in node.sens_list.list:
+            if sens.type == "level":
+                senslist.append(sens)
                 continue
-            if isinstance(l.sig, vast.Pointer):
-                signame = self._get_signal_name(l.sig.var)
-                bit = int(l.sig.ptr.value)
+            if isinstance(sens.sig, vast.Pointer):
+                signame = self._get_signal_name(sens.sig.var)
+                bit = int(sens.sig.ptr.value)
             else:
-                signame = self._get_signal_name(l.sig)
+                signame = self._get_signal_name(sens.sig)
                 bit = 0
             if signame and signaltype.isClock(signame):
-                clock_name, clock_edge, clock_bit = self.searchTerminal(signame, scope), l.type, bit
+                clock_name, clock_edge, clock_bit = (
+                    self.searchTerminal(signame, scope),
+                    sens.type,
+                    bit,
+                )
             elif signame and signaltype.isReset(signame):
-                reset_name, reset_edge, reset_bit = self.searchTerminal(signame, scope), l.type, bit
+                reset_name, reset_edge, reset_bit = (
+                    self.searchTerminal(signame, scope),
+                    sens.type,
+                    bit,
+                )
             elif clock_edge is None and signame:
-                clock_name, clock_edge, clock_bit = self.searchTerminal(signame, scope), l.type, bit
+                clock_name, clock_edge, clock_bit = (
+                    self.searchTerminal(signame, scope),
+                    sens.type,
+                    bit,
+                )
             elif reset_edge is None and signame:
-                reset_name, reset_edge, reset_bit = self.searchTerminal(signame, scope), l.type, bit
+                reset_name, reset_edge, reset_bit = (
+                    self.searchTerminal(signame, scope),
+                    sens.type,
+                    bit,
+                )
             else:
-                senslist.append(l)
+                senslist.append(sens)
         return (clock_name, clock_edge, clock_bit, reset_name, reset_edge, reset_bit, senslist)
 
     BindVisitor._createAlwaysinfo = _patched_createAlwaysinfo
@@ -244,7 +257,9 @@ def apply_pyverilog_patches():
 
     # 8. Bind fast shallow clone (replaces recursive copy.deepcopy of huge trees)
     def _bind_deepcopy(self, memo):
-        return Bind(self.tree, self.dest, self.msb, self.lsb, self.ptr, self.alwaysinfo, self.parameterinfo)
+        return Bind(
+            self.tree, self.dest, self.msb, self.lsb, self.ptr, self.alwaysinfo, self.parameterinfo
+        )
 
     Bind.__deepcopy__ = _bind_deepcopy
 
@@ -287,10 +302,12 @@ def apply_pyverilog_patches():
 
     df_merge.VerilogDataflowMerge.getOptimizedBindlist = _patched_getOptimizedBindlist
 
-    # 11. FrameTable blocking assign indexing (O(1) exit when target signal has no blocking assignments)
+    # 11. FrameTable blocking assign indexing
+    #     (O(1) exit when target signal has no blocking assignments)
     import pyverilog.dataflow.visit as df_visit
 
     orig_setBlockingAssign = df_visit.FrameTable.setBlockingAssign
+
     def _patched_setBlockingAssign(self, dst, bind, scope):
         if not hasattr(self, "_blocking_dsts"):
             self._blocking_dsts = set()
@@ -342,22 +359,20 @@ def apply_pyverilog_patches():
         else:
             parent_flowlist = self.getFlowlist(frame.previous)
         cond = frame.getCondition()
-        if cond is not None:
-            res = parent_flowlist + (not frame.isIfelse(),)
-        else:
-            res = parent_flowlist
+        res = (parent_flowlist + (not frame.isIfelse(),)) if cond is not None else parent_flowlist
         self._flowlist_cache[scope] = res
         return res
 
     orig_resolveCondlist = BindVisitor.resolveCondlist
+
     def _patched_resolveCondlist(self, condlist, scope):
         if not hasattr(self.frames, "_blocking_dsts") or len(self.frames._blocking_dsts) == 0:
             return condlist
         return orig_resolveCondlist(self, condlist, scope)
 
-    # 14. Fast BindVisitor.makeBind (skips expensive O(N^2) reorder when raw_tree has no nested branch)
+    # 14. Fast BindVisitor.makeBind
+    #     (skips expensive O(N^2) reorder when raw_tree has no nested branch)
     import pyverilog.dataflow.reorder as df_reorder
-
     from pyverilog.dataflow.dataflow import DFBranch, DFPartselect
 
     def _has_branch(node):
@@ -369,10 +384,21 @@ def apply_pyverilog_patches():
             return any(_has_branch(n) for n in node.nextnodes)
         return False
 
-    orig_makeBind = BindVisitor.makeBind
-    def _patched_makeBind(self, name, msb, lsb, ptr, part_msb, part_lsb,
-                          raw_tree, condlist, flowlist,
-                          num_dst=1, alwaysinfo=None, bindtype=None):
+    def _patched_makeBind(
+        self,
+        name,
+        msb,
+        lsb,
+        ptr,
+        part_msb,
+        part_lsb,
+        raw_tree,
+        condlist,
+        flowlist,
+        num_dst=1,
+        alwaysinfo=None,
+        bindtype=None,
+    ):
         current_bindlist = self.getBindlist(name)
         current_tree = None
         current_msb = None
@@ -381,9 +407,7 @@ def apply_pyverilog_patches():
 
         if len(current_bindlist) > 0:
             for current_bind in current_bindlist:
-                if (current_bind.msb == msb and
-                    current_bind.lsb == lsb and
-                    current_bind.ptr == ptr):
+                if current_bind.msb == msb and current_bind.lsb == lsb and current_bind.ptr == ptr:
                     current_tree = current_bind.tree
                     current_msb = current_bind.msb
                     current_lsb = current_bind.lsb
@@ -395,13 +419,10 @@ def apply_pyverilog_patches():
         rest_flowlist = flowlist
 
         match_flowlist = ()
-        if (current_msb == msb and
-            current_lsb == lsb and
-            current_ptr == ptr):
-            (rest_tree,
-             rest_condlist,
-             rest_flowlist,
-             match_flowlist) = self.diffBranchTree(current_tree, condlist, flowlist)
+        if current_msb == msb and current_lsb == lsb and current_ptr == ptr:
+            (rest_tree, rest_condlist, rest_flowlist, match_flowlist) = self.diffBranchTree(
+                current_tree, condlist, flowlist
+            )
 
         add_tree = self.makeBranchTree(rest_condlist, rest_flowlist, raw_tree)
         if rest_flowlist and rest_tree is not None:
@@ -413,9 +434,7 @@ def apply_pyverilog_patches():
             tree = df_reorder.reorder(tree)
 
         if num_dst > 1:
-            tree = df_reorder.reorder(
-                DFPartselect(tree, part_msb, part_lsb)
-            )
+            tree = df_reorder.reorder(DFPartselect(tree, part_msb, part_lsb))
 
         return Bind(tree, name, msb, lsb, ptr, alwaysinfo, bindtype)
 
@@ -423,6 +442,7 @@ def apply_pyverilog_patches():
 
     # 15. FrameTable getAlwaysStatus caching
     orig_getAlwaysStatus = df_visit.FrameTable.getAlwaysStatus
+
     def _patched_getAlwaysStatus(self):
         cur = self.current
         frame = self.dict[cur]
@@ -431,10 +451,12 @@ def apply_pyverilog_patches():
         res = orig_getAlwaysStatus(self)
         frame._cached_always_status = res
         return res
+
     df_visit.FrameTable.getAlwaysStatus = _patched_getAlwaysStatus
 
-    # 16. Flat case statement handling (for wide cases like SBox > 32 items to prevent deep recursion)
-    from pyverilog.vparser.ast import Eq, Lor, IntConst
+    # 16. Flat case statement handling
+    #     (for wide cases like SBox > 32 items to prevent deep recursion)
+    from pyverilog.vparser.ast import Eq, IntConst, Lor
 
     orig_bindvisitor_case = BindVisitor._case
 
@@ -443,7 +465,7 @@ def apply_pyverilog_patches():
             return orig_bindvisitor_case(self, comp, caselist, myframes)
         start_frame = self.frames.getCurrent()
         for case in caselist:
-            cond = IntConst('1')
+            cond = IntConst("1")
             if case.cond is not None:
                 if len(case.cond) > 1:
                     cond = Eq(comp, case.cond[0])
@@ -451,15 +473,18 @@ def apply_pyverilog_patches():
                         cond = Lor(cond, Eq(comp, c))
                 else:
                     cond = Eq(comp, case.cond[0])
-            label = self.labels.get(self.frames.getLabelKey('if'))
-            current = self.stackNextFrame(label, 'if',
-                                          frametype='ifthen',
-                                          condition=cond,
-                                          functioncall=self.frames.isFunctioncall(),
-                                          taskcall=self.frames.isTaskcall(),
-                                          generate=self.frames.isGenerate(),
-                                          always=self.frames.isAlways(),
-                                          initial=self.frames.isInitial())
+            label = self.labels.get(self.frames.getLabelKey("if"))
+            self.stackNextFrame(
+                label,
+                "if",
+                frametype="ifthen",
+                condition=cond,
+                functioncall=self.frames.isFunctioncall(),
+                taskcall=self.frames.isTaskcall(),
+                generate=self.frames.isGenerate(),
+                always=self.frames.isAlways(),
+                initial=self.frames.isInitial(),
+            )
             myframes.append(self.frames.getCurrent())
             if case.statement is not None:
                 self.visit(case.statement)
@@ -467,6 +492,7 @@ def apply_pyverilog_patches():
 
     BindVisitor._case = _patched_case
     orig_getDsts = BindVisitor.getDsts
+
     def _patched_getDsts(self, left, scope):
         if isinstance(left, vast.Lvalue):
             return self.getDsts(left.var, scope)
@@ -476,6 +502,7 @@ def apply_pyverilog_patches():
                 dst.extend(list(self.getDsts(n, scope)))
             return tuple(dst)
         return orig_getDsts(self, left, scope)
+
     BindVisitor.getDsts = _patched_getDsts
 
     BindVisitor.getCondlist = _patched_getCondlist

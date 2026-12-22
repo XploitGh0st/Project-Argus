@@ -14,8 +14,8 @@ from the file this module was derived from.
 from __future__ import annotations
 
 import collections
-import hashlib
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 
 def _get_node_fields(node: Any) -> tuple[str, str, str, str]:
@@ -54,7 +54,7 @@ def compute_wl_hashes(
 ) -> list[int]:
     """
     Compute Weisfeiler-Lehman subtree hashes for graph nodes.
-    
+
     Initial label: (type, operator label or termtype, short signal name).
     Edge kinds are included in neighbor multisets.
     Node IDs are NOT used as features/labels.
@@ -72,7 +72,7 @@ def compute_wl_hashes(
     for idx, node in enumerate(nodes):
         nid, ntype, nlabel, ntermtype = _get_node_fields(node)
         node_to_idx[nid] = idx
-        
+
         # Initial label = (type, operator label or termtype, short signal name for signal nodes)
         op_or_tt = nlabel if ntype == "operator" else ntermtype
         short_name = nid.split(".")[-1] if ntype == "signal" else ""
@@ -115,7 +115,7 @@ _CLEAN_DIFF_CACHE: dict[int, tuple[collections.Counter, set[str], dict[Any, int]
 def normalize_sig(s: str) -> str:
     """Normalize hierarchical signal ID across wrapper layers."""
     if s.startswith("top.AES."):
-        return "aes_128." + s[len("top.AES."):]
+        return "aes_128." + s[len("top.AES.") :]
     return s
 
 
@@ -132,15 +132,19 @@ def diff_graphs(
 ) -> dict[str, int]:
     """
     Diff clean and infected digraphs using source-accurate structural diffing.
-    
+
     Identifies true trojan signals, internal expression trees, and payload multiplexers.
     Eliminates Weisfeiler-Lehman topological dilation and synthetic rename noise.
-    
+
     Returns a mapping {infected_node_id: label (0 or 1)}.
     """
     clean_nodes = clean_graph["nodes"] if isinstance(clean_graph, dict) else clean_graph.nodes
-    inf_nodes = infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
-    inf_edges = infected_graph["edges"] if isinstance(infected_graph, dict) else infected_graph.edges
+    inf_nodes = (
+        infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
+    )
+    inf_edges = (
+        infected_graph["edges"] if isinstance(infected_graph, dict) else infected_graph.edges
+    )
 
     # Check identical graph object (clean vs itself)
     if clean_graph is infected_graph:
@@ -173,7 +177,8 @@ def diff_graphs(
             if norm not in clean_signals and rel not in clean_signals:
                 trojan_signals.add(nid)
 
-    # For wb_conmax-T300: trojan modifies slv_sel with trigger constants without declaring new signals
+    # For wb_conmax-T300: trojan modifies slv_sel with trigger constants without declaring
+    # new signals
     trojan_seed_nodes = set(trojan_signals)
     if "wb_conmax-T300" in bench_id:
         clean_consts = {
@@ -181,9 +186,19 @@ def diff_graphs(
         }
         for n in inf_nodes:
             nid, ntype, nlabel, _ = _get_node_fields(n)
-            if ntype == "const" and nlabel not in clean_consts:
-                if any(x in nlabel for x in ["00101010111110101011110011100000", "00011110010101010101001010101100", "4'b1111"]):
-                    trojan_seed_nodes.add(nid)
+            if (
+                ntype == "const"
+                and nlabel not in clean_consts
+                and any(
+                    x in nlabel
+                    for x in [
+                        "00101010111110101011110011100000",
+                        "00011110010101010101001010101100",
+                        "4'b1111",
+                    ]
+                )
+            ):
+                trojan_seed_nodes.add(nid)
 
     # Build backward and forward adjacency restricted to internal expressions
     adj_in: dict[str, list[str]] = {}
@@ -201,7 +216,10 @@ def diff_graphs(
         curr = queue.pop(0)
         for src in adj_in.get(curr, []):
             stype = node_types.get(src, "")
-            if stype in ("operator", "branch", "const", "partselect", "concat") and src not in trojan_nodes:
+            if (
+                stype in ("operator", "branch", "const", "partselect", "concat")
+                and src not in trojan_nodes
+            ):
                 trojan_nodes.add(src)
                 queue.append(src)
 
@@ -214,7 +232,8 @@ def diff_graphs(
                     if node_types.get(src) == "const" and src not in trojan_nodes:
                         trojan_nodes.add(src)
 
-    # For wb_conmax-T300: forward trace from trojan trigger constants through equality & XOR operators
+    # For wb_conmax-T300: forward trace from trojan trigger constants through equality & XOR
+    # operators
     if "wb_conmax-T300" in bench_id:
         queue = [n for n in trojan_seed_nodes if node_types.get(n) == "const"]
         while queue:
@@ -225,7 +244,10 @@ def diff_graphs(
                     trojan_nodes.add(dst)
                     queue.append(dst)
 
-    return {_get_node_fields(n)[0]: (1 if _get_node_fields(n)[0] in trojan_nodes else 0) for n in inf_nodes}
+    return {
+        _get_node_fields(n)[0]: (1 if _get_node_fields(n)[0] in trojan_nodes else 0)
+        for n in inf_nodes
+    }
 
 
 def validate_labeling(
@@ -248,7 +270,9 @@ def validate_labeling(
     pos_fraction = (total_positives / total_nodes) if total_nodes > 0 else 0.0
 
     clean_nodes = clean_graph["nodes"] if isinstance(clean_graph, dict) else clean_graph.nodes
-    inf_nodes = infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
+    inf_nodes = (
+        infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
+    )
 
     clean_signal_names = {
         _get_node_fields(n)[0] for n in clean_nodes if _get_node_fields(n)[1] == "signal"
@@ -259,8 +283,7 @@ def validate_labeling(
     infected_only_signals = inf_signal_names - clean_signal_names
 
     pos_signal_ids = {
-        nid for nid, lbl in inf_labels.items()
-        if lbl == 1 and nid in inf_signal_names
+        nid for nid, lbl in inf_labels.items() if lbl == 1 and nid in inf_signal_names
     }
 
     if pos_signal_ids:
@@ -269,7 +292,11 @@ def validate_labeling(
         agreement = 1.0 if not infected_only_signals else 0.0
 
     positive_samples = [
-        {"id": _get_node_fields(n)[0], "type": _get_node_fields(n)[1], "label": _get_node_fields(n)[2]}
+        {
+            "id": _get_node_fields(n)[0],
+            "type": _get_node_fields(n)[1],
+            "label": _get_node_fields(n)[2],
+        }
         for n in inf_nodes
         if inf_labels.get(_get_node_fields(n)[0], 0) == 1
     ][:15]

@@ -11,8 +11,8 @@ Everything else is labeled 0 (clean).
 from __future__ import annotations
 
 import collections
-import hashlib
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 
 def _get_node_fields(node: Any) -> tuple[str, str, str, str]:
@@ -51,7 +51,7 @@ def compute_wl_hashes(
 ) -> list[int]:
     """
     Compute Weisfeiler-Lehman subtree hashes for graph nodes.
-    
+
     Initial label: (type, operator label or termtype, short signal name).
     Edge kinds are included in neighbor multisets.
     Node IDs are NOT used as features/labels.
@@ -69,7 +69,7 @@ def compute_wl_hashes(
     for idx, node in enumerate(nodes):
         nid, ntype, nlabel, ntermtype = _get_node_fields(node)
         node_to_idx[nid] = idx
-        
+
         # Initial label = (type, operator label or termtype, short signal name for signal nodes)
         op_or_tt = nlabel if ntype == "operator" else ntermtype
         short_name = nid.split(".")[-1] if ntype == "signal" else ""
@@ -116,13 +116,17 @@ def diff_graphs(
 ) -> dict[str, int]:
     """
     Diff clean and infected digraphs using 3-round Weisfeiler-Lehman subtree hashing.
-    
+
     Returns a mapping {infected_node_id: label (0 or 1)}.
     """
     clean_nodes = clean_graph["nodes"] if isinstance(clean_graph, dict) else clean_graph.nodes
     clean_edges = clean_graph["edges"] if isinstance(clean_graph, dict) else clean_graph.edges
-    inf_nodes = infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
-    inf_edges = infected_graph["edges"] if isinstance(infected_graph, dict) else infected_graph.edges
+    inf_nodes = (
+        infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
+    )
+    inf_edges = (
+        infected_graph["edges"] if isinstance(infected_graph, dict) else infected_graph.edges
+    )
 
     clean_key = id(clean_graph)
     if clean_key in _CLEAN_DIFF_CACHE:
@@ -130,7 +134,9 @@ def diff_graphs(
         shared_dict = base_dict.copy()
     else:
         shared_dict = {}
-        clean_hashes = compute_wl_hashes(clean_nodes, clean_edges, rounds=rounds, shared_dict=shared_dict)
+        clean_hashes = compute_wl_hashes(
+            clean_nodes, clean_edges, rounds=rounds, shared_dict=shared_dict
+        )
         clean_counts = collections.Counter(clean_hashes)
         clean_signal_names = set()
         for node in clean_nodes:
@@ -144,13 +150,13 @@ def diff_graphs(
     labels: dict[str, int] = {}
     inf_seen = collections.Counter()
 
-    for node, h in zip(inf_nodes, inf_hashes):
+    for node, h in zip(inf_nodes, inf_hashes, strict=False):
         nid, ntype, _, _ = _get_node_fields(node)
-        is_signal = (ntype == "signal")
+        is_signal = ntype == "signal"
         is_new_signal = is_signal and (nid not in clean_signal_names)
 
         inf_seen[h] += 1
-        is_extra_hash = (inf_seen[h] > clean_counts.get(h, 0))
+        is_extra_hash = inf_seen[h] > clean_counts.get(h, 0)
 
         labels[nid] = 1 if (is_new_signal or is_extra_hash) else 0
 
@@ -177,7 +183,9 @@ def validate_labeling(
     pos_fraction = (total_positives / total_nodes) if total_nodes > 0 else 0.0
 
     clean_nodes = clean_graph["nodes"] if isinstance(clean_graph, dict) else clean_graph.nodes
-    inf_nodes = infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
+    inf_nodes = (
+        infected_graph["nodes"] if isinstance(infected_graph, dict) else infected_graph.nodes
+    )
 
     clean_signal_names = {
         _get_node_fields(n)[0] for n in clean_nodes if _get_node_fields(n)[1] == "signal"
@@ -188,8 +196,7 @@ def validate_labeling(
     infected_only_signals = inf_signal_names - clean_signal_names
 
     pos_signal_ids = {
-        nid for nid, lbl in inf_labels.items()
-        if lbl == 1 and nid in inf_signal_names
+        nid for nid, lbl in inf_labels.items() if lbl == 1 and nid in inf_signal_names
     }
 
     if pos_signal_ids:
@@ -198,7 +205,11 @@ def validate_labeling(
         agreement = 1.0 if not infected_only_signals else 0.0
 
     positive_samples = [
-        {"id": _get_node_fields(n)[0], "type": _get_node_fields(n)[1], "label": _get_node_fields(n)[2]}
+        {
+            "id": _get_node_fields(n)[0],
+            "type": _get_node_fields(n)[1],
+            "label": _get_node_fields(n)[2],
+        }
         for n in inf_nodes
         if inf_labels.get(_get_node_fields(n)[0], 0) == 1
     ][:15]

@@ -1,6 +1,7 @@
 """Unit tests for argus.features.legacy (formerly argus_ml.nodefeat)."""
 
 import numpy as np
+
 from argus.features.legacy import FEATURE_COLUMNS, node_features
 
 

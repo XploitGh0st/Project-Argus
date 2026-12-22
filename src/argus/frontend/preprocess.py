@@ -102,23 +102,19 @@ def flatten(paths: Iterable[str | Path]) -> str:
 # ---------------------------------------------------------------------------
 _SIZED_LITERAL_SPACE = re.compile(r"(\d+)'([bBdDhHoO])\s+")
 _INCLUDE_RE = re.compile(r'^\s*`include\s+"([^"]+)"', re.MULTILINE)
-_DEFINE_SIMPLE = re.compile(r'^\s*`define\s+(\w+)\s+(.*?)(?:\s*//.*)?$', re.MULTILINE)
-_DEFINE_FUNC = re.compile(
-    r'^\s*`define\s+(\w+)\(([^)]*)\)\s+(.*?)(?:\s*//.*)?$', re.MULTILINE
-)
-_UNDEF_RE = re.compile(r'^\s*`undef\s+(\w+)', re.MULTILINE)
-_TIMESCALE_RE = re.compile(r'^\s*`timescale\b[^\n]*', re.MULTILINE)
-_MACRO_USE = re.compile(r'`(\w+)(?:\(([^)]*)\))?')
-_IFDEF_RE = re.compile(
-    r'^\s*`(ifdef|ifndef|elsif)\s+(\w+)', re.MULTILINE
-)
-_ELSE_RE = re.compile(r'^\s*`else\b', re.MULTILINE)
-_ENDIF_RE = re.compile(r'^\s*`endif\b', re.MULTILINE)
-_EMPTY_PORT = re.compile(r',\s*,')
-_EMPTY_PORT_FIRST = re.compile(r'\(\s*,')
-_EMPTY_PORT_LAST = re.compile(r',\s*\)')
+_DEFINE_SIMPLE = re.compile(r"^\s*`define\s+(\w+)\s+(.*?)(?:\s*//.*)?$", re.MULTILINE)
+_DEFINE_FUNC = re.compile(r"^\s*`define\s+(\w+)\(([^)]*)\)\s+(.*?)(?:\s*//.*)?$", re.MULTILINE)
+_UNDEF_RE = re.compile(r"^\s*`undef\s+(\w+)", re.MULTILINE)
+_TIMESCALE_RE = re.compile(r"^\s*`timescale\b[^\n]*", re.MULTILINE)
+_MACRO_USE = re.compile(r"`(\w+)(?:\(([^)]*)\))?")
+_IFDEF_RE = re.compile(r"^\s*`(ifdef|ifndef|elsif)\s+(\w+)", re.MULTILINE)
+_ELSE_RE = re.compile(r"^\s*`else\b", re.MULTILINE)
+_ENDIF_RE = re.compile(r"^\s*`endif\b", re.MULTILINE)
+_EMPTY_PORT = re.compile(r",\s*,")
+_EMPTY_PORT_FIRST = re.compile(r"\(\s*,")
+_EMPTY_PORT_LAST = re.compile(r",\s*\)")
 _MODULE_BODY_RE = re.compile(
-    r'\bmodule\s+(\w+)\s*(?:#\s*\([^)]*\)\s*)?\(([^)]*)\)\s*;',
+    r"\bmodule\s+(\w+)\s*(?:#\s*\([^)]*\)\s*)?\(([^)]*)\)\s*;",
     re.DOTALL,
 )
 
@@ -157,7 +153,7 @@ def normalize_verilog(
             p2 = d / base_name
             if p2.is_file():
                 return p2.read_text(encoding="utf-8", errors="replace")
-        raise FileNotFoundError(f"`include \"{inc_name}\" not found in {search}")
+        raise FileNotFoundError(f'`include "{inc_name}" not found in {search}')
 
     # ---- Phase 1: expand includes ----
     # Build a single text with includes expanded
@@ -187,11 +183,11 @@ def normalize_verilog(
                 if inc_name not in resolved_files:
                     resolved_files[inc_name] = _resolve_include(inc_name, from_dir)
                 inc_text = resolved_files[inc_name]
-                new_text = new_text[:m.start()] + inc_text + new_text[m.end():]
-                log.append(f"include: expanded `include \"{inc_name}\"")
+                new_text = new_text[: m.start()] + inc_text + new_text[m.end() :]
+                log.append(f'include: expanded `include "{inc_name}"')
             except FileNotFoundError as e:
                 log.append(f"include: WARNING {e}")
-                new_text = new_text[:m.start()] + f"// FAILED: {m.group(0)}" + new_text[m.end():]
+                new_text = new_text[: m.start()] + f"// FAILED: {m.group(0)}" + new_text[m.end() :]
         combined = new_text
 
     # ---- Phase 2: drop timescale ----
@@ -236,7 +232,7 @@ def _expand_macros(text: str, log: list[str]) -> str:
         stripped = line.lstrip()
 
         # `define
-        m = re.match(r'\s*`define\s+(\w+)\(([^)]*)\)\s+(.*)', line)
+        m = re.match(r"\s*`define\s+(\w+)\(([^)]*)\)\s+(.*)", line)
         if m and _is_active(cond_stack):
             name, params, body = m.group(1), m.group(2).split(","), m.group(3).rstrip()
             params = [p.strip() for p in params]
@@ -245,7 +241,7 @@ def _expand_macros(text: str, log: list[str]) -> str:
             i += 1
             continue
 
-        m = re.match(r'\s*`define\s+(\w+)\s+(.*)', line)
+        m = re.match(r"\s*`define\s+(\w+)\s+(.*)", line)
         if m and _is_active(cond_stack):
             name, body = m.group(1), m.group(2).rstrip()
             # Handle line continuation
@@ -253,27 +249,27 @@ def _expand_macros(text: str, log: list[str]) -> str:
                 i += 1
                 body = body[:-1] + lines[i].rstrip()
             # Strip trailing inline comment
-            body = re.sub(r'\s*//.*$', '', body)
+            body = re.sub(r"\s*//.*$", "", body)
             defines[name] = (body, None)
             log.append(f"define: `{name} = {body[:60]}")
             i += 1
             continue
 
-        m = re.match(r'\s*`define\s+(\w+)\s*$', line)
+        m = re.match(r"\s*`define\s+(\w+)\s*$", line)
         if m and _is_active(cond_stack):
             defines[m.group(1)] = ("", None)
             i += 1
             continue
 
         # `undef
-        m = re.match(r'\s*`undef\s+(\w+)', line)
+        m = re.match(r"\s*`undef\s+(\w+)", line)
         if m and _is_active(cond_stack):
             defines.pop(m.group(1), None)
             i += 1
             continue
 
         # `ifdef / `ifndef
-        m = re.match(r'\s*`(ifdef|ifndef)\s+(\w+)', line)
+        m = re.match(r"\s*`(ifdef|ifndef)\s+(\w+)", line)
         if m:
             directive, macro = m.group(1), m.group(2)
             defined = macro in defines
@@ -284,7 +280,7 @@ def _expand_macros(text: str, log: list[str]) -> str:
             continue
 
         # `elsif
-        m = re.match(r'\s*`elsif\s+(\w+)', line)
+        m = re.match(r"\s*`elsif\s+(\w+)", line)
         if m:
             macro = m.group(1)
             if cond_stack:
@@ -344,9 +340,21 @@ def _substitute_macros(line: str, defines: dict[str, tuple[str, list[str] | None
             break
         name = m.group(1)
         # Skip known Verilog compiler directives that are not user macros
-        if name in ("include", "define", "undef", "ifdef", "ifndef", "else",
-                     "elsif", "endif", "timescale", "celldefine", "endcelldefine",
-                     "default_nettype", "resetall"):
+        if name in (
+            "include",
+            "define",
+            "undef",
+            "ifdef",
+            "ifndef",
+            "else",
+            "elsif",
+            "endif",
+            "timescale",
+            "celldefine",
+            "endcelldefine",
+            "default_nettype",
+            "resetall",
+        ):
             break
         if name not in defines:
             # Unknown macro — leave it (will cause parse error, caught later)
@@ -356,18 +364,17 @@ def _substitute_macros(line: str, defines: dict[str, tuple[str, list[str] | None
             # Function-like macro
             args = m.group(2).split(",")
             expanded = body
-            for p, a in zip(params, args):
-                expanded = re.sub(rf'\b{re.escape(p.strip())}\b', a.strip(), expanded)
-            line = line[:m.start()] + expanded + line[m.end():]
+            for p, a in zip(params, args, strict=False):
+                expanded = re.sub(rf"\b{re.escape(p.strip())}\b", a.strip(), expanded)
+            line = line[: m.start()] + expanded + line[m.end() :]
         else:
-            line = line[:m.start()] + body + line[m.end():]
+            line = line[: m.start()] + body + line[m.end() :]
     return line
 
 
 def _fix_empty_ports(text: str, log: list[str]) -> str:
     """Replace empty positional ports with dummy wires."""
     counter = [0]
-    modules_text = text
 
     def _process_module(m: re.Match) -> str:
         mod_name = m.group(0)  # full match
@@ -383,12 +390,11 @@ def _fix_empty_ports(text: str, log: list[str]) -> str:
     out_lines: list[str] = []
     current_module: str | None = None
     wire_decls: list[str] = []
-    module_start_idx: int = -1
     insert_after_idx: int = -1
 
-    for idx, line in enumerate(lines):
+    for _idx, line in enumerate(lines):
         # Detect module declaration start
-        mm = re.match(r'\s*module\s+(\w+)', line)
+        mm = re.match(r"\s*module\s+(\w+)", line)
         if mm:
             # Flush any pending wire decls from previous module
             if wire_decls and insert_after_idx >= 0:
@@ -397,7 +403,6 @@ def _fix_empty_ports(text: str, log: list[str]) -> str:
                     insert_after_idx += 1
                 wire_decls = []
             current_module = mm.group(1)
-            module_start_idx = len(out_lines)
             insert_after_idx = -1
 
         # Detect end of module port list (the ;)
@@ -412,19 +417,19 @@ def _fix_empty_ports(text: str, log: list[str]) -> str:
             if m:
                 wire_name = f"__unconn_{counter[0]}"
                 counter[0] += 1
-                new_line = new_line[:m.start()] + f", {wire_name}," + new_line[m.end():]
+                new_line = new_line[: m.start()] + f", {wire_name}," + new_line[m.end() :]
                 wire_decls.append(f"  wire {wire_name};")
                 log.append(f"empty_port: inserted {wire_name} in {current_module or '?'}")
             m = _EMPTY_PORT_FIRST.search(new_line)
             if m:
                 wire_name = f"__unconn_{counter[0]}"
                 counter[0] += 1
-                new_line = new_line[:m.start()] + f"({wire_name}," + new_line[m.end():]
+                new_line = new_line[: m.start()] + f"({wire_name}," + new_line[m.end() :]
                 wire_decls.append(f"  wire {wire_name};")
                 log.append(f"empty_port: inserted {wire_name} in {current_module or '?'}")
 
         # Detect endmodule
-        if re.match(r'\s*endmodule\b', line):
+        if re.match(r"\s*endmodule\b", line):
             # Insert wire decls before endmodule
             if wire_decls and insert_after_idx >= 0:
                 for wd in wire_decls:
@@ -450,38 +455,48 @@ def _add_implicit_wires(text: str, log: list[str]) -> str:
     without declaration, declare implicit wire.
     """
     decl_pats = [
-        r'\b(?:input|output|inout|wire|reg|integer|genvar|real)\s+(?:(?:signed|reg)\s+)?(?:\[[^\]]+\]\s+)?([^;]+);',
-        r'\bparameter\s+(?:\[[^\]]+\]\s+)?(\w+)',
-        r'\blocalparam\s+(?:\[[^\]]+\]\s+)?(\w+)',
+        r"\b(?:input|output|inout|wire|reg|integer|genvar|real)\s+(?:(?:signed|reg)\s+)?(?:\[[^\]]+\]\s+)?([^;]+);",
+        r"\bparameter\s+(?:\[[^\]]+\]\s+)?(\w+)",
+        r"\blocalparam\s+(?:\[[^\]]+\]\s+)?(\w+)",
     ]
-    mod_pattern = re.compile(r'\bmodule\s+(\w+)\s*(?:\(([^)]*)\))?\s*;(.*?)endmodule', re.DOTALL)
+    mod_pattern = re.compile(r"\bmodule\s+(\w+)\s*(?:\(([^)]*)\))?\s*;(.*?)endmodule", re.DOTALL)
 
-    def repl_mod(m):
+    def repl_mod(m: re.Match[str]) -> str:
         mod_name = m.group(1)
         ports_hdr = m.group(2) or ""
         body = m.group(3)
 
         declared = set()
-        for p in re.findall(r'\b([a-zA-Z_]\w*)\b', ports_hdr):
+        for p in re.findall(r"\b([a-zA-Z_]\w*)\b", ports_hdr):
             declared.add(p)
         for pat in decl_pats:
             for match in re.finditer(pat, body):
-                for ident in re.findall(r'\b([a-zA-Z_]\w*)\b', match.group(1)):
+                for ident in re.findall(r"\b([a-zA-Z_]\w*)\b", match.group(1)):
                     declared.add(ident)
 
         # Find instances in body
-        inst_pat = re.compile(r'\b([a-zA-Z_]\w*)\s+([a-zA-Z_]\w*)\s*\(([^;]+)\)\s*;')
+        inst_pat = re.compile(r"\b([a-zA-Z_]\w*)\s+([a-zA-Z_]\w*)\s*\(([^;]+)\)\s*;")
         new_wires = []
         for inst_m in inst_pat.finditer(body):
             mod_type, inst_name, ports_str = inst_m.groups()
-            if mod_type in ('module', 'function', 'task', 'begin', 'fork', 'case', 'always', 'initial', 'assign'):
+            if mod_type in (
+                "module",
+                "function",
+                "task",
+                "begin",
+                "fork",
+                "case",
+                "always",
+                "initial",
+                "assign",
+            ):
                 continue
-            for arg in re.findall(r'(?:\.\w+\s*\(\s*)?([a-zA-Z_]\w*)', ports_str):
+            for arg in re.findall(r"(?:\.\w+\s*\(\s*)?([a-zA-Z_]\w*)", ports_str):
                 if (
                     arg not in declared
                     and arg not in new_wires
-                    and not re.match(r'^(b|d|h|o)[0-9a-fA-F]+$', arg, re.I)
-                    and not arg.startswith('__unconn_')
+                    and not re.match(r"^(b|d|h|o)[0-9a-fA-F]+$", arg, re.I)
+                    and not arg.startswith("__unconn_")
                 ):
                     new_wires.append(arg)
 

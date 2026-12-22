@@ -32,8 +32,8 @@ from pyverilog.dataflow.dataflow import (
 )
 
 from argus.graph.analysis import analyze_ast
-from argus.graph.inputs import load_ast_input
 from argus.graph.dfg_types import DFGResult, Edge, Node
+from argus.graph.inputs import load_ast_input
 
 __all__ = ["build_dfg"]
 

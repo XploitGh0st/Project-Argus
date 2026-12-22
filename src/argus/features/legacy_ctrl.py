@@ -1,5 +1,6 @@
 """
-argus.features.legacy_ctrl (formerly argus_ml.nodefeat_ctrl) - Guard and control-derived node features and score smoothing.
+argus.features.legacy_ctrl (formerly argus_ml.nodefeat_ctrl) - Guard and control-derived
+node features and score smoothing.
 
 Extracts 13 NEW guard and control-derived numerical features per node on RTL dependency digraphs:
 1. n_guard_conds: log1p distinct guard roots within 1-2 control_dep hops
@@ -23,17 +24,14 @@ smooth_scores(p, edges, alpha, iters, edge_kinds)
 from __future__ import annotations
 
 import collections
-import json
-import math
 import re
-from pathlib import Path
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 import scipy.sparse as sp
 import scipy.stats as stats
 from scipy.sparse.csgraph import connected_components
-
 
 CTRL_FEATURE_COLUMNS = [
     "n_guard_conds",
@@ -84,8 +82,14 @@ def _is_cmp_op(label: str) -> bool:
     if not label:
         return False
     return label in (
-        "Eq", "Eql", "NotEq", "NotEql",
-        "LessThan", "GreaterThan", "LessEq", "GreaterEq"
+        "Eq",
+        "Eql",
+        "NotEq",
+        "NotEql",
+        "LessThan",
+        "GreaterThan",
+        "LessEq",
+        "GreaterEq",
     )
 
 
@@ -123,10 +127,14 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
     fsm_nodes = np.zeros(N, dtype=np.float32)
     output_nodes = np.zeros(N, dtype=np.float32)
 
-    for i, n in enumerate(nodes):
+    for i, _n in enumerate(nodes):
         t = type_arr[i]
         lbl = label_arr[i].lower()
-        tt = [str(x).lower() for x in termtype_arr[i]] if isinstance(termtype_arr[i], list) else [str(termtype_arr[i]).lower()]
+        tt = (
+            [str(x).lower() for x in termtype_arr[i]]
+            if isinstance(termtype_arr[i], list)
+            else [str(termtype_arr[i]).lower()]
+        )
         if t == "fsm_state" or "state" in lbl:
             fsm_nodes[i] = 1.0
         if "output" in tt:
@@ -152,8 +160,7 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
 
     # Build sparse adjacency matrices
     adj_ctrl = sp.csr_matrix(
-        (np.ones(len(ctrl_rows), dtype=np.float32), (ctrl_rows, ctrl_cols)),
-        shape=(N, N)
+        (np.ones(len(ctrl_rows), dtype=np.float32), (ctrl_rows, ctrl_cols)), shape=(N, N)
     )
     adj_bwd_ctrl = adj_ctrl.T.tocsr()
 
@@ -182,7 +189,7 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
             is_cmp[i] = 1.0
 
     if df_rows:
-        for s, d in zip(df_rows, df_cols):
+        for s, d in zip(df_rows, df_cols, strict=False):
             if is_cmp[d] == 1.0 and is_const[s] == 1.0:
                 cmp_width[d] = max(cmp_width[d], const_w[s])
 
@@ -190,7 +197,7 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
     # If a signal is directly fed by a comparator, inherit comparator rarity
     node_rarity = np.clip(cmp_width / 32.0, 0.0, 1.0).astype(np.float32)
     if df_rows:
-        for s, d in zip(df_rows, df_cols):
+        for s, d in zip(df_rows, df_cols, strict=False):
             if is_cmp[s] == 1.0 and node_rarity[s] > node_rarity[d]:
                 node_rarity[d] = node_rarity[s]
 
@@ -240,8 +247,7 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
 
     # 8. guard_cone_size (backward dataflow cone size of guard within 4 hops)
     adj_df = sp.csr_matrix(
-        (np.ones(len(df_rows), dtype=np.float32), (df_rows, df_cols)),
-        shape=(N, N)
+        (np.ones(len(df_rows), dtype=np.float32), (df_rows, df_cols)), shape=(N, N)
     )
     adj_bwd_df = (adj_df.T > 0).astype(np.float32)
     v1 = adj_bwd_df
@@ -277,9 +283,11 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
     if output_nodes.sum() > 0:
         # 10-hop backward reachability from primary outputs
         adj_all = sp.csr_matrix(
-            (np.ones(len(df_rows) + len(ctrl_rows), dtype=np.float32),
-             (df_rows + ctrl_rows, df_cols + ctrl_cols)),
-            shape=(N, N)
+            (
+                np.ones(len(df_rows) + len(ctrl_rows), dtype=np.float32),
+                (df_rows + ctrl_rows, df_cols + ctrl_cols),
+            ),
+            shape=(N, N),
         )
         adj_bwd_all = (adj_all.T > 0).astype(np.float32)
         vo = output_nodes.copy()
@@ -289,9 +297,7 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
         reaches_output = np.maximum(reaches_output, vo)
 
     guarded_reaches_output = np.where(
-        (guard_rarity_max >= 0.5) & (reaches_output > 0),
-        1.0,
-        0.0
+        (guard_rarity_max >= 0.5) & (reaches_output > 0), 1.0, 0.0
     ).astype(np.float32)
 
     # 12, 13. Design-relative percentiles
@@ -299,21 +305,23 @@ def extract_ctrl_features(digraph_dict: dict[str, Any]) -> tuple[np.ndarray, lis
     pct_guard_set_size_inv = (stats.rankdata(guard_set_size_inv) / float(N)).astype(np.float32)
 
     # Stack columns
-    X_ctrl = np.column_stack([
-        n_guard_conds,
-        guard_rarity_max,
-        guard_rarity_min,
-        guard_rarity_sum,
-        guard_set_size_min,
-        guard_set_size_inv,
-        guard_depth,
-        guard_cone_size,
-        guard_in_counter,
-        guard_is_fsm,
-        guarded_reaches_output,
-        pct_guard_rarity_max,
-        pct_guard_set_size_inv,
-    ]).astype(np.float32)
+    X_ctrl = np.column_stack(
+        [
+            n_guard_conds,
+            guard_rarity_max,
+            guard_rarity_min,
+            guard_rarity_sum,
+            guard_set_size_min,
+            guard_set_size_inv,
+            guard_depth,
+            guard_cone_size,
+            guard_in_counter,
+            guard_is_fsm,
+            guarded_reaches_output,
+            pct_guard_rarity_max,
+            pct_guard_set_size_inv,
+        ]
+    ).astype(np.float32)
 
     # Zero any NaNs/Infs defensively
     np.nan_to_num(X_ctrl, copy=False, nan=0.0, posinf=0.0, neginf=0.0)
@@ -327,7 +335,7 @@ def smooth_scores(
     node_to_idx: dict[str, int],
     alpha: float = 0.3,
     iters: int = 2,
-    edge_kinds: tuple[str, ...] = ("control_dep", "dataflow")
+    edge_kinds: tuple[str, ...] = ("control_dep", "dataflow"),
 ) -> np.ndarray:
     """
     Graph score smoothing:
@@ -369,7 +377,7 @@ def smooth_scores(
     norm_adj = D_inv.dot(adj)
 
     p_curr = p.copy().astype(np.float32)
-    deg_zero_mask = (deg == 0)
+    deg_zero_mask = deg == 0
 
     for _ in range(iters):
         neigh_mean = norm_adj.dot(p_curr)
@@ -403,7 +411,9 @@ def tune_smoothing_alpha(
     alpha_scores: dict[float, list[float]] = {a: [] for a in candidate_alphas}
 
     for inner_h_fam in train_fams:
-        inner_train_bids = [bid for fam, bids in train_bids_by_family.items() if fam != inner_h_fam for bid in bids]
+        inner_train_bids = [
+            bid for fam, bids in train_bids_by_family.items() if fam != inner_h_fam for bid in bids
+        ]
         inner_test_bids = train_bids_by_family[inner_h_fam]
 
         # Prepare downsampled train matrix
@@ -415,7 +425,9 @@ def tune_smoothing_alpha(
             y = bd["y"]
             pos_idx = np.where(y == 1)[0]
             neg_idx = np.where(y == 0)[0]
-            s_neg = rng.choice(neg_idx, size=min(len(neg_idx), 20 * max(1, len(pos_idx))), replace=False)
+            s_neg = rng.choice(
+                neg_idx, size=min(len(neg_idx), 20 * max(1, len(pos_idx))), replace=False
+            )
             sel = np.concatenate([pos_idx, s_neg])
             rng.shuffle(sel)
             X_tr_list.append(X[sel])
@@ -445,12 +457,7 @@ def tune_smoothing_alpha(
                 bd = data[bid]
                 p_raw = raw_preds[bid]
                 p_sm = smooth_scores(
-                    p_raw,
-                    bd["edges"],
-                    bd["node_to_idx"],
-                    alpha=a,
-                    iters=2,
-                    edge_kinds=edge_kinds
+                    p_raw, bd["edges"], bd["node_to_idx"], alpha=a, iters=2, edge_kinds=edge_kinds
                 )
                 if np.sum(bd["y"] == 1) > 0:
                     try:
@@ -471,4 +478,3 @@ def tune_smoothing_alpha(
             best_alpha = a
 
     return best_alpha
-

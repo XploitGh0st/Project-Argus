@@ -23,21 +23,13 @@ def merge_graphs(cfg_doc: dict[str, Any], dfg_doc: dict[str, Any]) -> DigraphRes
     # 1. Load DFG nodes and edges
     for n in dfg_doc["nodes"]:
         nodes[n["id"]] = Node(
-            id=n["id"],
-            type=n["type"],
-            label=n["label"],
-            termtype=tuple(n.get("termtype", []))
+            id=n["id"], type=n["type"], label=n["label"], termtype=tuple(n.get("termtype", []))
         )
 
     dfg_edges = dfg_doc["edges"]
     sequential_set: set[tuple[str, str]] = set()
     for e in dfg_edges:
-        edges.append(Edge(
-            src=e["src"],
-            dst=e["dst"],
-            label=e["label"],
-            kind="dataflow"
-        ))
+        edges.append(Edge(src=e["src"], dst=e["dst"], label=e["label"], kind="dataflow"))
         if e.get("sequential", False):
             sequential_set.add((e["src"], e["dst"]))
 
@@ -52,7 +44,9 @@ def merge_graphs(cfg_doc: dict[str, Any], dfg_doc: dict[str, Any]) -> DigraphRes
         for state in fsm["states"]:
             state_id = f"state_{fsm['signal']}_{state}"
             nodes[state_id] = Node(id=state_id, type="fsm_state", label=str(state))
-            edges.append(Edge(src=fsm["signal"], dst=state_id, label="has_state", kind="control_dep"))
+            edges.append(
+                Edge(src=fsm["signal"], dst=state_id, label="has_state", kind="control_dep")
+            )
         for t in fsm["transitions"]:
             src_id = f"state_{fsm['signal']}_{t['src']}"
             dst_id = f"state_{fsm['signal']}_{t['dst']}"
@@ -85,7 +79,7 @@ def merge_graphs(cfg_doc: dict[str, Any], dfg_doc: dict[str, Any]) -> DigraphRes
             n = nodes.get(curr)
             if n and n.type == "branch":
                 branches_found.add(curr)
-            for src_id, lbl, seq in adj.get(curr, []):
+            for src_id, _lbl, seq in adj.get(curr, []):
                 if not seq:
                     q.append(src_id)
 
@@ -102,14 +96,16 @@ def merge_graphs(cfg_doc: dict[str, Any], dfg_doc: dict[str, Any]) -> DigraphRes
                 cond_visited.add(c)
                 n = nodes.get(c)
                 # Walk backward through non-sequential edges
-                preds = [(s, lbl, seq) for s, lbl, seq in adj.get(c, []) if not seq and lbl != "assign"]
-                assign_preds = [(s, lbl, seq) for s, lbl, seq in adj.get(c, []) if not seq and lbl == "assign"]
+                preds = [
+                    (s, lbl, seq) for s, lbl, seq in adj.get(c, []) if not seq and lbl != "assign"
+                ]
+                assign_preds = [
+                    (s, lbl, seq) for s, lbl, seq in adj.get(c, []) if not seq and lbl == "assign"
+                ]
                 # A node is a root if it has no non-assign non-sequential predecessors
                 # and either: has no predecessors at all, or is a signal/const
                 all_nonsec = preds + assign_preds
-                if not all_nonsec:
-                    roots.add(c)
-                elif n and n.type in ("signal", "const") and not assign_preds:
+                if not all_nonsec or (n and n.type in ("signal", "const") and not assign_preds):
                     roots.add(c)
                 elif n and n.type in ("signal", "const") and assign_preds:
                     # Signal with incoming assign: trace through it
@@ -123,10 +119,8 @@ def merge_graphs(cfg_doc: dict[str, Any], dfg_doc: dict[str, Any]) -> DigraphRes
                 pair = (root, assigned_signal)
                 if pair not in ctrl_dep_set and root != assigned_signal:
                     ctrl_dep_set.add(pair)
-                    edges.append(Edge(src=root, dst=assigned_signal, label="control_dep", kind="control_dep"))
+                    edges.append(
+                        Edge(src=root, dst=assigned_signal, label="control_dep", kind="control_dep")
+                    )
 
-    return DigraphResult(
-        top_module=top_module,
-        nodes=tuple(nodes.values()),
-        edges=tuple(edges)
-    )
+    return DigraphResult(top_module=top_module, nodes=tuple(nodes.values()), edges=tuple(edges))

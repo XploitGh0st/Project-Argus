@@ -8,6 +8,7 @@ from argus.graph.dfg import build_dfg
 HERE = Path(__file__).parent
 EXPECTED_DIR = HERE.parents[1] / "fixtures" / "golden" / "v1" / "dfg"
 
+
 @pytest.mark.parametrize(
     "design",
     [
@@ -31,11 +32,11 @@ def test_build_dfg_matches_golden(design: str) -> None:
     assert output["top_module"] == expected["top_module"]
     assert output["kind"] == expected["kind"]
     assert output["schema_version"] == expected["schema_version"]
-    
+
     # Sort nodes and edges for comparison since dictionary iteration order might differ
     def sort_nodes(nodes):
         return sorted(nodes, key=lambda n: n["id"])
-        
+
     def sort_edges(edges):
         return sorted(edges, key=lambda e: (e["src"], e["dst"], e["label"]))
 
@@ -46,8 +47,8 @@ def test_build_dfg_matches_golden(design: str) -> None:
 def test_build_dfg_requires_top_module_for_in_memory_ast():
     class Source:
         pass
-        
+
     mock_source = Source()
-    
+
     with pytest.raises(ValueError, match="top_module is required"):
         build_dfg(mock_source)

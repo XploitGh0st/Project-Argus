@@ -45,8 +45,7 @@ class DigraphResult:
             "top_module": self.top_module,
             "nodes": nodes,
             "edges": [
-                {"src": e.src, "dst": e.dst, "label": e.label, "kind": e.kind}
-                for e in self.edges
+                {"src": e.src, "dst": e.dst, "label": e.label, "kind": e.kind} for e in self.edges
             ],
         }
 

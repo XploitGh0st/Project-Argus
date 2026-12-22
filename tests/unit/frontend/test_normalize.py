@@ -1,5 +1,5 @@
 """Unit tests for normalize_verilog."""
-import pytest
+
 from argus.frontend.preprocess import normalize_verilog
 
 
@@ -7,7 +7,7 @@ def test_sized_literal_space():
     text = {"t.v": "module m; wire [33:0] x = 34'b 0011; endmodule"}
     norm, log = normalize_verilog(text)
     assert "34'b0011" in norm
-    assert any("sized_literal" in l for l in log)
+    assert any("sized_literal" in entry for entry in log)
 
 
 def test_include_expansion(tmp_path):
@@ -16,14 +16,14 @@ def test_include_expansion(tmp_path):
     text = {"f.v": '`include "inc.h"\nmodule m; wire x = X; endmodule'}
     norm, log = normalize_verilog(text, [str(tmp_path)])
     assert "parameter X = 1;" in norm
-    assert any("include" in l for l in log)
+    assert any("include" in entry for entry in log)
 
 
 def test_define_expansion():
     text = {"t.v": "`define WIDTH 8\nmodule m; wire [`WIDTH-1:0] x; endmodule"}
     norm, log = normalize_verilog(text)
     assert "8-1:0" in norm or "[8-1:0]" in norm
-    assert any("define" in l for l in log)
+    assert any("define" in entry for entry in log)
 
 
 def test_ifdef():
@@ -45,14 +45,14 @@ def test_empty_port():
     norm, log = normalize_verilog(text)
     assert ",," not in norm
     assert "__unconn_" in norm
-    assert any("empty_port" in l for l in log)
+    assert any("empty_port" in entry for entry in log)
 
 
 def test_timescale_drop():
     text = {"t.v": "`timescale 1ns/1ps\nmodule m; endmodule"}
     norm, log = normalize_verilog(text)
     assert "`timescale" not in norm
-    assert any("timescale" in l for l in log)
+    assert any("timescale" in entry for entry in log)
 
 
 def test_define_func():

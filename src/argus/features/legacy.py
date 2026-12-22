@@ -1,5 +1,6 @@
 """
-argus.features.legacy (formerly argus_ml.nodefeat) - Engineered node feature extraction on RTL dependency digraphs.
+argus.features.legacy (formerly argus_ml.nodefeat) - Engineered node feature extraction
+on RTL dependency digraphs.
 
 Extracts fixed-dimension numerical features per node without using signal names,
 instance names, or node IDs.
@@ -10,60 +11,79 @@ from __future__ import annotations
 import collections
 import math
 import re
-from typing import Any, Sequence
+from typing import Any
 
 import numpy as np
 import scipy.sparse as sp
-from scipy.sparse.csgraph import connected_components, shortest_path
-
+from scipy.sparse.csgraph import connected_components
 
 TYPE_LIST = ["signal", "const", "operator", "branch", "fsm_state"]
 TERMTYPE_LIST = ["wire", "reg", "input", "output", "inout", "parameter", "localparam", "other"]
 OP_CAT_LIST = [
-    "cmp_eq", "cmp_neq", "cmp_rel", "arith_add", "arith_sub",
-    "arith_other", "logic_and", "logic_or", "logic_not", "bitwise", "other_op"
+    "cmp_eq",
+    "cmp_neq",
+    "cmp_rel",
+    "arith_add",
+    "arith_sub",
+    "arith_other",
+    "logic_and",
+    "logic_or",
+    "logic_not",
+    "bitwise",
+    "other_op",
 ]
 
 FEATURE_COLUMNS = (
     # 1. Structural Identity (one-hot)
-    [f"type_{t}" for t in TYPE_LIST] +
-    [f"termtype_{tt}" for tt in TERMTYPE_LIST] +
-    [f"opcat_{op}" for op in OP_CAT_LIST] +
-
+    [f"type_{t}" for t in TYPE_LIST]
+    + [f"termtype_{tt}" for tt in TERMTYPE_LIST]
+    + [f"opcat_{op}" for op in OP_CAT_LIST]
+    +
     # 2. Degree Features (raw + log1p)
     [
-        "deg_in_dataflow", "deg_out_dataflow",
-        "deg_in_ctrl", "deg_out_ctrl",
-        "deg_in_fsm", "deg_out_fsm",
-        "deg_in_total", "deg_out_total",
-        "log_deg_in_dataflow", "log_deg_out_dataflow",
-        "log_deg_in_ctrl", "log_deg_out_ctrl",
-        "log_deg_in_fsm", "log_deg_out_fsm",
-        "log_deg_in_total", "log_deg_out_total",
-    ] +
-
+        "deg_in_dataflow",
+        "deg_out_dataflow",
+        "deg_in_ctrl",
+        "deg_out_ctrl",
+        "deg_in_fsm",
+        "deg_out_fsm",
+        "deg_in_total",
+        "deg_out_total",
+        "log_deg_in_dataflow",
+        "log_deg_out_dataflow",
+        "log_deg_in_ctrl",
+        "log_deg_out_ctrl",
+        "log_deg_in_fsm",
+        "log_deg_out_fsm",
+        "log_deg_in_total",
+        "log_deg_out_total",
+    ]
+    +
     # 3. Constant Features
-    ["is_const", "const_width", "const_log2_val", "const_popcount"] +
-
+    ["is_const", "const_width", "const_log2_val", "const_popcount"]
+    +
     # 4. Comparator Features
-    ["is_comparator", "cmp_const_width", "cmp_is_equality"] +
-
+    ["is_comparator", "cmp_const_width", "cmp_is_equality"]
+    +
     # 5. Rarity Features
-    ["rarity_self", "rarity_up_ctrl"] +
-
+    ["rarity_self", "rarity_up_ctrl"]
+    +
     # 6. Counter Patterns
-    ["in_counter_cycle", "counter_scc_size"] +
-
+    ["in_counter_cycle", "counter_scc_size"]
+    +
     # 7. Distances to I/O
-    ["dist_from_input", "dist_to_output"] +
-
+    ["dist_from_input", "dist_to_output"]
+    +
     # 8. Local Neighborhood Aggregates
     [
-        "neigh_mean_in_deg", "neigh_max_in_deg",
-        "neigh_mean_out_deg", "neigh_max_out_deg",
-        "neigh_mean_rarity", "neigh_max_rarity",
-    ] +
-
+        "neigh_mean_in_deg",
+        "neigh_max_in_deg",
+        "neigh_mean_out_deg",
+        "neigh_max_out_deg",
+        "neigh_mean_rarity",
+        "neigh_max_rarity",
+    ]
+    +
     # 9. Design-Relative Percentiles
     ["pct_in_deg", "pct_out_deg", "pct_rarity_up_ctrl"]
 )
@@ -131,6 +151,7 @@ def _multi_source_bfs(adj_csr: sp.csr_matrix, sources: list[int], num_nodes: int
     if not sources or adj_csr.nnz == 0:
         return dist
     from collections import deque
+
     q = deque()
     for s in sources:
         dist[s] = 0.0
@@ -153,7 +174,7 @@ def _multi_source_bfs(adj_csr: sp.csr_matrix, sources: list[int], num_nodes: int
 def node_features(digraph: Any) -> tuple[np.ndarray, list[str], list[str]]:
     """
     Compute engineered node features on a Digraph (or dict with 'nodes', 'edges').
-    
+
     Returns:
         X: np.ndarray of shape (num_nodes, len(FEATURE_COLUMNS)), dtype float32
         columns: list of feature column names
@@ -230,11 +251,11 @@ def node_features(digraph: Any) -> tuple[np.ndarray, list[str], list[str]]:
     data_ones = np.ones(len(all_rows), dtype=np.float32)
     adj_all = sp.csr_matrix((data_ones, (all_rows, all_cols)), shape=(num_nodes, num_nodes))
 
-    def _degree_pair(rows, cols):
+    def _degree_pair(rows: list[int], cols: list[int]) -> tuple[np.ndarray, np.ndarray]:
         in_deg = np.zeros(num_nodes, dtype=np.float32)
         out_deg = np.zeros(num_nodes, dtype=np.float32)
         if rows:
-            for s, d in zip(rows, cols):
+            for s, d in zip(rows, cols, strict=False):
                 out_deg[s] += 1.0
                 in_deg[d] += 1.0
         return in_deg, out_deg
@@ -292,14 +313,19 @@ def node_features(digraph: Any) -> tuple[np.ndarray, list[str], list[str]]:
 
     # Fill comparator constant width from operand inputs
     if df_rows:
-        for s, d in zip(df_rows, df_cols):
+        for s, d in zip(df_rows, df_cols, strict=False):
             if is_cmp[d] == 1.0 and is_const[s] == 1.0:
                 cmp_const_w[d] = max(cmp_const_w[d], const_w[s])
 
     # 5. Rarity
-    sig_keys = [(type_arr[i], termtype_arr[i] if type_arr[i] == "signal" else label_arr[i]) for i in range(num_nodes)]
+    sig_keys = [
+        (type_arr[i], termtype_arr[i] if type_arr[i] == "signal" else label_arr[i])
+        for i in range(num_nodes)
+    ]
     counts = collections.Counter(sig_keys)
-    rarity_self = np.array([math.log1p(1.0 / counts[sig_keys[i]]) for i in range(num_nodes)], dtype=np.float32)
+    rarity_self = np.array(
+        [math.log1p(1.0 / counts[sig_keys[i]]) for i in range(num_nodes)], dtype=np.float32
+    )
 
     # 3-hop backward cone over (control_dep + dataflow)
     bwd_rows = df_cols + ctrl_cols
@@ -319,7 +345,10 @@ def node_features(digraph: Any) -> tuple[np.ndarray, list[str], list[str]]:
     in_counter_cycle = np.zeros(num_nodes, dtype=np.float32)
     counter_scc_size = np.zeros(num_nodes, dtype=np.float32)
     if df_rows:
-        adj_df = sp.csr_matrix((np.ones(len(df_rows), dtype=np.float32), (df_rows, df_cols)), shape=(num_nodes, num_nodes))
+        adj_df = sp.csr_matrix(
+            (np.ones(len(df_rows), dtype=np.float32), (df_rows, df_cols)),
+            shape=(num_nodes, num_nodes),
+        )
         n_scc, scc_labels = connected_components(adj_df, directed=True, connection="strong")
         scc_counts = collections.Counter(scc_labels)
         for i in range(num_nodes):
@@ -383,30 +412,53 @@ def node_features(digraph: Any) -> tuple[np.ndarray, list[str], list[str]]:
         type_mat,
         termtype_mat,
         op_mat,
-        in_df[:, None], out_df[:, None],
-        in_ctrl[:, None], out_ctrl[:, None],
-        in_fsm[:, None], out_fsm[:, None],
-        in_tot[:, None], out_tot[:, None],
-        log_in_df[:, None], log_out_df[:, None],
-        log_in_ctrl[:, None], log_out_ctrl[:, None],
-        log_in_fsm[:, None], log_out_fsm[:, None],
-        log_in_tot[:, None], log_out_tot[:, None],
-        is_const[:, None], const_w[:, None], const_log2[:, None], const_pop[:, None],
-        is_cmp[:, None], cmp_const_w[:, None], cmp_is_eq[:, None],
-        rarity_self[:, None], rarity_up_ctrl[:, None],
-        in_counter_cycle[:, None], counter_scc_size[:, None],
-        dist_from_input[:, None], dist_to_output[:, None],
-        neigh_mean_in_deg[:, None], neigh_max_in_deg[:, None],
-        neigh_mean_out_deg[:, None], neigh_max_out_deg[:, None],
-        neigh_mean_rarity[:, None], neigh_max_rarity[:, None],
-        pct_in_deg[:, None], pct_out_deg[:, None], pct_rarity[:, None],
+        in_df[:, None],
+        out_df[:, None],
+        in_ctrl[:, None],
+        out_ctrl[:, None],
+        in_fsm[:, None],
+        out_fsm[:, None],
+        in_tot[:, None],
+        out_tot[:, None],
+        log_in_df[:, None],
+        log_out_df[:, None],
+        log_in_ctrl[:, None],
+        log_out_ctrl[:, None],
+        log_in_fsm[:, None],
+        log_out_fsm[:, None],
+        log_in_tot[:, None],
+        log_out_tot[:, None],
+        is_const[:, None],
+        const_w[:, None],
+        const_log2[:, None],
+        const_pop[:, None],
+        is_cmp[:, None],
+        cmp_const_w[:, None],
+        cmp_is_eq[:, None],
+        rarity_self[:, None],
+        rarity_up_ctrl[:, None],
+        in_counter_cycle[:, None],
+        counter_scc_size[:, None],
+        dist_from_input[:, None],
+        dist_to_output[:, None],
+        neigh_mean_in_deg[:, None],
+        neigh_max_in_deg[:, None],
+        neigh_mean_out_deg[:, None],
+        neigh_max_out_deg[:, None],
+        neigh_mean_rarity[:, None],
+        neigh_max_rarity[:, None],
+        pct_in_deg[:, None],
+        pct_out_deg[:, None],
+        pct_rarity[:, None],
     ]
 
     X = np.hstack(columns_data).astype(np.float32)
     # Ensure zero NaNs or infinities
     X = np.nan_to_num(X, nan=0.0, posinf=99.0, neginf=-99.0)
 
-    assert X.shape[1] == len(FEATURE_COLUMNS), f"Expected {len(FEATURE_COLUMNS)} features, got {X.shape[1]}"
+    assert X.shape[1] == len(FEATURE_COLUMNS), (
+        f"Expected {len(FEATURE_COLUMNS)} features, got {X.shape[1]}"
+    )
     assert not np.isnan(X).any(), "Features array must contain zero NaNs"
 
     return X, list(FEATURE_COLUMNS), node_ids

@@ -14,8 +14,8 @@ from typing import Any
 from pyverilog.controlflow.controlflow_analyzer import VerilogControlflowAnalyzer
 
 from argus.graph.analysis import analyze_ast
-from argus.graph.inputs import load_ast_input
 from argus.graph.fsm_types import ANY_STATE, FSM, CFGResult, Transition
+from argus.graph.inputs import load_ast_input
 
 __all__ = ["DEFAULT_FSM_HINTS", "build_cfg"]
 
@@ -54,8 +54,13 @@ def _convert_fsm(signal: Any, fsm: Any) -> FSM:
         transitions.append(Transition(ANY_STATE, str(dst), _condition_text(cond)))
         states.add(str(dst))
 
-    transitions.sort(key=lambda t: (_state_sort_key(t.src) if t.src != ANY_STATE else (2, ""),
-                                    _state_sort_key(t.dst), t.condition or ""))
+    transitions.sort(
+        key=lambda t: (
+            _state_sort_key(t.src) if t.src != ANY_STATE else (2, ""),
+            _state_sort_key(t.dst),
+            t.condition or "",
+        )
+    )
     return FSM(
         signal=str(signal),
         delay_cnt=int(fsm.delaycnt),

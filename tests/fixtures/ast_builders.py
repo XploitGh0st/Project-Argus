@@ -95,9 +95,7 @@ def build_traffic_light() -> tuple[v.Source, str]:
             (
                 v.IfStatement(
                     v.Eq(v.Identifier("state"), _const(2, 2)),
-                    v.BlockingSubstitution(
-                        v.Lvalue(v.Identifier("light")), v.Rvalue(_const(3, 2))
-                    ),
+                    v.BlockingSubstitution(v.Lvalue(v.Identifier("light")), v.Rvalue(_const(3, 2))),
                     v.BlockingSubstitution(
                         v.Lvalue(v.Identifier("light")), v.Rvalue(v.Identifier("state"))
                     ),

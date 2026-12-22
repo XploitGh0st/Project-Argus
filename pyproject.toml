@@ -54,7 +54,7 @@ formal = [
 dev = [
     "pytest>=8.0.0",
     "pytest-mock>=3.12.0",
-    "ruff>=0.4.0",
+    "ruff==0.16.10",  # same version as the pre-commit hook
     "pre-commit>=3.5",
 ]
 
@@ -70,7 +70,7 @@ packages = ["src/argus"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["tests/fixtures"]
-addopts = "--import-mode=importlib"
+addopts = ["--import-mode=importlib", "-m", "not slow and not formal"]
 markers = [
     "slow: long-running tests, excluded from the default run",
     "formal: tests that run Yosys/SymbiYosys, excluded from the default run",
@@ -80,6 +80,23 @@ markers = [
 line-length = 100
 target-version = "py310"
 src = ["src", "tests"]
+# Phase 1 scripts are kept as they were (only imports and paths changed in WP0), so that
+# `make reproduce-v1` runs the Phase 1 code; they are not linted or reformatted. The same
+# holds for the historical docs in docs/history/.
+extend-exclude = ["scripts/v1", "docs/history"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
+# ANN401: `Any` is the honest type for pyverilog objects, which ship no type hints.
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+# Type hints are required in src/ (plan section 8); tests and fixture scripts are exempt.
+"tests/**" = ["ANN"]
+# The ~100 replacement methods in the pyverilog patch module mirror untyped pyverilog
+# methods (self, node, scope, ...); annotating them all as Any would add no information.
+"src/argus/_pyverilog/patches.py" = ["ANN001", "ANN202"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true  # pyverilog, networkx stubs etc. are not installed

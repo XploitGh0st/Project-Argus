@@ -47,11 +47,7 @@ class ASTArtifact:
 
     def module_names(self) -> list[str]:
         """Names of all modules defined in the AST."""
-        return [
-            d.name
-            for d in self.ast.description.definitions
-            if type(d).__name__ == "ModuleDef"
-        ]
+        return [d.name for d in self.ast.description.definitions if type(d).__name__ == "ModuleDef"]
 
     def to_dict(self) -> dict[str, Any]:
         """Readable JSON view including the contract header."""
