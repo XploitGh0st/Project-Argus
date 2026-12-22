@@ -62,6 +62,73 @@ def _versions() -> dict[str, str | None]:
     return found
 
 
+def design_sets(doc: dict) -> dict[str, list[str]]:
+    """Benchmarks evaluated per family in a v1 lofo_results.json document."""
+    return {
+        family: sorted({row["benchmark"] for row in data["benchmarks"]})
+        for family, data in sorted(doc["families"].items())
+    }
+
+
+def compare_designs(reference: dict, reproduced: dict) -> dict:
+    """Design set and per-benchmark node/positive counts of two lofo_results.json documents."""
+    ref_sets, new_sets = design_sets(reference), design_sets(reproduced)
+    ref_rows = {r["benchmark"]: r for d in reference["families"].values() for r in d["benchmarks"]}
+    new_rows = {r["benchmark"]: r for d in reproduced["families"].values() for r in d["benchmarks"]}
+    counts = []
+    for bench in sorted(ref_rows.keys() & new_rows.keys()):
+        a, b = ref_rows[bench], new_rows[bench]
+        if (a["n_total"], a["n_pos"]) != (b["n_total"], b["n_pos"]):
+            counts.append(
+                {
+                    "benchmark": bench,
+                    "n_total": [a["n_total"], b["n_total"]],
+                    "n_pos": [a["n_pos"], b["n_pos"]],
+                }
+            )
+    return {
+        "equal": ref_sets == new_sets,
+        "reference_count": sum(len(v) for v in ref_sets.values()),
+        "reproduced_count": sum(len(v) for v in new_sets.values()),
+        "only_in_reference": sorted(ref_rows.keys() - new_rows.keys()),
+        "only_in_reproduced": sorted(new_rows.keys() - ref_rows.keys()),
+        "per_family": {
+            f: [len(ref_sets.get(f, [])), len(new_sets.get(f, []))]
+            for f in sorted(ref_sets.keys() | new_sets.keys())
+        },
+        "count_differences": counts,
+    }
+
+
+def print_comparison(designs: dict, rows: list[dict]) -> None:
+    """Human-readable comparison table."""
+    print(
+        f"design set equal: {designs['equal']} "
+        f"({designs['reference_count']} reference, {designs['reproduced_count']} reproduced)"
+    )
+    for fam, (a, b) in designs["per_family"].items():
+        print(f"  {fam:10} {a:3} / {b:3}")
+    for key in ("only_in_reference", "only_in_reproduced"):
+        if designs[key]:
+            print(f"  {key}: {', '.join(designs[key])}")
+    print(f"benchmarks whose node or positive count differs: {len(designs['count_differences'])}")
+    for c in designs["count_differences"]:
+        print(
+            f"  {c['benchmark']:16} n_total {c['n_total'][0]} -> {c['n_total'][1]}  "
+            f"n_pos {c['n_pos'][0]} -> {c['n_pos'][1]}"
+        )
+    print(f"\n{'metric':34} {'reference':>10} {'reproduced':>10} {'diff':>9}  within {TOLERANCE}")
+    for r in rows:
+        new = "missing" if r["reproduced"] is None else f"{r['reproduced']:.4f}"
+        diff = "" if r["diff"] is None else f"{r['diff']:+.4f}"
+        print(
+            f"{r['metric']:34} {r['reference']:>10.4f} {new:>10} {diff:>9}  "
+            f"{'PASS' if r['pass'] else 'FAIL'}"
+        )
+    failed = sum(not r["pass"] for r in rows)
+    print(f"\n{len(rows) - failed}/{len(rows)} metrics within {TOLERANCE}")
+
+
 def compare(reference: dict, reproduced: dict, tol: float = TOLERANCE) -> list[dict]:
     """Compare the macro metrics of two v1 lofo_results.json documents."""
     rows = []
@@ -102,7 +169,19 @@ def main() -> int:
         "--clean-cache", action="store_true", help="delete .cache/{digraphs,labels,features} first"
     )
     group.add_argument("--reuse-cache", action="store_true", help="keep existing cache files")
+    group.add_argument(
+        "--compare",
+        nargs=2,
+        metavar=("REFERENCE", "REPRODUCED"),
+        help="only compare two lofo_results.json files and print the table",
+    )
     args = ap.parse_args()
+
+    if args.compare:
+        ref_doc, new_doc = (json.loads(Path(f).read_text(encoding="utf-8")) for f in args.compare)
+        designs, rows = compare_designs(ref_doc, new_doc), compare(ref_doc, new_doc)
+        print_comparison(designs, rows)
+        return 0 if designs["equal"] and all(r["pass"] for r in rows) else 1
 
     if os.environ.get("PYTHONHASHSEED") != "0":
         print(
@@ -189,6 +268,8 @@ def main() -> int:
             produced_path = ref_dir / "lofo_results.json"
         reproduced = json.loads(produced_path.read_text(encoding="utf-8"))
         rows = compare(reference, reproduced)
+        designs = compare_designs(reference, reproduced)
+        print_comparison(designs, rows)
         audit_ref = json.loads((ref_dir / "audit.json").read_text(encoding="utf-8"))
         audit_path = RUN_DIR / "audit.json"
         audit_new = json.loads(
@@ -199,7 +280,8 @@ def main() -> int:
         ok_stages = ("complete", "cached")
         record.update(
             {
-                "status": "pass" if all(r["pass"] for r in rows) else "fail",
+                "status": "pass" if designs["equal"] and all(r["pass"] for r in rows) else "fail",
+                "design_set": designs,
                 "metrics_checked": len(rows),
                 "metrics_failed": sum(not r["pass"] for r in rows),
                 "max_abs_diff": max(
