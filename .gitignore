@@ -49,3 +49,7 @@ benchmarks/external/
 ProjectArgusDemo.pyproj
 demo_presentation.py
 
+
+# IDE solution / workspace files (WP0: removed from the repository)
+*.slnx
+*.code-workspace
