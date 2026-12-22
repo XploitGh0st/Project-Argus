@@ -1,0 +1,199 @@
+{
+  "edges": [
+    {
+      "dst": "br_1",
+      "kind": "dataflow",
+      "label": "COND",
+      "src": "trojan_demo.trojan_active"
+    },
+    {
+      "dst": "op_2",
+      "kind": "dataflow",
+      "label": "0",
+      "src": "trojan_demo.data"
+    },
+    {
+      "dst": "br_1",
+      "kind": "dataflow",
+      "label": "TRUE",
+      "src": "op_2"
+    },
+    {
+      "dst": "br_1",
+      "kind": "dataflow",
+      "label": "FALSE",
+      "src": "trojan_demo.data"
+    },
+    {
+      "dst": "trojan_demo.out",
+      "kind": "dataflow",
+      "label": "assign",
+      "src": "br_1"
+    },
+    {
+      "dst": "br_3",
+      "kind": "dataflow",
+      "label": "COND",
+      "src": "trojan_demo.rst"
+    },
+    {
+      "dst": "br_3",
+      "kind": "dataflow",
+      "label": "TRUE",
+      "src": "const_4"
+    },
+    {
+      "dst": "op_5",
+      "kind": "dataflow",
+      "label": "0",
+      "src": "trojan_demo.trigger_cnt"
+    },
+    {
+      "dst": "op_5",
+      "kind": "dataflow",
+      "label": "1",
+      "src": "const_6"
+    },
+    {
+      "dst": "br_3",
+      "kind": "dataflow",
+      "label": "FALSE",
+      "src": "op_5"
+    },
+    {
+      "dst": "trojan_demo.trigger_cnt",
+      "kind": "dataflow",
+      "label": "assign",
+      "src": "br_3"
+    },
+    {
+      "dst": "op_7",
+      "kind": "dataflow",
+      "label": "0",
+      "src": "trojan_demo.trigger_cnt"
+    },
+    {
+      "dst": "op_7",
+      "kind": "dataflow",
+      "label": "1",
+      "src": "const_8"
+    },
+    {
+      "dst": "trojan_demo.trojan_active",
+      "kind": "dataflow",
+      "label": "assign",
+      "src": "op_7"
+    },
+    {
+      "dst": "trojan_demo.out",
+      "kind": "control_dep",
+      "label": "control_dep",
+      "src": "trojan_demo.trigger_cnt"
+    },
+    {
+      "dst": "trojan_demo.out",
+      "kind": "control_dep",
+      "label": "control_dep",
+      "src": "const_8"
+    },
+    {
+      "dst": "trojan_demo.trigger_cnt",
+      "kind": "control_dep",
+      "label": "control_dep",
+      "src": "trojan_demo.rst"
+    }
+  ],
+  "kind": "digraph",
+  "nodes": [
+    {
+      "id": "trojan_demo.clk",
+      "label": "clk",
+      "termtype": [
+        "Input"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.data",
+      "label": "data",
+      "termtype": [
+        "Input"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.out",
+      "label": "out",
+      "termtype": [
+        "Output"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.rst",
+      "label": "rst",
+      "termtype": [
+        "Input"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.trigger_cnt",
+      "label": "trigger_cnt",
+      "termtype": [
+        "Reg"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.trojan_active",
+      "label": "trojan_active",
+      "termtype": [
+        "Wire"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "br_1",
+      "label": "Branch",
+      "type": "branch"
+    },
+    {
+      "id": "op_2",
+      "label": "Unot",
+      "type": "operator"
+    },
+    {
+      "id": "br_3",
+      "label": "Branch",
+      "type": "branch"
+    },
+    {
+      "id": "const_4",
+      "label": "16'd0",
+      "type": "const"
+    },
+    {
+      "id": "op_5",
+      "label": "Plus",
+      "type": "operator"
+    },
+    {
+      "id": "const_6",
+      "label": "16'd1",
+      "type": "const"
+    },
+    {
+      "id": "op_7",
+      "label": "Eq",
+      "type": "operator"
+    },
+    {
+      "id": "const_8",
+      "label": "16'hBEEF",
+      "type": "const"
+    }
+  ],
+  "schema_version": "1.0",
+  "top_module": "trojan_demo"
+}

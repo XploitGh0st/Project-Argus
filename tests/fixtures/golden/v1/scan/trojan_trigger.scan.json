@@ -1,0 +1,134 @@
+{
+  "flagged_nodes": [
+    {
+      "id": "trojan_demo.rst",
+      "label": "rst",
+      "probability": 0.9979,
+      "rank": 1,
+      "termtype": [
+        "Input"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "const_4",
+      "label": "16'd0",
+      "probability": 0.9974,
+      "rank": 2,
+      "termtype": "",
+      "type": "const"
+    },
+    {
+      "id": "const_6",
+      "label": "16'd1",
+      "probability": 0.9796,
+      "rank": 3,
+      "termtype": "",
+      "type": "const"
+    },
+    {
+      "id": "op_5",
+      "label": "Plus",
+      "probability": 0.9765,
+      "rank": 4,
+      "termtype": "",
+      "type": "operator"
+    },
+    {
+      "id": "trojan_demo.out",
+      "label": "out",
+      "probability": 0.9764,
+      "rank": 5,
+      "termtype": [
+        "Output"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "op_2",
+      "label": "Unot",
+      "probability": 0.9726,
+      "rank": 6,
+      "termtype": "",
+      "type": "operator"
+    },
+    {
+      "id": "br_3",
+      "label": "Branch",
+      "probability": 0.9718,
+      "rank": 7,
+      "termtype": "",
+      "type": "branch"
+    },
+    {
+      "id": "const_8",
+      "label": "16'hBEEF",
+      "probability": 0.966,
+      "rank": 8,
+      "termtype": "",
+      "type": "const"
+    },
+    {
+      "id": "trojan_demo.trojan_active",
+      "label": "trojan_active",
+      "probability": 0.9586,
+      "rank": 9,
+      "termtype": [
+        "Wire"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.data",
+      "label": "data",
+      "probability": 0.9547,
+      "rank": 10,
+      "termtype": [
+        "Input"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "trojan_demo.clk",
+      "label": "clk",
+      "probability": 0.8917,
+      "rank": 11,
+      "termtype": [
+        "Input"
+      ],
+      "type": "signal"
+    },
+    {
+      "id": "op_7",
+      "label": "Eq",
+      "probability": 0.8862,
+      "rank": 12,
+      "termtype": "",
+      "type": "operator"
+    },
+    {
+      "id": "br_1",
+      "label": "Branch",
+      "probability": 0.8257,
+      "rank": 13,
+      "termtype": "",
+      "type": "branch"
+    },
+    {
+      "id": "trojan_demo.trigger_cnt",
+      "label": "trigger_cnt",
+      "probability": 0.5965,
+      "rank": 14,
+      "termtype": [
+        "Reg"
+      ],
+      "type": "signal"
+    }
+  ],
+  "flagged_nodes_count": 14,
+  "status": "trojan_suspect",
+  "suspicion_fraction": 1.0,
+  "threshold": 0.0467,
+  "top_module": "trojan_demo",
+  "total_nodes": 14
+}
