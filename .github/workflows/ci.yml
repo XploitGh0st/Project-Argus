@@ -2,51 +2,56 @@ name: ci
 
 on:
   push:
-    branches: ["main", "core/**", "feature/**"]
+    branches: ["main", "wp*-*"]
   pull_request:
 
-# Each module is tested in ISOLATION: only its own folder is installed.
+permissions:
+  contents: read
+
+env:
+  # merge_v1 orders control_dep edges by Python set iteration; fix the hash seed so runs
+  # are comparable (see CHANGELOG.md). Tests also pass without it.
+  PYTHONHASHSEED: "0"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
 jobs:
-  module:
-    name: ${{ matrix.module }}
+  lint:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        module:
-          - verilog_ast_parser
-          - ast_to_cfg
-          - ast_to_dfg
-          - dependency_digraph
-          - argus_ml
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Skip if module not present on this branch
-        id: present
-        run: |
-          if [ -d "modules/${{ matrix.module }}" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Install (module only)
-        if: steps.present.outputs.ok == 'true'
-        run: pip install -e "modules/${{ matrix.module }}[test]" ruff
-      - name: Lint
-        if: steps.present.outputs.ok == 'true'
-        run: ruff check "modules/${{ matrix.module }}"
-      - name: Test
-        if: steps.present.outputs.ok == 'true'
-        run: pytest "modules/${{ matrix.module }}/tests" -q
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest
 
-  controller:
-    name: controller (integration)
-    if: ${{ hashFiles('controller/pyproject.toml') != '' }}
+  typecheck:
+    # Non-blocking at first (plan WP0 Step B).
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e controller[test] ruff
-      - run: ruff check controller
-      - run: pytest controller/tests -q
+      - run: pip install -e ".[dev]" mypy
+      - run: mypy src/argus

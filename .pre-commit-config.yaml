@@ -1,0 +1,28 @@
+# Install with `make setup` (or `pre-commit install`); run on everything with
+# `pre-commit run --all-files`.
+#
+# Excluded paths hold historical or generated content that must not be rewritten:
+# Phase 1 scripts and results, dataset manifests/checksums, the v1 model, golden and
+# fixture files, and docs/history.
+exclude: |
+  (?x)^(
+    scripts/v1/.*|
+    results/.*|
+    data/.*|
+    models/.*|
+    tests/fixtures/.*\.(json|pkl|v|h|vhd)|
+    tests/fixtures/data/.*|
+    docs/history/.*
+  )$
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.10  # keep equal to the ruff pin in pyproject.toml [dev]
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
