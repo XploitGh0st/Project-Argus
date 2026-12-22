@@ -1,0 +1,268 @@
+"""Command line interface: ``argus parse | graph | scan``.
+
+Examples::
+
+    argus parse design.v --top top --out out/          # ast.pkl + ast.json
+    argus graph build design.v --top top -o graph.json  # Phase 1 digraph (schema 1.0)
+    argus graph dfg out/ast.pkl --out out/              # dfg.json
+    argus graph fsm out/ast.pkl --out out/              # cfg.json
+    argus graph merge out/cfg.json out/dfg.json --out out/
+    argus scan design.v --format json                   # Phase 1 HGB model
+
+``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
+and exit codes of the former ``argus-ast``, ``argus-dfg``, ``argus-cfg`` and
+``argus-digraph`` commands. ``scan`` keeps those of ``scripts/v1/scan.py`` (exit 0: clean,
+1: Trojan suspect, 2: error).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from argus import __version__
+
+__all__ = ["main"]
+
+
+# --------------------------------------------------------------------------- parse
+def _cmd_parse(args: argparse.Namespace) -> int:
+    from argus.frontend import parse_verilog
+    from argus.frontend.preprocess import TopModuleError
+
+    try:
+        artifact = parse_verilog(
+            args.files,
+            args.top,
+            preprocess=not args.no_preprocess,
+            rename_top_to=args.rename_top,
+        )
+    except (TopModuleError, FileNotFoundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    paths = artifact.save(args.out)
+    print(f"top module : {artifact.top_module}")
+    print(f"modules    : {', '.join(artifact.module_names())}")
+    for kind, path in paths.items():
+        print(f"{kind:<10} : {path}")
+    return 0
+
+
+# --------------------------------------------------------------------------- graph
+def _cmd_graph_build(args: argparse.Namespace) -> int:
+    from argus.scan import build_digraph, load_target_files
+
+    files: dict[str, str] = {}
+    try:
+        for target in args.targets:
+            files.update(load_target_files(Path(target).resolve()))
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    digraph, top = build_digraph(files, args.top)
+    text = json.dumps(digraph, indent=2)
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        print(f"top module : {top}")
+        print(f"nodes      : {len(digraph['nodes'])}")
+        print(f"edges      : {len(digraph['edges'])}")
+        print(f"written    : {out}")
+    else:
+        print(text)
+    return 0
+
+
+def _cmd_graph_dfg(args: argparse.Namespace) -> int:
+    from argus.graph.dfg import build_dfg
+
+    try:
+        result = build_dfg(args.ast, args.top, resolve_constants=args.resolve_constants)
+    except (ValueError, TypeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    path = result.save(args.out)
+    print(f"top module : {result.top_module}")
+    print(f"signals    : {len(result.signals())}")
+    print(f"nodes      : {len(result.nodes)}")
+    print(f"edges      : {len(result.edges)}")
+    print(f"written    : {path}")
+    return 0
+
+
+def _cmd_graph_fsm(args: argparse.Namespace) -> int:
+    from argus.graph.fsm import DEFAULT_FSM_HINTS, build_cfg
+
+    kwargs = {}
+    if args.fsm_hint:
+        kwargs["fsm_hints"] = (*DEFAULT_FSM_HINTS, *args.fsm_hint)
+
+    try:
+        result = build_cfg(args.ast, args.top, **kwargs)
+    except (ValueError, TypeError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    path = result.save(args.out)
+    print(f"top module : {result.top_module}")
+    print(f"FSMs       : {len(result.fsms)}")
+    for fsm in result.fsms:
+        print(f"  {fsm.signal}: {len(fsm.states)} states, {len(fsm.transitions)} transitions")
+    print(f"written    : {path}")
+    return 0
+
+
+def _cmd_graph_merge(args: argparse.Namespace) -> int:
+    from argus.graph.inputs import CFG_KIND, DFG_KIND, load_json
+    from argus.graph.merge_v1 import merge_graphs
+
+    try:
+        cfg_doc = load_json(args.cfg, CFG_KIND)
+        dfg_doc = load_json(args.dfg, DFG_KIND)
+    except (ValueError, OSError) as exc:
+        print(f"error loading inputs: {exc}", file=sys.stderr)
+        return 2
+
+    if cfg_doc["top_module"] != dfg_doc["top_module"]:
+        print(
+            f"error: top_module mismatch (cfg: {cfg_doc['top_module']}, "
+            f"dfg: {dfg_doc['top_module']})",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        result = merge_graphs(cfg_doc, dfg_doc)
+    except Exception as exc:  # noqa: BLE001 - CLI boundary: report any merge failure
+        print(f"error merging graphs: {exc}", file=sys.stderr)
+        return 2
+
+    path = result.save(args.out)
+    print(f"top module : {result.top_module}")
+    print(f"nodes      : {len(result.nodes)}")
+    print(f"edges      : {len(result.edges)}")
+    print(f"written    : {path}")
+    return 0
+
+
+# --------------------------------------------------------------------------- scan
+def _cmd_scan(args: argparse.Namespace) -> int:
+    from argus.scan import format_text_report, scan
+
+    target = args.target or args.target_opt
+    if not target:
+        print("error: a target file or folder is required", file=sys.stderr)
+        return 2
+
+    try:
+        report, digraph = scan(
+            target,
+            args.top,
+            threshold=args.threshold,
+            model_path=args.model,
+            metadata_path=args.metadata,
+        )
+    except FileNotFoundError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    if args.graph_out:
+        out = Path(args.graph_out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(digraph, indent=2), encoding="utf-8")
+
+    if args.format == "json":
+        if report["total_nodes"] == 0:
+            print(json.dumps(report))
+        else:
+            print(json.dumps(report, indent=2))
+    else:
+        print(format_text_report(report))
+
+    return 1 if report["status"] == "trojan_suspect" else 0
+
+
+# --------------------------------------------------------------------------- parser
+def _build_parser() -> argparse.ArgumentParser:
+    from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
+
+    ap = argparse.ArgumentParser(prog="argus", description="Find hardware Trojans in Verilog RTL.")
+    ap.add_argument("--version", action="version", version=f"argus {__version__}")
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("parse", help="Verilog -> AST artifact (ast.pkl + ast.json)")
+    p.add_argument("files", nargs="+", help="Verilog source file(s)")
+    p.add_argument("--top", default=None, help="top module (auto-detected if omitted)")
+    p.add_argument("--out", default="out", help="output directory (default: out)")
+    p.add_argument("--rename-top", default=None, help="rename top module to this name")
+    p.add_argument("--no-preprocess", action="store_true", help="do not strip comments")
+    p.set_defaults(func=_cmd_parse)
+
+    g = sub.add_parser("graph", help="build graphs")
+    gsub = g.add_subparsers(dest="graph_command", required=True)
+
+    b = gsub.add_parser("build", help="Verilog -> Phase 1 dependency digraph (schema 1.0)")
+    b.add_argument("targets", nargs="+", help="Verilog file(s) or folder(s)")
+    b.add_argument("--top", default=None, help="top module (auto-detected if omitted)")
+    b.add_argument("-o", "--output", default=None, help="output JSON file (default: stdout)")
+    b.set_defaults(func=_cmd_graph_build)
+
+    d = gsub.add_parser("dfg", help="ast.pkl -> data-flow graph (dfg.json)")
+    d.add_argument("ast", help="path to ast.pkl")
+    d.add_argument("--top", default=None, help="top module (default: from the pickle)")
+    d.add_argument("--out", default="out", help="output directory (default: out)")
+    d.add_argument(
+        "--resolve-constants", action="store_true", help="fold parameters/constants first"
+    )
+    d.set_defaults(func=_cmd_graph_dfg)
+
+    f = gsub.add_parser("fsm", help="ast.pkl -> FSM control-flow graph (cfg.json)")
+    f.add_argument("ast", help="path to ast.pkl")
+    f.add_argument("--top", default=None, help="top module (default: from the pickle)")
+    f.add_argument("--out", default="out", help="output directory (default: out)")
+    f.add_argument("--fsm-hint", action="append", help="extra FSM register name fragment")
+    f.set_defaults(func=_cmd_graph_fsm)
+
+    m = gsub.add_parser("merge", help="cfg.json + dfg.json -> digraph.json")
+    m.add_argument("cfg", help="path to cfg.json")
+    m.add_argument("dfg", help="path to dfg.json")
+    m.add_argument("--out", default="out", help="output directory (default: out)")
+    m.set_defaults(func=_cmd_graph_merge)
+
+    s = sub.add_parser("scan", help="scan a design with the Phase 1 HGB model")
+    s.add_argument("target", nargs="?", default=None, help="RTL Verilog file or folder")
+    s.add_argument(
+        "--target", dest="target_opt", default=None, help="same as the positional target"
+    )
+    s.add_argument("--top", default=None, help="top module (autodetected if omitted)")
+    s.add_argument("--format", choices=["text", "json"], default="text", help="output format")
+    s.add_argument("--threshold", type=float, default=None, help="suspicion threshold")
+    s.add_argument("--model", default=str(DEFAULT_MODEL_PATH), help="path to model.joblib")
+    s.add_argument("--metadata", default=str(DEFAULT_META_PATH), help="path to metadata.json")
+    s.add_argument("--graph-out", default=None, help="also write the digraph JSON here")
+    s.set_defaults(func=_cmd_scan)
+    return ap
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run the ``argus`` command line.
+
+    Args:
+        argv: arguments without the program name; ``None`` means ``sys.argv[1:]``.
+
+    Returns:
+        The process exit code.
+    """
+    args = _build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
