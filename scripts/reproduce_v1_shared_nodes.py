@@ -3,16 +3,18 @@
 
     PYTHONHASHSEED=0 python scripts/reproduce_v1_shared_nodes.py     # after make reproduce-v1
 
-The committed graph builder adds isolated `signal` nodes (implicit wires declared by
-`_add_implicit_wires` for instance names) that most Phase 1 AES graphs and the Phase 1 wb_conmax
-graphs did not have (CHANGELOG.md, WP0 "Known issues"). This script runs the unchanged
+The committed graph builder adds isolated `signal` nodes (wires that `_add_implicit_wires`
+declares by mistake, e.g. for instance names) that most Phase 1 AES graphs and the Phase 1
+wb_conmax graphs did not have (CHANGELOG.md, WP0 "Known issues"). This script runs the unchanged
 `scripts/v1/evaluate_lofo.py` on the reproduced `.cache/` with those nodes removed, and writes
 `runs/reproduce-v1/lofo_results_shared_nodes.json`; it never writes to results/.
 
 A node is removed only from a benchmark whose reproduced infected graph has more nodes than
-`results/v1/audit.json` records for it, and only if the surplus equals the number of isolated
-signal nodes (otherwise the script stops). Features of the remaining nodes are those of the
-reproduced run, i.e. they were computed on graphs that still contained the removed nodes.
+`results/v1/audit.json` records for it, only if it is an isolated signal whose last name part is
+one of the implicit wires the preprocessor logs for that design, and only if the number of such
+nodes equals the surplus (otherwise the script stops). Features of the remaining nodes are
+those of the reproduced run, i.e. they were computed on graphs that still contained the removed
+nodes.
 """
 
 from __future__ import annotations
@@ -38,8 +40,22 @@ def _load_evaluate_lofo():  # noqa: ANN202 - returns a module
     return module
 
 
-def surplus_nodes(graph: dict, reference_nodes: int) -> list[str]:
-    """IDs of the isolated signal nodes that explain a node surplus over the reference count."""
+def implicit_wires(design_dir: Path) -> set[str]:
+    """Names `normalize_verilog` declares as implicit wires for a design, from its log."""
+    from argus.frontend.preprocess import normalize_verilog
+
+    audit = importlib.util.spec_from_file_location(
+        "audit_v1", ROOT / "scripts" / "v1" / "audit_pipeline.py"
+    )
+    module = importlib.util.module_from_spec(audit)
+    audit.loader.exec_module(module)
+    _, log = normalize_verilog(module.load_design_files(design_dir), [str(design_dir)])
+    prefix = "implicit_wire: added 'wire "
+    return {line[len(prefix) :].split(";")[0] for line in log if line.startswith(prefix)}
+
+
+def surplus_nodes(graph: dict, reference_nodes: int, wires: set[str]) -> list[str]:
+    """IDs of the isolated implicit-wire signal nodes that explain a node surplus."""
     surplus = len(graph["nodes"]) - reference_nodes
     if surplus <= 0:
         return []
@@ -47,12 +63,16 @@ def surplus_nodes(graph: dict, reference_nodes: int) -> list[str]:
     for edge in graph["edges"]:
         degree[edge["src"]] += 1
         degree[edge["dst"]] += 1
-    isolated = [n["id"] for n in graph["nodes"] if n["type"] == "signal" and not degree[n["id"]]]
-    if len(isolated) != surplus:
+    found = [
+        n["id"]
+        for n in graph["nodes"]
+        if n["type"] == "signal" and not degree[n["id"]] and n["id"].rsplit(".", 1)[-1] in wires
+    ]
+    if len(found) != surplus:
         raise SystemExit(
-            f"surplus of {surplus} nodes but {len(isolated)} isolated signal nodes; stopping"
+            f"surplus of {surplus} nodes but {len(found)} isolated implicit-wire nodes; stopping"
         )
-    return isolated
+    return found
 
 
 def main() -> int:
@@ -65,6 +85,8 @@ def main() -> int:
     ev = _load_evaluate_lofo()
     audit = json.loads((ROOT / "results" / "v1" / "audit.json").read_text(encoding="utf-8"))
     reference_nodes = {r["id"]: r["nodes"] for r in audit if r["variant"] == "infected"}
+    manifest = json.loads((ROOT / "data" / "trusthub" / "manifest.json").read_text("utf-8"))
+    infected_dir = {b["id"]: b["infected_dir"] for b in manifest}
     original_load = ev.load_all_data
     removed: dict[str, dict] = {}
 
@@ -72,7 +94,10 @@ def main() -> int:
         data, columns = original_load()
         for bid, bd in data.items():
             graph = json.loads((ev.CACHE_DIGRAPH / bid / "infected.json").read_text("utf-8"))
-            drop = set(surplus_nodes(graph, reference_nodes[bid]))
+            if len(graph["nodes"]) <= reference_nodes[bid]:
+                continue
+            wires = implicit_wires(ROOT / "data" / "trusthub" / "raw" / infected_dir[bid])
+            drop = set(surplus_nodes(graph, reference_nodes[bid], wires))
             if not drop:
                 continue
             keep = np.array([nid not in drop for nid in bd["node_ids"]])

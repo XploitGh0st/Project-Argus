@@ -234,11 +234,39 @@ def main() -> int:
         metavar=("REFERENCE", "REPRODUCED"),
         help="only compare two lofo_results.json files and print the table",
     )
+    ap.add_argument(
+        "--out", type=Path, help="with --compare: also write the verdict JSON to this file"
+    )
+    group.add_argument(
+        "--rejudge",
+        action="store_true",
+        help="recompute the verdict in results/v1_reproduction.json from the saved "
+        "runs/reproduce-v1/lofo_results.json with the current rule (no re-run)",
+    )
     args = ap.parse_args()
+
+    if args.rejudge:
+        record = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        reference = json.loads((RUN_DIR / "reference" / "lofo_results.json").read_text("utf-8"))
+        reproduced = json.loads((RUN_DIR / "lofo_results.json").read_text(encoding="utf-8"))
+        for stale in ("metrics", "metrics_checked", "metrics_failed", "max_abs_diff"):
+            record.pop(stale, None)
+        record.update(evaluate(reference, reproduced))
+        record["verdict_recomputed"] = {
+            "by_commit": _git("rev-parse", "HEAD"),
+            "at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        }
+        OUT_JSON.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        print(f"[reproduce-v1] status: {record['status']} -> {OUT_JSON.relative_to(ROOT)}")
+        return 0 if record["status"] == "pass" else 1
 
     if args.compare:
         ref_doc, new_doc = (json.loads(Path(f).read_text(encoding="utf-8")) for f in args.compare)
-        return 0 if evaluate(ref_doc, new_doc)["status"] == "pass" else 1
+        verdict = evaluate(ref_doc, new_doc)
+        if args.out:
+            verdict = {"reference": args.compare[0], "reproduced": args.compare[1], **verdict}
+            args.out.write_text(json.dumps(verdict, indent=2) + "\n", encoding="utf-8")
+        return 0 if verdict["status"] == "pass" else 1
 
     if os.environ.get("PYTHONHASHSEED") != "0":
         print(
@@ -276,6 +304,8 @@ def main() -> int:
         shutil.copy2(RESULTS_V1 / name, ref_dir / name)
 
     started = dt.datetime.now(dt.timezone.utc)
+    commit_at_start = _git("rev-parse", "HEAD")
+    dirty_at_start = bool(_git("status", "--porcelain", "--untracked-files=no"))
     timings: dict[str, float] = {}
     failed_step = None
     try:
@@ -304,8 +334,8 @@ def main() -> int:
 
     record: dict = {
         "what": "make reproduce-v1: Phase 1 (f44ace2) LOFO re-run vs results/v1/lofo_results.json",
-        "git_commit": _git("rev-parse", "HEAD"),
-        "git_dirty": bool(_git("status", "--porcelain", "--untracked-files=no")),
+        "git_commit": commit_at_start,
+        "git_dirty": dirty_at_start,
         "started_utc": started.isoformat(timespec="seconds"),
         "finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "step_seconds": timings,
