@@ -1,0 +1,1526 @@
+{
+  "what": "make reproduce-v1: Phase 1 (f44ace2) LOFO re-run vs results/v1/lofo_results.json",
+  "git_commit": "bb40fc8387efef300da6d4fa5094e1203aeeff72",
+  "git_dirty": false,
+  "started_utc": "2026-12-22T02:51:37+00:00",
+  "finished_utc": "2026-12-22T03:29:25+00:00",
+  "step_seconds": {
+    "audit_pipeline.py": 1358.5,
+    "generate_labels_and_features.py": 254.7,
+    "evaluate_lofo.py": 654.6
+  },
+  "pythonhashseed": "0",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "pyverilog": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.8.0+cpu",
+    "torch_geometric": "2.7.0"
+  },
+  "tolerance": 0.005,
+  "dataset_files_verified": 546,
+  "status": "fail",
+  "audit_builds_reference": 91,
+  "audit_builds_reproduced": 91,
+  "audit_runs": 95,
+  "design_set": {
+    "equal": true,
+    "reference_count": 44,
+    "reproduced_count": 44,
+    "only_in_reference": [],
+    "only_in_reproduced": [],
+    "per_family": {
+      "AES": [
+        24,
+        24
+      ],
+      "PIC16F84": [
+        4,
+        4
+      ],
+      "RS232": [
+        14,
+        14
+      ],
+      "wb_conmax": [
+        2,
+        2
+      ]
+    },
+    "count_differences": [
+      {
+        "benchmark": "AES-T100",
+        "n_total": [
+          368053,
+          368250
+        ],
+        "n_pos": [
+          2930,
+          3127
+        ]
+      },
+      {
+        "benchmark": "AES-T1000",
+        "n_total": [
+          368074,
+          368271
+        ],
+        "n_pos": [
+          2951,
+          3148
+        ]
+      },
+      {
+        "benchmark": "AES-T1100",
+        "n_total": [
+          368139,
+          368336
+        ],
+        "n_pos": [
+          3016,
+          3213
+        ]
+      },
+      {
+        "benchmark": "AES-T1200",
+        "n_total": [
+          368080,
+          368277
+        ],
+        "n_pos": [
+          2957,
+          3154
+        ]
+      },
+      {
+        "benchmark": "AES-T1300",
+        "n_total": [
+          368251,
+          368448
+        ],
+        "n_pos": [
+          11520,
+          11717
+        ]
+      },
+      {
+        "benchmark": "AES-T1400",
+        "n_total": [
+          368318,
+          368515
+        ],
+        "n_pos": [
+          11587,
+          11784
+        ]
+      },
+      {
+        "benchmark": "AES-T1500",
+        "n_total": [
+          368259,
+          368456
+        ],
+        "n_pos": [
+          11528,
+          11725
+        ]
+      },
+      {
+        "benchmark": "AES-T200",
+        "n_total": [
+          368057,
+          368254
+        ],
+        "n_pos": [
+          2934,
+          3131
+        ]
+      },
+      {
+        "benchmark": "AES-T2300",
+        "n_total": [
+          367586,
+          367783
+        ],
+        "n_pos": [
+          106,
+          106
+        ]
+      },
+      {
+        "benchmark": "AES-T2400",
+        "n_total": [
+          367586,
+          367783
+        ],
+        "n_pos": [
+          106,
+          106
+        ]
+      },
+      {
+        "benchmark": "AES-T2500",
+        "n_total": [
+          367592,
+          367789
+        ],
+        "n_pos": [
+          104,
+          104
+        ]
+      },
+      {
+        "benchmark": "AES-T2600",
+        "n_total": [
+          367601,
+          367798
+        ],
+        "n_pos": [
+          8657,
+          8657
+        ]
+      },
+      {
+        "benchmark": "AES-T2700",
+        "n_total": [
+          367610,
+          367807
+        ],
+        "n_pos": [
+          122,
+          122
+        ]
+      },
+      {
+        "benchmark": "AES-T2800",
+        "n_total": [
+          367619,
+          367816
+        ],
+        "n_pos": [
+          17219,
+          17219
+        ]
+      },
+      {
+        "benchmark": "AES-T300",
+        "n_total": [
+          368230,
+          368427
+        ],
+        "n_pos": [
+          11499,
+          11696
+        ]
+      },
+      {
+        "benchmark": "AES-T700",
+        "n_total": [
+          368266,
+          368463
+        ],
+        "n_pos": [
+          3143,
+          3340
+        ]
+      },
+      {
+        "benchmark": "AES-T800",
+        "n_total": [
+          368333,
+          368530
+        ],
+        "n_pos": [
+          3210,
+          3407
+        ]
+      },
+      {
+        "benchmark": "AES-T900",
+        "n_total": [
+          368274,
+          368471
+        ],
+        "n_pos": [
+          3151,
+          3348
+        ]
+      },
+      {
+        "benchmark": "wb_conmax-T200",
+        "n_total": [
+          59890,
+          59906
+        ],
+        "n_pos": [
+          23394,
+          23394
+        ]
+      },
+      {
+        "benchmark": "wb_conmax-T300",
+        "n_total": [
+          59981,
+          59997
+        ],
+        "n_pos": [
+          58130,
+          58130
+        ]
+      }
+    ]
+  },
+  "strict_families": [
+    "PIC16F84",
+    "RS232",
+    "wb_conmax"
+  ],
+  "strict_checked": 105,
+  "strict_failed": 68,
+  "strict": [
+    {
+      "metric": "PIC16F84.B0.roc_auc",
+      "reference": 0.4988,
+      "reproduced": 0.4988,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.B0.pr_auc",
+      "reference": 0.4835,
+      "reproduced": 0.4835,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.B0.precision",
+      "reference": 0.4841,
+      "reproduced": 0.4841,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.B0.recall",
+      "reference": 0.9996,
+      "reproduced": 0.9996,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.B0.f1",
+      "reference": 0.6523,
+      "reproduced": 0.6523,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M1.roc_auc",
+      "reference": 0.9161,
+      "reproduced": 0.9091,
+      "diff": -0.007,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M1.pr_auc",
+      "reference": 0.9182,
+      "reproduced": 0.9123,
+      "diff": -0.0059,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M1.precision",
+      "reference": 0.4909,
+      "reproduced": 0.485,
+      "diff": -0.0059,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M1.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M1.f1",
+      "reference": 0.6585,
+      "reproduced": 0.6532,
+      "diff": -0.0053,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M2.roc_auc",
+      "reference": 0.9031,
+      "reproduced": 0.8914,
+      "diff": -0.0117,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M2.pr_auc",
+      "reference": 0.9148,
+      "reproduced": 0.9033,
+      "diff": -0.0115,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M2.precision",
+      "reference": 0.4852,
+      "reproduced": 0.485,
+      "diff": -0.0002,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M2.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M2.f1",
+      "reference": 0.6534,
+      "reproduced": 0.6532,
+      "diff": -0.0002,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M3.roc_auc",
+      "reference": 0.7248,
+      "reproduced": 0.8656,
+      "diff": 0.1408,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M3.pr_auc",
+      "reference": 0.7591,
+      "reproduced": 0.8566,
+      "diff": 0.0975,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M3.precision",
+      "reference": 0.4437,
+      "reproduced": 0.4843,
+      "diff": 0.0406,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M3.recall",
+      "reference": 0.8492,
+      "reproduced": 0.9991,
+      "diff": 0.1499,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M3.f1",
+      "reference": 0.5829,
+      "reproduced": 0.6524,
+      "diff": 0.0695,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M4.roc_auc",
+      "reference": 0.6923,
+      "reproduced": 0.83,
+      "diff": 0.1377,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M4.pr_auc",
+      "reference": 0.7219,
+      "reproduced": 0.785,
+      "diff": 0.0631,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M4.precision",
+      "reference": 0.4435,
+      "reproduced": 0.4843,
+      "diff": 0.0408,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M4.recall",
+      "reference": 0.8476,
+      "reproduced": 0.9987,
+      "diff": 0.1511,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M4.f1",
+      "reference": 0.5823,
+      "reproduced": 0.6523,
+      "diff": 0.07,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M5.roc_auc",
+      "reference": 0.8116,
+      "reproduced": 0.9058,
+      "diff": 0.0942,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M5.pr_auc",
+      "reference": 0.86,
+      "reproduced": 0.9126,
+      "diff": 0.0526,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M5.precision",
+      "reference": 0.4841,
+      "reproduced": 0.4844,
+      "diff": 0.0003,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M5.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M5.f1",
+      "reference": 0.6524,
+      "reproduced": 0.6526,
+      "diff": 0.0002,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M1_shuffled.roc_auc",
+      "reference": 0.6376,
+      "reproduced": 0.4318,
+      "diff": -0.2058,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M1_shuffled.pr_auc",
+      "reference": 0.6506,
+      "reproduced": 0.4825,
+      "diff": -0.1681,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M1_shuffled.precision",
+      "reference": 0.4841,
+      "reproduced": 0.48,
+      "diff": -0.0041,
+      "pass": true
+    },
+    {
+      "metric": "PIC16F84.M1_shuffled.recall",
+      "reference": 1.0,
+      "reproduced": 0.9555,
+      "diff": -0.0445,
+      "pass": false
+    },
+    {
+      "metric": "PIC16F84.M1_shuffled.f1",
+      "reference": 0.6524,
+      "reproduced": 0.639,
+      "diff": -0.0134,
+      "pass": false
+    },
+    {
+      "metric": "RS232.B0.roc_auc",
+      "reference": 0.7631,
+      "reproduced": 0.7631,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.B0.pr_auc",
+      "reference": 0.832,
+      "reproduced": 0.832,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.B0.precision",
+      "reference": 0.6633,
+      "reproduced": 0.6633,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.B0.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.B0.f1",
+      "reference": 0.7976,
+      "reproduced": 0.7976,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M1.roc_auc",
+      "reference": 0.861,
+      "reproduced": 0.8462,
+      "diff": -0.0148,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M1.pr_auc",
+      "reference": 0.931,
+      "reproduced": 0.9241,
+      "diff": -0.0069,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M1.precision",
+      "reference": 0.7959,
+      "reproduced": 0.796,
+      "diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M1.recall",
+      "reference": 0.9302,
+      "reproduced": 0.849,
+      "diff": -0.0812,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M1.f1",
+      "reference": 0.8578,
+      "reproduced": 0.8217,
+      "diff": -0.0361,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M2.roc_auc",
+      "reference": 0.8568,
+      "reproduced": 0.8395,
+      "diff": -0.0173,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M2.pr_auc",
+      "reference": 0.9282,
+      "reproduced": 0.9215,
+      "diff": -0.0067,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M2.precision",
+      "reference": 0.8081,
+      "reproduced": 0.7852,
+      "diff": -0.0229,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M2.recall",
+      "reference": 0.8659,
+      "reproduced": 0.8734,
+      "diff": 0.0075,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M2.f1",
+      "reference": 0.836,
+      "reproduced": 0.827,
+      "diff": -0.009,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M3.roc_auc",
+      "reference": 0.8447,
+      "reproduced": 0.8519,
+      "diff": 0.0072,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M3.pr_auc",
+      "reference": 0.9136,
+      "reproduced": 0.9199,
+      "diff": 0.0063,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M3.precision",
+      "reference": 0.727,
+      "reproduced": 0.6899,
+      "diff": -0.0371,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M3.recall",
+      "reference": 0.986,
+      "reproduced": 0.9968,
+      "diff": 0.0108,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M3.f1",
+      "reference": 0.8369,
+      "reproduced": 0.8154,
+      "diff": -0.0215,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M4.roc_auc",
+      "reference": 0.8387,
+      "reproduced": 0.8514,
+      "diff": 0.0127,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M4.pr_auc",
+      "reference": 0.895,
+      "reproduced": 0.9165,
+      "diff": 0.0215,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M4.precision",
+      "reference": 0.6628,
+      "reproduced": 0.6701,
+      "diff": 0.0073,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M4.recall",
+      "reference": 0.9977,
+      "reproduced": 0.9989,
+      "diff": 0.0012,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M4.f1",
+      "reference": 0.7964,
+      "reproduced": 0.8021,
+      "diff": 0.0057,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M5.roc_auc",
+      "reference": 0.8765,
+      "reproduced": 0.8759,
+      "diff": -0.0006,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M5.pr_auc",
+      "reference": 0.9339,
+      "reproduced": 0.9342,
+      "diff": 0.0003,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M5.precision",
+      "reference": 0.7216,
+      "reproduced": 0.7076,
+      "diff": -0.014,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M5.recall",
+      "reference": 0.9943,
+      "reproduced": 0.9982,
+      "diff": 0.0039,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M5.f1",
+      "reference": 0.8363,
+      "reproduced": 0.8282,
+      "diff": -0.0081,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M1_shuffled.roc_auc",
+      "reference": 0.5739,
+      "reproduced": 0.5002,
+      "diff": -0.0737,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M1_shuffled.pr_auc",
+      "reference": 0.7695,
+      "reproduced": 0.6502,
+      "diff": -0.1193,
+      "pass": false
+    },
+    {
+      "metric": "RS232.M1_shuffled.precision",
+      "reference": 0.6633,
+      "reproduced": 0.6633,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M1_shuffled.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "RS232.M1_shuffled.f1",
+      "reference": 0.7976,
+      "reproduced": 0.7976,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.B0.roc_auc",
+      "reference": 0.5852,
+      "reproduced": 0.5847,
+      "diff": -0.0005,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.B0.pr_auc",
+      "reference": 0.7209,
+      "reproduced": 0.7206,
+      "diff": -0.0003,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.B0.precision",
+      "reference": 0.7736,
+      "reproduced": 0.7732,
+      "diff": -0.0004,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.B0.recall",
+      "reference": 0.7364,
+      "reproduced": 0.7364,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.B0.f1",
+      "reference": 0.7545,
+      "reproduced": 0.7544,
+      "diff": -0.0001,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.M1.roc_auc",
+      "reference": 0.6005,
+      "reproduced": 0.6291,
+      "diff": 0.0286,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1.pr_auc",
+      "reference": 0.7835,
+      "reproduced": 0.7927,
+      "diff": 0.0092,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1.precision",
+      "reference": 0.7186,
+      "reproduced": 0.7478,
+      "diff": 0.0292,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1.recall",
+      "reference": 0.8732,
+      "reproduced": 0.7946,
+      "diff": -0.0786,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1.f1",
+      "reference": 0.7884,
+      "reproduced": 0.7705,
+      "diff": -0.0179,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M2.roc_auc",
+      "reference": 0.6344,
+      "reproduced": 0.6368,
+      "diff": 0.0024,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.M2.pr_auc",
+      "reference": 0.7955,
+      "reproduced": 0.7977,
+      "diff": 0.0022,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.M2.precision",
+      "reference": 0.7749,
+      "reproduced": 0.7553,
+      "diff": -0.0196,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M2.recall",
+      "reference": 0.7462,
+      "reproduced": 0.6451,
+      "diff": -0.1011,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M2.f1",
+      "reference": 0.7603,
+      "reproduced": 0.6959,
+      "diff": -0.0644,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M3.roc_auc",
+      "reference": 0.424,
+      "reproduced": 0.486,
+      "diff": 0.062,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M3.pr_auc",
+      "reference": 0.6784,
+      "reproduced": 0.6955,
+      "diff": 0.0171,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M3.precision",
+      "reference": 0.5936,
+      "reproduced": 0.6197,
+      "diff": 0.0261,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M3.recall",
+      "reference": 0.6587,
+      "reproduced": 0.7431,
+      "diff": 0.0844,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M3.f1",
+      "reference": 0.6245,
+      "reproduced": 0.6758,
+      "diff": 0.0513,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M4.roc_auc",
+      "reference": 0.4875,
+      "reproduced": 0.5211,
+      "diff": 0.0336,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M4.pr_auc",
+      "reference": 0.6985,
+      "reproduced": 0.7449,
+      "diff": 0.0464,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M4.precision",
+      "reference": 0.6332,
+      "reproduced": 0.6206,
+      "diff": -0.0126,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M4.recall",
+      "reference": 0.7143,
+      "reproduced": 0.7267,
+      "diff": 0.0124,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M4.f1",
+      "reference": 0.6713,
+      "reproduced": 0.6695,
+      "diff": -0.0018,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.M5.roc_auc",
+      "reference": 0.4506,
+      "reproduced": 0.5064,
+      "diff": 0.0558,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M5.pr_auc",
+      "reference": 0.7157,
+      "reproduced": 0.7559,
+      "diff": 0.0402,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M5.precision",
+      "reference": 0.6801,
+      "reproduced": 0.658,
+      "diff": -0.0221,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M5.recall",
+      "reference": 0.9867,
+      "reproduced": 0.8952,
+      "diff": -0.0915,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M5.f1",
+      "reference": 0.8052,
+      "reproduced": 0.7585,
+      "diff": -0.0467,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1_shuffled.roc_auc",
+      "reference": 0.3794,
+      "reproduced": 0.5235,
+      "diff": 0.1441,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1_shuffled.pr_auc",
+      "reference": 0.6467,
+      "reproduced": 0.7258,
+      "diff": 0.0791,
+      "pass": false
+    },
+    {
+      "metric": "wb_conmax.M1_shuffled.precision",
+      "reference": 0.6801,
+      "reproduced": 0.6799,
+      "diff": -0.0002,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.M1_shuffled.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "wb_conmax.M1_shuffled.f1",
+      "reference": 0.8096,
+      "reproduced": 0.8095,
+      "diff": -0.0001,
+      "pass": true
+    }
+  ],
+  "report_only": [
+    {
+      "metric": "AES.B0.roc_auc",
+      "reference": 0.6147,
+      "reproduced": 0.615,
+      "diff": 0.0003,
+      "pass": true
+    },
+    {
+      "metric": "AES.B0.pr_auc",
+      "reference": 0.0251,
+      "reproduced": 0.025,
+      "diff": -0.0001,
+      "pass": true
+    },
+    {
+      "metric": "AES.B0.precision",
+      "reference": 0.0127,
+      "reproduced": 0.0129,
+      "diff": 0.0002,
+      "pass": true
+    },
+    {
+      "metric": "AES.B0.recall",
+      "reference": 0.9876,
+      "reproduced": 0.9879,
+      "diff": 0.0003,
+      "pass": true
+    },
+    {
+      "metric": "AES.B0.f1",
+      "reference": 0.025,
+      "reproduced": 0.0255,
+      "diff": 0.0005,
+      "pass": true
+    },
+    {
+      "metric": "AES.M1.roc_auc",
+      "reference": 0.3924,
+      "reproduced": 0.3846,
+      "diff": -0.0078,
+      "pass": false
+    },
+    {
+      "metric": "AES.M1.pr_auc",
+      "reference": 0.0102,
+      "reproduced": 0.0104,
+      "diff": 0.0002,
+      "pass": true
+    },
+    {
+      "metric": "AES.M1.precision",
+      "reference": 0.0121,
+      "reproduced": 0.0115,
+      "diff": -0.0006,
+      "pass": true
+    },
+    {
+      "metric": "AES.M1.recall",
+      "reference": 0.9254,
+      "reproduced": 0.8567,
+      "diff": -0.0687,
+      "pass": false
+    },
+    {
+      "metric": "AES.M1.f1",
+      "reference": 0.0238,
+      "reproduced": 0.0226,
+      "diff": -0.0012,
+      "pass": true
+    },
+    {
+      "metric": "AES.M2.roc_auc",
+      "reference": 0.4091,
+      "reproduced": 0.3799,
+      "diff": -0.0292,
+      "pass": false
+    },
+    {
+      "metric": "AES.M2.pr_auc",
+      "reference": 0.0105,
+      "reproduced": 0.0098,
+      "diff": -0.0007,
+      "pass": true
+    },
+    {
+      "metric": "AES.M2.precision",
+      "reference": 0.0123,
+      "reproduced": 0.0121,
+      "diff": -0.0002,
+      "pass": true
+    },
+    {
+      "metric": "AES.M2.recall",
+      "reference": 0.9452,
+      "reproduced": 0.9116,
+      "diff": -0.0336,
+      "pass": false
+    },
+    {
+      "metric": "AES.M2.f1",
+      "reference": 0.0243,
+      "reproduced": 0.024,
+      "diff": -0.0003,
+      "pass": true
+    },
+    {
+      "metric": "AES.M3.roc_auc",
+      "reference": 0.6631,
+      "reproduced": 0.648,
+      "diff": -0.0151,
+      "pass": false
+    },
+    {
+      "metric": "AES.M3.pr_auc",
+      "reference": 0.0294,
+      "reproduced": 0.0305,
+      "diff": 0.0011,
+      "pass": true
+    },
+    {
+      "metric": "AES.M3.precision",
+      "reference": 0.0147,
+      "reproduced": 0.016,
+      "diff": 0.0013,
+      "pass": true
+    },
+    {
+      "metric": "AES.M3.recall",
+      "reference": 0.8426,
+      "reproduced": 0.8983,
+      "diff": 0.0557,
+      "pass": false
+    },
+    {
+      "metric": "AES.M3.f1",
+      "reference": 0.0289,
+      "reproduced": 0.0313,
+      "diff": 0.0024,
+      "pass": true
+    },
+    {
+      "metric": "AES.M4.roc_auc",
+      "reference": 0.6615,
+      "reproduced": 0.5048,
+      "diff": -0.1567,
+      "pass": false
+    },
+    {
+      "metric": "AES.M4.pr_auc",
+      "reference": 0.0247,
+      "reproduced": 0.0125,
+      "diff": -0.0122,
+      "pass": false
+    },
+    {
+      "metric": "AES.M4.precision",
+      "reference": 0.0134,
+      "reproduced": 0.013,
+      "diff": -0.0004,
+      "pass": true
+    },
+    {
+      "metric": "AES.M4.recall",
+      "reference": 0.7681,
+      "reproduced": 0.7324,
+      "diff": -0.0357,
+      "pass": false
+    },
+    {
+      "metric": "AES.M4.f1",
+      "reference": 0.0264,
+      "reproduced": 0.0256,
+      "diff": -0.0008,
+      "pass": true
+    },
+    {
+      "metric": "AES.M5.roc_auc",
+      "reference": 0.5246,
+      "reproduced": 0.493,
+      "diff": -0.0316,
+      "pass": false
+    },
+    {
+      "metric": "AES.M5.pr_auc",
+      "reference": 0.0177,
+      "reproduced": 0.0163,
+      "diff": -0.0014,
+      "pass": true
+    },
+    {
+      "metric": "AES.M5.precision",
+      "reference": 0.0118,
+      "reproduced": 0.0119,
+      "diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "AES.M5.recall",
+      "reference": 0.9031,
+      "reproduced": 0.8878,
+      "diff": -0.0153,
+      "pass": false
+    },
+    {
+      "metric": "AES.M5.f1",
+      "reference": 0.0233,
+      "reproduced": 0.0234,
+      "diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "AES.M1_shuffled.roc_auc",
+      "reference": 0.6238,
+      "reproduced": 0.3775,
+      "diff": -0.2463,
+      "pass": false
+    },
+    {
+      "metric": "AES.M1_shuffled.pr_auc",
+      "reference": 0.0793,
+      "reproduced": 0.0121,
+      "diff": -0.0672,
+      "pass": false
+    },
+    {
+      "metric": "AES.M1_shuffled.precision",
+      "reference": 0.0128,
+      "reproduced": 0.0131,
+      "diff": 0.0003,
+      "pass": true
+    },
+    {
+      "metric": "AES.M1_shuffled.recall",
+      "reference": 1.0,
+      "reproduced": 1.0,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "AES.M1_shuffled.f1",
+      "reference": 0.0253,
+      "reproduced": 0.0258,
+      "diff": 0.0005,
+      "pass": true
+    }
+  ],
+  "macro": [
+    {
+      "metric": "macro_average.B0.roc_auc",
+      "reference": 0.6155,
+      "reproduced": 0.6154,
+      "diff": -0.0001,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.B0.pr_auc",
+      "reference": 0.5154,
+      "reproduced": 0.5153,
+      "diff": -0.0001,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.B0.precision",
+      "reference": 0.4834,
+      "reproduced": 0.4834,
+      "diff": 0.0,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.B0.recall",
+      "reference": 0.9309,
+      "reproduced": 0.931,
+      "diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.B0.f1",
+      "reference": 0.5574,
+      "reproduced": 0.5575,
+      "diff": 0.0001,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.M1.roc_auc",
+      "reference": 0.6925,
+      "reproduced": 0.6923,
+      "diff": -0.0002,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.M1.pr_auc",
+      "reference": 0.6607,
+      "reproduced": 0.6599,
+      "diff": -0.0008,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.M1.precision",
+      "reference": 0.5044,
+      "reproduced": 0.5101,
+      "diff": 0.0057,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M1.recall",
+      "reference": 0.9322,
+      "reproduced": 0.8751,
+      "diff": -0.0571,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M1.f1",
+      "reference": 0.5821,
+      "reproduced": 0.567,
+      "diff": -0.0151,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M2.roc_auc",
+      "reference": 0.7008,
+      "reproduced": 0.6869,
+      "diff": -0.0139,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M2.pr_auc",
+      "reference": 0.6623,
+      "reproduced": 0.6581,
+      "diff": -0.0042,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.M2.precision",
+      "reference": 0.5201,
+      "reproduced": 0.5094,
+      "diff": -0.0107,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M2.recall",
+      "reference": 0.8893,
+      "reproduced": 0.8575,
+      "diff": -0.0318,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M2.f1",
+      "reference": 0.5685,
+      "reproduced": 0.55,
+      "diff": -0.0185,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M3.roc_auc",
+      "reference": 0.6642,
+      "reproduced": 0.7129,
+      "diff": 0.0487,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M3.pr_auc",
+      "reference": 0.5951,
+      "reproduced": 0.6256,
+      "diff": 0.0305,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M3.precision",
+      "reference": 0.4447,
+      "reproduced": 0.4525,
+      "diff": 0.0078,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M3.recall",
+      "reference": 0.8341,
+      "reproduced": 0.9093,
+      "diff": 0.0752,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M3.f1",
+      "reference": 0.5183,
+      "reproduced": 0.5437,
+      "diff": 0.0254,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M4.roc_auc",
+      "reference": 0.67,
+      "reproduced": 0.6768,
+      "diff": 0.0068,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M4.pr_auc",
+      "reference": 0.585,
+      "reproduced": 0.6147,
+      "diff": 0.0297,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M4.precision",
+      "reference": 0.4382,
+      "reproduced": 0.447,
+      "diff": 0.0088,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M4.recall",
+      "reference": 0.8319,
+      "reproduced": 0.8642,
+      "diff": 0.0323,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M4.f1",
+      "reference": 0.5191,
+      "reproduced": 0.5374,
+      "diff": 0.0183,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M5.roc_auc",
+      "reference": 0.6658,
+      "reproduced": 0.6953,
+      "diff": 0.0295,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M5.pr_auc",
+      "reference": 0.6318,
+      "reproduced": 0.6547,
+      "diff": 0.0229,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M5.precision",
+      "reference": 0.4744,
+      "reproduced": 0.4655,
+      "diff": -0.0089,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M5.recall",
+      "reference": 0.971,
+      "reproduced": 0.9453,
+      "diff": -0.0257,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M5.f1",
+      "reference": 0.5793,
+      "reproduced": 0.5657,
+      "diff": -0.0136,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M1_shuffled.roc_auc",
+      "reference": 0.5537,
+      "reproduced": 0.4582,
+      "diff": -0.0955,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M1_shuffled.pr_auc",
+      "reference": 0.5365,
+      "reproduced": 0.4677,
+      "diff": -0.0688,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M1_shuffled.precision",
+      "reference": 0.4601,
+      "reproduced": 0.4591,
+      "diff": -0.001,
+      "pass": true
+    },
+    {
+      "metric": "macro_average.M1_shuffled.recall",
+      "reference": 1.0,
+      "reproduced": 0.9889,
+      "diff": -0.0111,
+      "pass": false
+    },
+    {
+      "metric": "macro_average.M1_shuffled.f1",
+      "reference": 0.5712,
+      "reproduced": 0.568,
+      "diff": -0.0032,
+      "pass": true
+    },
+    {
+      "metric": "delta_roc_auc_macro",
+      "reference": -0.0083,
+      "reproduced": 0.0054,
+      "diff": 0.0137,
+      "pass": false
+    }
+  ],
+  "verdict_recomputed": {
+    "by_commit": "333690ad01ceac87df168a4033791793cdb370a0",
+    "at_utc": "2026-12-22T03:47:43+00:00"
+  }
+}

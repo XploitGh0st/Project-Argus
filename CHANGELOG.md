@@ -1,0 +1,123 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/). Every number in this file comes from a run
+recorded in the repository or from a results file produced by a script in the repository.
+
+## [Unreleased]
+
+### WP0: open-source restructure (in progress: Steps A and B done)
+
+#### Added
+- `argus data verify` / `argus data checksums`, `data/trusthub/SHA256SUMS` (546 files) and
+  `data/trusthub/README.md`. Trust-Hub files are read from `data/trusthub/raw/` (gitignored).
+- `Makefile` (`setup`, `test`, `test-all`, `lint`, `format`, `golden`, `reproduce-v1`),
+  `.pre-commit-config.yaml` (ruff lint and format, end-of-file, trailing whitespace).
+- `scripts/reproduce_v1.py` (`make reproduce-v1`) and `scripts/reproduce_v1_shared_nodes.py`;
+  results in `results/v1_reproduction.json` and `results/v1_reproduction_shared_nodes.json`.
+- `docs/history/branch-cleanup.md`: branch list and the proposed archive tags and deletions
+  for WP0 Step D (nothing done on the remote).
+
+#### Changed
+- The five `modules/*` packages are one installable package, `argus` (`src/argus/`), with
+  one `pyproject.toml` (extras `[ml]`, `[text]`, `[formal]`, `[dev]`) and the `argus` command
+  (`parse`, `graph build|dfg|fsm|merge`, `scan`, `data verify|checksums`). Files were moved
+  with `git mv`; see `docs/schemas.md` for the old-to-new module names.
+- pyverilog patches are applied by `argus._pyverilog.ensure_patched()` at the start of
+  parsing and analysis, not at import time.
+- Phase 1 scripts live in `scripts/v1/` (imports and paths changed only, plus the two
+  changes listed under *Fixed*); results in `results/v1/`; the Phase 1 model in
+  `models/v1-hgb/`; the Trust-Hub manifest in `data/trusthub/manifest.json` (POSIX paths).
+- `[ml]` pins `scikit-learn==1.9.1` (the version `models/v1-hgb/model.joblib` was saved
+  with), `torch==2.8.0` and `torch_geometric==2.7.0`. Phase 1 did not record its torch and
+  torch_geometric versions.
+- ruff (pinned 0.16.10) is clean on the whole tree except `scripts/v1/` and `docs/history/`,
+  which are excluded so the Phase 1 scripts and documents stay as they were; type hints are
+  required in `src/`. The lint fixes changed no behaviour (AST diff, tests, identical scan
+  output on RS232-T100, PIC16F84-T100 and wb_conmax-T200). They touched
+  `argus/labels/wl.py`, which is therefore no longer byte-identical to `f44ace2`'s
+  `labeling.py` (an unused import, the `Sequence` import, `zip(..., strict=False)`).
+- CI runs again: lint, tests on Linux/macOS/Windows with Python 3.10–3.12, and a
+  non-blocking mypy job, with `PYTHONHASHSEED=0`. The old workflow skipped every job.
+- `docs/PREREGISTERED_CLAIMS.md` moved unchanged to
+  `docs/history/PREREGISTERED_CLAIMS_phase1.md`. It was committed (`6061b1a`, 2026-10-24)
+  after the Phase 1 evaluations had been run and committed (`e91e955`/`f44ace2` with the
+  M1-vs-M2 ablation, `d0b9a51`, `4445c0c`), and the `scripts/evaluate_claims.py` and
+  `results/CLAIMS_VERDICT.md` it names never existed; see
+  `docs/history/PREREGISTERED_CLAIMS_phase1_NOTE.md`. A v2 pre-registration will be written
+  before WP9.
+
+#### Fixed
+- `results/v1/lofo_results.json` is again the Phase 1 run of commit `f44ace2` (WL-3
+  labels). On `version1-trojan-pipeline` it had been overwritten by a later run with
+  different labels; `scripts/v1/evaluate_lofo_v2.py` now writes only
+  `results/lofo_results_v2.json`.
+- `argus.labels.wl` is the Phase 1 WL-3 labeller of `f44ace2`. The structural labeller that
+  replaced it after Phase 1 is `argus.labels.source_diff`.
+
+#### Removed
+- Unused HW2VEC-era code (`argus_ml.models`, `trainers`, `profiling`, `metrics`), the
+  broken `argus_controller`, IDE files, the per-module `pyproject.toml` files and
+  `requirements.txt`.
+
+#### Known issues
+- **`make reproduce-v1` does not reproduce `results/v1/lofo_results.json` within ±0.005.**
+  Run of 2026-12-22 (Windows, Python 3.12.10, scikit-learn 1.9.1, torch 2.8.0+cpu,
+  `PYTHONHASHSEED=0`), from an empty cache, compared by `scripts/reproduce_v1.py`:
+  - Design set: identical (44 designs: AES 24, PIC16F84 4, RS232 14, wb_conmax 2); the same
+    4 builds fail as in Phase 1 (AES-T400, AES-T1600, AES-T1700 infected; memctrl-T100).
+  - Strict check (per-family metrics of every model, PIC16F84, RS232, wb_conmax): 37 of 105
+    within ±0.005. B0 is within ±0.005 everywhere; M1–M5 and the shuffled-label control are
+    not.
+  - AES (reported, not gating): 22 of 35 within ±0.005; M1 ROC-AUC 0.3924 → 0.3846.
+  - Macro averages: 10 of 36 within ±0.005; M1 ROC-AUC 0.6925 → 0.6923; the M1−M2
+    ablation delta changes sign, −0.0083 → +0.0054.
+  - `evaluate_lofo.py` is deterministic: a second run on the same cache gave a
+    byte-identical result.
+  - Record: `results/v1_reproduction.json`. Its `git_commit` field (`bb40fc8`) is the commit
+    at the end of the run; the run started at `bbe7ed7`, and `src/`, `scripts/v1/`,
+    `pyproject.toml` and the manifest are identical in both. The verdict in it was
+    recomputed with the per-family rule (`--rejudge`).
+- **Cause: the Phase 1 graphs were built by code that is in no commit.** `results/v1/audit.json`
+  marks 88 of the 95 Phase 1 builds `cached`; most of that cache (e.g. AES-T100, written at
+  09:52 on 2026-10-23) predates `_add_implicit_wires` (in `argus.frontend.preprocess`), which
+  was first committed in `ec2a32e` at 10:15. The
+  committed preprocessor declares wires it should not, in two ways:
+  - every instance after the first in a multi-instance statement
+    (`table_lookup t0 (...), t1 (...);` declares `wire t1;`): 29 declarations (26 distinct
+    names) in AES, which elaborate to 197 isolated signal nodes per AES design;
+  - a named port connected to a concatenation (`.req(	{ ... })` declares `wire req;`): 1
+    name in wb_conmax, 16 isolated nodes per design.
+  45 of the 54 AES builds and all 4 wb_conmax builds have these extra nodes now but not in
+  Phase 1 (edges and `control_dep` counts are identical). Because their IDs differ between
+  the clean and infected builds, the WL labeller labels every one as Trojan (AES-T100:
+  3127 positives instead of 2930). The extra nodes also shift seven rarity and percentile
+  features of every other node in those graphs, and, because each LOFO fold trains on the
+  other families, they change the models tested on PIC16F84 and RS232 too. The pre-WP0
+  code at `f44ace2` builds the same graphs as the current code (checked on AES-T100), so
+  the restructure is not the cause. The Phase 1 code was not recreated.
+- **"Shared nodes only" re-run** (`scripts/reproduce_v1_shared_nodes.py`: the unchanged
+  `evaluate_lofo.py` with the extra nodes removed from the 20 affected benchmarks; node and
+  positive counts then match `results/v1` for all 44): strict check 76 of 105 within
+  ±0.005; AES 27 of 35 (M1 ROC-AUC 0.3853); macro 25 of 36 (M1 ROC-AUC 0.6902, ablation
+  delta −0.0004). The remaining differences are mostly in M1, M2, M5 and the shuffled
+  control; M3 and M4 fail 2 of their 40 family metrics. The shifted rarity and percentile
+  features are not undone by removing nodes. Record:
+  `results/v1_reproduction_shared_nodes.json`.
+- **Phase 1 WL labels mark every AES infected signal as Trojan.** The labeller compares full
+  signal IDs, but the clean AES designs have top module `aes_128` and the infected ones
+  `top` (IDs `aes_128.*` vs `top.AES.*`). In AES-T100 all 2654 infected signal nodes are
+  labelled positive although 2638 of them exist in the clean design under the other prefix.
+  This affects `results/v1` (historical) and is for WP2 (exact labels from source diffs).
+- `argus.graph.merge_v1` adds `control_dep` edges while iterating over Python sets, so
+  their order in a digraph depends on `PYTHONHASHSEED` (also before WP0). Scan predictions
+  were identical for seeds 0–7 on the fixture, RS232-T100, PIC16F84-T100, wb_conmax-T200
+  and AES-T100, and WL-3 labels were identical for seeds 0 and 1 on RS232-T100 and
+  AES-T100 although the edge order differed. `make reproduce-v1` and CI set
+  `PYTHONHASHSEED=0`. Sorting the edges is planned for WP1.
+- mypy (non-blocking) reports 5 errors in 4 files of `src/argus`.
+- Plain `pip install -e ".[dev]"` installs scikit-learn 1.10.0, which loads the 1.9.1
+  model with `InconsistentVersionWarning`s; `[ml]` pins 1.9.1.
+- Not checked: `make` was not run (not installed on the development machine; every recipe
+  was run by hand) and CI has not run (nothing pushed).
