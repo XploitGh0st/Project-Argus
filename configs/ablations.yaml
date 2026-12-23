@@ -1,0 +1,18 @@
+# Ablations of Argus on held-out Trojan types and external designs (E3, E4). The full model
+# (fusion-rgcn) is trained by main.yaml with the same settings and seeds.
+generated: [data/generated/samples.jsonl]
+external: [data/trusthub/samples.jsonl, data/ghost/samples.jsonl, data/clean_ip/samples.jsonl]
+external_canonical:
+  - data/trusthub/samples_canonical.jsonl
+  - data/ghost/samples_canonical.jsonl
+embeddings: {root: data/emb, model: qwen2.5-coder-1.5b}
+splits: [S2, S4]
+seeds: [0, 1, 2, 3, 4]
+models:
+  - fusion-rgcn/no-cdep
+  - fusion-rgcn/cdep-v1
+  - fusion-rgcn/no-rarity
+  - fusion-rgcn/no-struct
+  - fusion-rgcn/untyped
+  - fusion-rgcn/no-messages
+train: {}

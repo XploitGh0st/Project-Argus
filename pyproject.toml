@@ -58,6 +58,8 @@ dev = [
     "ruff==0.16.10",  # same version as the pre-commit hook
     "pre-commit>=3.5",
 ]
+# Figures of `argus exp report`.
+report = ["matplotlib>=3.8"]
 # Documentation site (mkdocs.yml).
 docs = [
     "mkdocs-material>=9.5",

@@ -87,6 +87,8 @@ def test_run_resume_and_report(config, tmp_path, capsys):
     assert "| H1 | " in text and "type-T1" in text
     assert "S5 clean real IP" in text and "not measured yet" in text
     assert "HGB, 62 Phase 1 features" in text and "shuffled" in text
+    if "localization.svg" in written:  # matplotlib is optional
+        assert "Phase 1 HGB" in written["localization.svg"].read_text(encoding="utf-8")
     rows = json.loads(written["matrix.json"].read_text(encoding="utf-8"))
     assert {r["test"] for r in rows} == {"S1", "S2", "S4", "S4-trusthub", "S5"}
 

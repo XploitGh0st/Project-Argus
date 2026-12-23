@@ -17,6 +17,7 @@ from typing import Any
 import numpy as np
 
 from argus.exp.claims import verdicts
+from argus.exp.figures import write_figures
 from argus.exp.metrics import DesignRecord, Run, bootstrap_ci, run_metrics
 from argus.exp.registry import DESCRIPTIONS, VARIANTS
 
@@ -332,7 +333,7 @@ MAIN_MODELS = (
 def write_report(
     runs: str | Path, out: str | Path, n_resamples: int = 2000, best: str = "fusion-rgcn"
 ) -> dict[str, Path]:
-    """Write ``REPORT.md``, ``matrix.csv`` and ``matrix.json`` to ``out``.
+    """Write ``REPORT.md``, ``matrix.csv``, ``matrix.json`` and ``figures/*.svg`` to ``out``.
 
     The table of the formal stage comes from ``<out>/formal_alerts.json`` (``argus exp formal``).
 
@@ -450,6 +451,8 @@ def write_report(
     paths["matrix.json"].write_text(
         json.dumps(cells, indent=1, default=float) + "\n", encoding="utf-8", newline="\n"
     )
+    for path in write_figures(results, out / "figures", best, MAIN_MODELS):
+        paths[path.name] = path
     return paths
 
 

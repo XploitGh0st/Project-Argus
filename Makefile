@@ -14,7 +14,7 @@ PY := $(if $(wildcard $(VENV_PY)),$(VENV_PY),$(PYTHON))
 TORCH_INDEX ?= https://download.pytorch.org/whl/cpu
 REPRO_ARGS ?=
 
-.PHONY: help setup test test-all lint format golden reproduce-v1
+.PHONY: help setup test test-all lint format golden reproduce-v1 dataset embed train eval report docs
 
 help:
 	@echo "make setup         create $(VENV) and install argus with [dev,ml] + pre-commit hooks"
@@ -24,6 +24,12 @@ help:
 	@echo "make format        ruff format + ruff check --fix"
 	@echo "make golden        regenerate the DFG/CFG/digraph golden files (review the diff!)"
 	@echo "make reproduce-v1  re-run Phase 1 from scratch, compare with results/v1/"
+	@echo "make dataset       gate, rename and label the cached Trojan insertions"
+	@echo "make embed         line embeddings of all datasets (GPU)"
+	@echo "make train         train and test every model of configs/ (GPU; skips finished runs)"
+	@echo "make eval          the same as make train"
+	@echo "make report        all tables and figures from results/v2/runs"
+	@echo "make docs          build the documentation site into site/"
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -58,3 +64,26 @@ golden:
 reproduce-v1: export PYTHONHASHSEED = 0
 reproduce-v1:
 	$(PY) scripts/reproduce_v1.py $(REPRO_ARGS)
+
+# v2 evaluation; see docs/reproduce.md.
+SAMPLES := data/generated/samples.jsonl $(wildcard data/*/samples_canonical.jsonl) \
+	data/trusthub/samples.jsonl data/ghost/samples.jsonl data/clean_ip/samples.jsonl
+EMBEDDING ?= qwen2.5-coder-1.5b
+
+dataset:
+	$(PY) -m argus dataset build
+	$(PY) scripts/eval/dataset_card.py
+
+embed:
+	$(PY) -m argus text embed --samples $(SAMPLES) --model $(EMBEDDING)
+
+train eval:
+	$(PY) -m argus exp run configs/main.yaml
+	$(PY) -m argus exp run configs/ablations.yaml
+
+report:
+	$(PY) -m argus exp report
+	$(PY) scripts/eval/update_docs.py
+
+docs:
+	$(PY) -m mkdocs build
