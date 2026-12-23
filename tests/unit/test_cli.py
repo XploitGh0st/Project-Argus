@@ -44,7 +44,7 @@ def test_parse_missing_file(tmp_path: Path, capsys):
 
 def test_graph_build_matches_golden(tmp_path: Path):
     out = tmp_path / "graph.json"
-    assert main(["graph", "build", str(TROJAN_V), "-o", str(out)]) == 0
+    assert main(["graph", "build", str(TROJAN_V), "--schema", "1.0", "-o", str(out)]) == 0
     assert canonical_digraph(json.loads(out.read_text(encoding="utf-8"))) == _golden_digraph()
 
 

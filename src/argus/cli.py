@@ -3,7 +3,8 @@
 Examples::
 
     argus parse design.v --top top --out out/          # ast.pkl + ast.json
-    argus graph build design.v --top top -o graph.json  # Phase 1 digraph (schema 1.0)
+    argus graph build design.v --top top -o graph.json  # digraph 2.0 (--schema 1.0: Phase 1)
+    argus graph coverage data/trusthub -o cov.json      # line coverage on Trust-Hub
     argus graph dfg out/ast.pkl --out out/              # dfg.json
     argus graph fsm out/ast.pkl --out out/              # cfg.json
     argus graph merge out/cfg.json out/dfg.json --out out/
@@ -55,6 +56,7 @@ def _cmd_parse(args: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------- graph
 def _cmd_graph_build(args: argparse.Namespace) -> int:
+    from argus.graph.digraph import build_graph
     from argus.scan import build_digraph, load_target_files
 
     files: dict[str, str] = {}
@@ -65,7 +67,11 @@ def _cmd_graph_build(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    digraph, top = build_digraph(files, args.top)
+    if args.schema == "1.0":
+        digraph, top = build_digraph(files, args.top)
+    else:
+        graph = build_graph(files, args.top, include_dirs=args.include_dir)
+        digraph, top = graph.to_dict(), graph.top_module
     text = json.dumps(digraph, indent=2)
     if args.output:
         out = Path(args.output)
@@ -78,6 +84,28 @@ def _cmd_graph_build(args: argparse.Namespace) -> int:
     else:
         print(text)
     return 0
+
+
+def _cmd_graph_coverage(args: argparse.Namespace) -> int:
+    from argus.cache import atomic_write_text
+    from argus.trusthub import audit, load_benchmarks
+
+    try:
+        benchmarks = load_benchmarks(args.data_dir)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    result = audit(benchmarks, jobs=args.jobs)
+    if args.output:
+        atomic_write_text(Path(args.output), json.dumps(result, indent=1) + "\n")
+    summary = result["summary"]
+    print(f"designs built        : {summary['built']}/{summary['designs']}")
+    for failure in summary["failed"]:
+        print(f"  FAILED {failure}")
+    if summary["logic_nodes"]:
+        print(f"logic nodes with line: {summary['logic_nodes_with_line_share']:.4%}")
+        print(f"worst design         : {summary['min_design_share']:.4%}")
+    return 0 if not summary["failed"] else 1
 
 
 def _cmd_graph_dfg(args: argparse.Namespace) -> int:
@@ -244,11 +272,23 @@ def _build_parser() -> argparse.ArgumentParser:
     g = sub.add_parser("graph", help="build graphs")
     gsub = g.add_subparsers(dest="graph_command", required=True)
 
-    b = gsub.add_parser("build", help="Verilog -> Phase 1 dependency digraph (schema 1.0)")
+    b = gsub.add_parser("build", help="Verilog -> dependency digraph")
     b.add_argument("targets", nargs="+", help="Verilog file(s) or folder(s)")
     b.add_argument("--top", default=None, help="top module (auto-detected if omitted)")
     b.add_argument("-o", "--output", default=None, help="output JSON file (default: stdout)")
+    b.add_argument("-I", "--include-dir", action="append", default=[], help="include folder")
+    b.add_argument(
+        "--schema", choices=["2.0", "1.0"], default="2.0", help="1.0 is the Phase 1 graph"
+    )
     b.set_defaults(func=_cmd_graph_build)
+
+    cov = gsub.add_parser(
+        "coverage", help="build graph 2.0 for every Trust-Hub design; report nodes with a line"
+    )
+    cov.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
+    cov.add_argument("-o", "--output", default=None, help="write the full table as JSON")
+    cov.add_argument("--jobs", type=int, default=4, help="worker processes (default: 4)")
+    cov.set_defaults(func=_cmd_graph_coverage)
 
     d = gsub.add_parser("dfg", help="ast.pkl -> data-flow graph (dfg.json)")
     d.add_argument("ast", help="path to ast.pkl")

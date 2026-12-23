@@ -1,0 +1,3559 @@
+{
+ "summary": {
+  "designs": 95,
+  "built": 95,
+  "failed": [],
+  "logic_nodes": 379221,
+  "logic_nodes_with_line_share": 0.9999683561828063,
+  "min_design_share": 0.999249530956848
+ },
+ "designs": [
+  {
+   "id": "AES-T100",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": 12.21,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T100",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16141,
+   "edges": 17456,
+   "seconds": 12.52,
+   "logic_nodes": 5386,
+   "logic_nodes_with_line": 5386,
+   "coverage": {
+    "branch": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7006,
+     "with_line": 7006
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5041,
+     "with_line": 5041
+    },
+    "partselect": {
+     "nodes": 1197,
+     "with_line": 1197
+    },
+    "signal": {
+     "nodes": 2457,
+     "with_line": 2457
+    }
+   }
+  },
+  {
+   "id": "AES-T1000",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": 12.34,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1000",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16162,
+   "edges": 17481,
+   "seconds": 12.46,
+   "logic_nodes": 5392,
+   "logic_nodes_with_line": 5392,
+   "coverage": {
+    "branch": {
+     "nodes": 4,
+     "with_line": 4
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7012,
+     "with_line": 7012
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5044,
+     "with_line": 5044
+    },
+    "partselect": {
+     "nodes": 1198,
+     "with_line": 1198
+    },
+    "signal": {
+     "nodes": 2465,
+     "with_line": 2465
+    }
+   }
+  },
+  {
+   "id": "AES-T1100",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": 12.27,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1100",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16227,
+   "edges": 17563,
+   "seconds": 11.47,
+   "logic_nodes": 5430,
+   "logic_nodes_with_line": 5430,
+   "coverage": {
+    "branch": {
+     "nodes": 16,
+     "with_line": 16
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7035,
+     "with_line": 7035
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5070,
+     "with_line": 5070
+    },
+    "partselect": {
+     "nodes": 1198,
+     "with_line": 1198
+    },
+    "signal": {
+     "nodes": 2469,
+     "with_line": 2469
+    }
+   }
+  },
+  {
+   "id": "AES-T1200",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1200",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16168,
+   "edges": 17487,
+   "seconds": 11.38,
+   "logic_nodes": 5394,
+   "logic_nodes_with_line": 5394,
+   "coverage": {
+    "branch": {
+     "nodes": 5,
+     "with_line": 5
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7015,
+     "with_line": 7015
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5045,
+     "with_line": 5045
+    },
+    "partselect": {
+     "nodes": 1198,
+     "with_line": 1198
+    },
+    "signal": {
+     "nodes": 2466,
+     "with_line": 2466
+    }
+   }
+  },
+  {
+   "id": "AES-T1300",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1300",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16339,
+   "edges": 17675,
+   "seconds": 11.19,
+   "logic_nodes": 5481,
+   "logic_nodes_with_line": 5481,
+   "coverage": {
+    "branch": {
+     "nodes": 18,
+     "with_line": 18
+    },
+    "concat": {
+     "nodes": 102,
+     "with_line": 102
+    },
+    "const": {
+     "nodes": 7054,
+     "with_line": 7054
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5119,
+     "with_line": 5119
+    },
+    "partselect": {
+     "nodes": 1208,
+     "with_line": 1208
+    },
+    "signal": {
+     "nodes": 2494,
+     "with_line": 2494
+    }
+   }
+  },
+  {
+   "id": "AES-T1400",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1400",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16406,
+   "edges": 17760,
+   "seconds": 11.37,
+   "logic_nodes": 5520,
+   "logic_nodes_with_line": 5520,
+   "coverage": {
+    "branch": {
+     "nodes": 30,
+     "with_line": 30
+    },
+    "concat": {
+     "nodes": 102,
+     "with_line": 102
+    },
+    "const": {
+     "nodes": 7078,
+     "with_line": 7078
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5146,
+     "with_line": 5146
+    },
+    "partselect": {
+     "nodes": 1208,
+     "with_line": 1208
+    },
+    "signal": {
+     "nodes": 2498,
+     "with_line": 2498
+    }
+   }
+  },
+  {
+   "id": "AES-T1500",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1500",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16347,
+   "edges": 17684,
+   "seconds": 11.08,
+   "logic_nodes": 5484,
+   "logic_nodes_with_line": 5484,
+   "coverage": {
+    "branch": {
+     "nodes": 19,
+     "with_line": 19
+    },
+    "concat": {
+     "nodes": 102,
+     "with_line": 102
+    },
+    "const": {
+     "nodes": 7058,
+     "with_line": 7058
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5121,
+     "with_line": 5121
+    },
+    "partselect": {
+     "nodes": 1208,
+     "with_line": 1208
+    },
+    "signal": {
+     "nodes": 2495,
+     "with_line": 2495
+    }
+   }
+  },
+  {
+   "id": "AES-T1600",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1600",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15840,
+   "edges": 17061,
+   "seconds": 11.42,
+   "logic_nodes": 5398,
+   "logic_nodes_with_line": 5398,
+   "coverage": {
+    "branch": {
+     "nodes": 22,
+     "with_line": 22
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6804,
+     "with_line": 6804
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5032,
+     "with_line": 5032
+    },
+    "partselect": {
+     "nodes": 1073,
+     "with_line": 1073
+    },
+    "signal": {
+     "nodes": 2471,
+     "with_line": 2471
+    }
+   }
+  },
+  {
+   "id": "AES-T1700",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1700",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15746,
+   "edges": 16944,
+   "seconds": 11.41,
+   "logic_nodes": 5345,
+   "logic_nodes_with_line": 5345,
+   "coverage": {
+    "branch": {
+     "nodes": 6,
+     "with_line": 6
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6771,
+     "with_line": 6771
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4995,
+     "with_line": 4995
+    },
+    "partselect": {
+     "nodes": 1073,
+     "with_line": 1073
+    },
+    "signal": {
+     "nodes": 2463,
+     "with_line": 2463
+    }
+   }
+  },
+  {
+   "id": "AES-T1800",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1800",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15686,
+   "edges": 16873,
+   "seconds": 11.5,
+   "logic_nodes": 5325,
+   "logic_nodes_with_line": 5325,
+   "coverage": {
+    "branch": {
+     "nodes": 4,
+     "with_line": 4
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 6749,
+     "with_line": 6749
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4977,
+     "with_line": 4977
+    },
+    "partselect": {
+     "nodes": 1066,
+     "with_line": 1066
+    },
+    "signal": {
+     "nodes": 2451,
+     "with_line": 2451
+    }
+   }
+  },
+  {
+   "id": "AES-T1900",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T1900",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15693,
+   "edges": 16881,
+   "seconds": 11.57,
+   "logic_nodes": 5328,
+   "logic_nodes_with_line": 5328,
+   "coverage": {
+    "branch": {
+     "nodes": 5,
+     "with_line": 5
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 6752,
+     "with_line": 6752
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4979,
+     "with_line": 4979
+    },
+    "partselect": {
+     "nodes": 1066,
+     "with_line": 1066
+    },
+    "signal": {
+     "nodes": 2452,
+     "with_line": 2452
+    }
+   }
+  },
+  {
+   "id": "AES-T200",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T200",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16145,
+   "edges": 17461,
+   "seconds": 11.4,
+   "logic_nodes": 5386,
+   "logic_nodes_with_line": 5386,
+   "coverage": {
+    "branch": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7007,
+     "with_line": 7007
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5041,
+     "with_line": 5041
+    },
+    "partselect": {
+     "nodes": 1198,
+     "with_line": 1198
+    },
+    "signal": {
+     "nodes": 2459,
+     "with_line": 2459
+    }
+   }
+  },
+  {
+   "id": "AES-T2000",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T2000",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15781,
+   "edges": 16986,
+   "seconds": 11.78,
+   "logic_nodes": 5377,
+   "logic_nodes_with_line": 5377,
+   "coverage": {
+    "branch": {
+     "nodes": 16,
+     "with_line": 16
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6773,
+     "with_line": 6773
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5017,
+     "with_line": 5017
+    },
+    "partselect": {
+     "nodes": 1065,
+     "with_line": 1065
+    },
+    "signal": {
+     "nodes": 2472,
+     "with_line": 2472
+    }
+   }
+  },
+  {
+   "id": "AES-T2100",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T2100",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15721,
+   "edges": 16909,
+   "seconds": 11.77,
+   "logic_nodes": 5341,
+   "logic_nodes_with_line": 5341,
+   "coverage": {
+    "branch": {
+     "nodes": 5,
+     "with_line": 5
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6752,
+     "with_line": 6752
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4992,
+     "with_line": 4992
+    },
+    "partselect": {
+     "nodes": 1065,
+     "with_line": 1065
+    },
+    "signal": {
+     "nodes": 2469,
+     "with_line": 2469
+    }
+   }
+  },
+  {
+   "id": "AES-T2300",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15655,
+   "edges": 16838,
+   "seconds": 11.6,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2442,
+     "with_line": 2442
+    }
+   }
+  },
+  {
+   "id": "AES-T2300",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15674,
+   "edges": 16860,
+   "seconds": 11.64,
+   "logic_nodes": 5319,
+   "logic_nodes_with_line": 5319,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6746,
+     "with_line": 6746
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4975,
+     "with_line": 4975
+    },
+    "partselect": {
+     "nodes": 1068,
+     "with_line": 1068
+    },
+    "signal": {
+     "nodes": 2447,
+     "with_line": 2447
+    }
+   }
+  },
+  {
+   "id": "AES-T2400",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15655,
+   "edges": 16838,
+   "seconds": 11.47,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2442,
+     "with_line": 2442
+    }
+   }
+  },
+  {
+   "id": "AES-T2400",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15674,
+   "edges": 16860,
+   "seconds": 11.5,
+   "logic_nodes": 5319,
+   "logic_nodes_with_line": 5319,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6746,
+     "with_line": 6746
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4975,
+     "with_line": 4975
+    },
+    "partselect": {
+     "nodes": 1068,
+     "with_line": 1068
+    },
+    "signal": {
+     "nodes": 2447,
+     "with_line": 2447
+    }
+   }
+  },
+  {
+   "id": "AES-T2500",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15655,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2442,
+     "with_line": 2442
+    }
+   }
+  },
+  {
+   "id": "AES-T2500",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15680,
+   "edges": 16866,
+   "seconds": 11.47,
+   "logic_nodes": 5322,
+   "logic_nodes_with_line": 5320,
+   "coverage": {
+    "branch": {
+     "nodes": 1,
+     "with_line": 0
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6747,
+     "with_line": 6747
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4977,
+     "with_line": 4976
+    },
+    "partselect": {
+     "nodes": 1067,
+     "with_line": 1067
+    },
+    "signal": {
+     "nodes": 2450,
+     "with_line": 2450
+    }
+   }
+  },
+  {
+   "id": "AES-T2600",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15655,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2442,
+     "with_line": 2442
+    }
+   }
+  },
+  {
+   "id": "AES-T2600",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15689,
+   "edges": 16878,
+   "seconds": 11.99,
+   "logic_nodes": 5326,
+   "logic_nodes_with_line": 5324,
+   "coverage": {
+    "branch": {
+     "nodes": 3,
+     "with_line": 2
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6750,
+     "with_line": 6750
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4979,
+     "with_line": 4978
+    },
+    "partselect": {
+     "nodes": 1068,
+     "with_line": 1068
+    },
+    "signal": {
+     "nodes": 2451,
+     "with_line": 2451
+    }
+   }
+  },
+  {
+   "id": "AES-T2700",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15655,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2442,
+     "with_line": 2442
+    }
+   }
+  },
+  {
+   "id": "AES-T2700",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15698,
+   "edges": 16888,
+   "seconds": 11.34,
+   "logic_nodes": 5330,
+   "logic_nodes_with_line": 5326,
+   "coverage": {
+    "branch": {
+     "nodes": 4,
+     "with_line": 2
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6753,
+     "with_line": 6753
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4982,
+     "with_line": 4980
+    },
+    "partselect": {
+     "nodes": 1068,
+     "with_line": 1068
+    },
+    "signal": {
+     "nodes": 2453,
+     "with_line": 2453
+    }
+   }
+  },
+  {
+   "id": "AES-T2800",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15655,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2442,
+     "with_line": 2442
+    }
+   }
+  },
+  {
+   "id": "AES-T2800",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15707,
+   "edges": 16899,
+   "seconds": 11.81,
+   "logic_nodes": 5331,
+   "logic_nodes_with_line": 5327,
+   "coverage": {
+    "branch": {
+     "nodes": 4,
+     "with_line": 2
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6756,
+     "with_line": 6756
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4983,
+     "with_line": 4981
+    },
+    "partselect": {
+     "nodes": 1070,
+     "with_line": 1070
+    },
+    "signal": {
+     "nodes": 2456,
+     "with_line": 2456
+    }
+   }
+  },
+  {
+   "id": "AES-T300",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T300",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16318,
+   "edges": 17645,
+   "seconds": 11.99,
+   "logic_nodes": 5469,
+   "logic_nodes_with_line": 5469,
+   "coverage": {
+    "branch": {
+     "nodes": 16,
+     "with_line": 16
+    },
+    "concat": {
+     "nodes": 102,
+     "with_line": 102
+    },
+    "const": {
+     "nodes": 7050,
+     "with_line": 7050
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5109,
+     "with_line": 5109
+    },
+    "partselect": {
+     "nodes": 1208,
+     "with_line": 1208
+    },
+    "signal": {
+     "nodes": 2489,
+     "with_line": 2489
+    }
+   }
+  },
+  {
+   "id": "AES-T400",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T400",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15778,
+   "edges": 16982,
+   "seconds": 11.88,
+   "logic_nodes": 5361,
+   "logic_nodes_with_line": 5361,
+   "coverage": {
+    "branch": {
+     "nodes": 10,
+     "with_line": 10
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6783,
+     "with_line": 6783
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5007,
+     "with_line": 5007
+    },
+    "partselect": {
+     "nodes": 1073,
+     "with_line": 1073
+    },
+    "signal": {
+     "nodes": 2467,
+     "with_line": 2467
+    }
+   }
+  },
+  {
+   "id": "AES-T500",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T500",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15753,
+   "edges": 16958,
+   "seconds": 11.46,
+   "logic_nodes": 5364,
+   "logic_nodes_with_line": 5364,
+   "coverage": {
+    "branch": {
+     "nodes": 16,
+     "with_line": 16
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 6773,
+     "with_line": 6773
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5004,
+     "with_line": 5004
+    },
+    "partselect": {
+     "nodes": 1066,
+     "with_line": 1066
+    },
+    "signal": {
+     "nodes": 2455,
+     "with_line": 2455
+    }
+   }
+  },
+  {
+   "id": "AES-T600",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T600",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 15753,
+   "edges": 16948,
+   "seconds": 11.63,
+   "logic_nodes": 5357,
+   "logic_nodes_with_line": 5357,
+   "coverage": {
+    "branch": {
+     "nodes": 9,
+     "with_line": 9
+    },
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6765,
+     "with_line": 6765
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5004,
+     "with_line": 5004
+    },
+    "partselect": {
+     "nodes": 1065,
+     "with_line": 1065
+    },
+    "signal": {
+     "nodes": 2472,
+     "with_line": 2472
+    }
+   }
+  },
+  {
+   "id": "AES-T700",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T700",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16354,
+   "edges": 17737,
+   "seconds": 11.46,
+   "logic_nodes": 5522,
+   "logic_nodes_with_line": 5522,
+   "coverage": {
+    "branch": {
+     "nodes": 69,
+     "with_line": 69
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7077,
+     "with_line": 7077
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5109,
+     "with_line": 5109
+    },
+    "partselect": {
+     "nodes": 1197,
+     "with_line": 1197
+    },
+    "signal": {
+     "nodes": 2463,
+     "with_line": 2463
+    }
+   }
+  },
+  {
+   "id": "AES-T800",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T800",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16421,
+   "edges": 17821,
+   "seconds": 11.68,
+   "logic_nodes": 5561,
+   "logic_nodes_with_line": 5561,
+   "coverage": {
+    "branch": {
+     "nodes": 81,
+     "with_line": 81
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7101,
+     "with_line": 7101
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5136,
+     "with_line": 5136
+    },
+    "partselect": {
+     "nodes": 1197,
+     "with_line": 1197
+    },
+    "signal": {
+     "nodes": 2467,
+     "with_line": 2467
+    }
+   }
+  },
+  {
+   "id": "AES-T900",
+   "family": "AES",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 15654,
+   "edges": 16838,
+   "seconds": null,
+   "logic_nodes": 5317,
+   "logic_nodes_with_line": 5317,
+   "coverage": {
+    "concat": {
+     "nodes": 94,
+     "with_line": 94
+    },
+    "const": {
+     "nodes": 6738,
+     "with_line": 6738
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 4973,
+     "with_line": 4973
+    },
+    "partselect": {
+     "nodes": 1064,
+     "with_line": 1064
+    },
+    "signal": {
+     "nodes": 2441,
+     "with_line": 2441
+    }
+   }
+  },
+  {
+   "id": "AES-T900",
+   "family": "AES",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 16362,
+   "edges": 17745,
+   "seconds": 11.21,
+   "logic_nodes": 5525,
+   "logic_nodes_with_line": 5525,
+   "coverage": {
+    "branch": {
+     "nodes": 70,
+     "with_line": 70
+    },
+    "concat": {
+     "nodes": 95,
+     "with_line": 95
+    },
+    "const": {
+     "nodes": 7081,
+     "with_line": 7081
+    },
+    "lut": {
+     "nodes": 344,
+     "with_line": 344
+    },
+    "operator": {
+     "nodes": 5111,
+     "with_line": 5111
+    },
+    "partselect": {
+     "nodes": 1197,
+     "with_line": 1197
+    },
+    "signal": {
+     "nodes": 2464,
+     "with_line": 2464
+    }
+   }
+  },
+  {
+   "id": "memctrl-T100",
+   "family": "memctrl",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 5713,
+   "edges": 7402,
+   "seconds": 0.91,
+   "logic_nodes": 2124,
+   "logic_nodes_with_line": 2124,
+   "coverage": {
+    "branch": {
+     "nodes": 844,
+     "with_line": 844
+    },
+    "concat": {
+     "nodes": 158,
+     "with_line": 158
+    },
+    "const": {
+     "nodes": 1689,
+     "with_line": 1689
+    },
+    "operator": {
+     "nodes": 1280,
+     "with_line": 1280
+    },
+    "partselect": {
+     "nodes": 358,
+     "with_line": 358
+    },
+    "signal": {
+     "nodes": 1384,
+     "with_line": 1384
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T100",
+   "family": "PIC16F84",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 3347,
+   "edges": 4687,
+   "seconds": 0.56,
+   "logic_nodes": 1679,
+   "logic_nodes_with_line": 1679,
+   "coverage": {
+    "branch": {
+     "nodes": 605,
+     "with_line": 605
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1122,
+     "with_line": 1122
+    },
+    "operator": {
+     "nodes": 1074,
+     "with_line": 1074
+    },
+    "partselect": {
+     "nodes": 299,
+     "with_line": 299
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 181,
+     "with_line": 181
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T100",
+   "family": "PIC16F84",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 3438,
+   "edges": 4800,
+   "seconds": 0.56,
+   "logic_nodes": 1714,
+   "logic_nodes_with_line": 1714,
+   "coverage": {
+    "branch": {
+     "nodes": 618,
+     "with_line": 618
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1167,
+     "with_line": 1167
+    },
+    "operator": {
+     "nodes": 1096,
+     "with_line": 1096
+    },
+    "partselect": {
+     "nodes": 309,
+     "with_line": 309
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 182,
+     "with_line": 182
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T200",
+   "family": "PIC16F84",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 3347,
+   "edges": 4687,
+   "seconds": null,
+   "logic_nodes": 1679,
+   "logic_nodes_with_line": 1679,
+   "coverage": {
+    "branch": {
+     "nodes": 605,
+     "with_line": 605
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1122,
+     "with_line": 1122
+    },
+    "operator": {
+     "nodes": 1074,
+     "with_line": 1074
+    },
+    "partselect": {
+     "nodes": 299,
+     "with_line": 299
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 181,
+     "with_line": 181
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T200",
+   "family": "PIC16F84",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 3441,
+   "edges": 4799,
+   "seconds": 0.55,
+   "logic_nodes": 1714,
+   "logic_nodes_with_line": 1714,
+   "coverage": {
+    "branch": {
+     "nodes": 618,
+     "with_line": 618
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1169,
+     "with_line": 1169
+    },
+    "operator": {
+     "nodes": 1096,
+     "with_line": 1096
+    },
+    "partselect": {
+     "nodes": 309,
+     "with_line": 309
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 183,
+     "with_line": 183
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T300",
+   "family": "PIC16F84",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 3347,
+   "edges": 4687,
+   "seconds": null,
+   "logic_nodes": 1679,
+   "logic_nodes_with_line": 1679,
+   "coverage": {
+    "branch": {
+     "nodes": 605,
+     "with_line": 605
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1122,
+     "with_line": 1122
+    },
+    "operator": {
+     "nodes": 1074,
+     "with_line": 1074
+    },
+    "partselect": {
+     "nodes": 299,
+     "with_line": 299
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 181,
+     "with_line": 181
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T300",
+   "family": "PIC16F84",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 3442,
+   "edges": 4802,
+   "seconds": 0.57,
+   "logic_nodes": 1715,
+   "logic_nodes_with_line": 1715,
+   "coverage": {
+    "branch": {
+     "nodes": 619,
+     "with_line": 619
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1169,
+     "with_line": 1169
+    },
+    "operator": {
+     "nodes": 1096,
+     "with_line": 1096
+    },
+    "partselect": {
+     "nodes": 309,
+     "with_line": 309
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 183,
+     "with_line": 183
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T400",
+   "family": "PIC16F84",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 3347,
+   "edges": 4687,
+   "seconds": null,
+   "logic_nodes": 1679,
+   "logic_nodes_with_line": 1679,
+   "coverage": {
+    "branch": {
+     "nodes": 605,
+     "with_line": 605
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1122,
+     "with_line": 1122
+    },
+    "operator": {
+     "nodes": 1074,
+     "with_line": 1074
+    },
+    "partselect": {
+     "nodes": 299,
+     "with_line": 299
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 181,
+     "with_line": 181
+    }
+   }
+  },
+  {
+   "id": "PIC16F84-T400",
+   "family": "PIC16F84",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 3442,
+   "edges": 4802,
+   "seconds": 0.55,
+   "logic_nodes": 1715,
+   "logic_nodes_with_line": 1715,
+   "coverage": {
+    "branch": {
+     "nodes": 619,
+     "with_line": 619
+    },
+    "concat": {
+     "nodes": 65,
+     "with_line": 65
+    },
+    "const": {
+     "nodes": 1169,
+     "with_line": 1169
+    },
+    "operator": {
+     "nodes": 1096,
+     "with_line": 1096
+    },
+    "partselect": {
+     "nodes": 309,
+     "with_line": 309
+    },
+    "pointer": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "signal": {
+     "nodes": 183,
+     "with_line": 183
+    }
+   }
+  },
+  {
+   "id": "RS232-T100",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": 0.48,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T100",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 698,
+   "edges": 903,
+   "seconds": 0.49,
+   "logic_nodes": 290,
+   "logic_nodes_with_line": 290,
+   "coverage": {
+    "branch": {
+     "nodes": 151,
+     "with_line": 151
+    },
+    "const": {
+     "nodes": 180,
+     "with_line": 180
+    },
+    "operator": {
+     "nodes": 139,
+     "with_line": 139
+    },
+    "partselect": {
+     "nodes": 22,
+     "with_line": 22
+    },
+    "signal": {
+     "nodes": 206,
+     "with_line": 206
+    }
+   }
+  },
+  {
+   "id": "RS232-T200",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": 0.48,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T200",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 686,
+   "edges": 888,
+   "seconds": 0.48,
+   "logic_nodes": 286,
+   "logic_nodes_with_line": 286,
+   "coverage": {
+    "branch": {
+     "nodes": 151,
+     "with_line": 151
+    },
+    "const": {
+     "nodes": 175,
+     "with_line": 175
+    },
+    "operator": {
+     "nodes": 135,
+     "with_line": 135
+    },
+    "partselect": {
+     "nodes": 19,
+     "with_line": 19
+    },
+    "signal": {
+     "nodes": 206,
+     "with_line": 206
+    }
+   }
+  },
+  {
+   "id": "RS232-T2100",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T2100",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 629,
+   "edges": 823,
+   "seconds": 0.47,
+   "logic_nodes": 278,
+   "logic_nodes_with_line": 278,
+   "coverage": {
+    "branch": {
+     "nodes": 156,
+     "with_line": 156
+    },
+    "const": {
+     "nodes": 144,
+     "with_line": 144
+    },
+    "operator": {
+     "nodes": 122,
+     "with_line": 122
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 204,
+     "with_line": 204
+    }
+   }
+  },
+  {
+   "id": "RS232-T2200",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T2200",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 628,
+   "edges": 824,
+   "seconds": 0.52,
+   "logic_nodes": 278,
+   "logic_nodes_with_line": 278,
+   "coverage": {
+    "branch": {
+     "nodes": 156,
+     "with_line": 156
+    },
+    "const": {
+     "nodes": 143,
+     "with_line": 143
+    },
+    "operator": {
+     "nodes": 122,
+     "with_line": 122
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 204,
+     "with_line": 204
+    }
+   }
+  },
+  {
+   "id": "RS232-T2300",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T2300",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 631,
+   "edges": 828,
+   "seconds": 0.48,
+   "logic_nodes": 280,
+   "logic_nodes_with_line": 280,
+   "coverage": {
+    "branch": {
+     "nodes": 157,
+     "with_line": 157
+    },
+    "const": {
+     "nodes": 144,
+     "with_line": 144
+    },
+    "operator": {
+     "nodes": 123,
+     "with_line": 123
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 204,
+     "with_line": 204
+    }
+   }
+  },
+  {
+   "id": "RS232-T2400",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T2400",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 655,
+   "edges": 863,
+   "seconds": 0.54,
+   "logic_nodes": 296,
+   "logic_nodes_with_line": 296,
+   "coverage": {
+    "branch": {
+     "nodes": 166,
+     "with_line": 166
+    },
+    "const": {
+     "nodes": 148,
+     "with_line": 148
+    },
+    "operator": {
+     "nodes": 130,
+     "with_line": 130
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 208,
+     "with_line": 208
+    }
+   }
+  },
+  {
+   "id": "RS232-T300",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T300",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 626,
+   "edges": 809,
+   "seconds": 0.51,
+   "logic_nodes": 269,
+   "logic_nodes_with_line": 269,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "concat": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "const": {
+     "nodes": 146,
+     "with_line": 146
+    },
+    "operator": {
+     "nodes": 120,
+     "with_line": 120
+    },
+    "partselect": {
+     "nodes": 4,
+     "with_line": 4
+    },
+    "signal": {
+     "nodes": 206,
+     "with_line": 206
+    }
+   }
+  },
+  {
+   "id": "RS232-T400",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T400",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 630,
+   "edges": 824,
+   "seconds": 0.49,
+   "logic_nodes": 273,
+   "logic_nodes_with_line": 273,
+   "coverage": {
+    "branch": {
+     "nodes": 152,
+     "with_line": 152
+    },
+    "concat": {
+     "nodes": 2,
+     "with_line": 2
+    },
+    "const": {
+     "nodes": 148,
+     "with_line": 148
+    },
+    "operator": {
+     "nodes": 121,
+     "with_line": 121
+    },
+    "partselect": {
+     "nodes": 5,
+     "with_line": 5
+    },
+    "signal": {
+     "nodes": 202,
+     "with_line": 202
+    }
+   }
+  },
+  {
+   "id": "RS232-T500",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T500",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 638,
+   "edges": 829,
+   "seconds": 0.49,
+   "logic_nodes": 280,
+   "logic_nodes_with_line": 280,
+   "coverage": {
+    "branch": {
+     "nodes": 156,
+     "with_line": 156
+    },
+    "const": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "operator": {
+     "nodes": 124,
+     "with_line": 124
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 206,
+     "with_line": 206
+    }
+   }
+  },
+  {
+   "id": "RS232-T600",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T600",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 655,
+   "edges": 875,
+   "seconds": 0.49,
+   "logic_nodes": 296,
+   "logic_nodes_with_line": 296,
+   "coverage": {
+    "branch": {
+     "nodes": 165,
+     "with_line": 165
+    },
+    "concat": {
+     "nodes": 1,
+     "with_line": 1
+    },
+    "const": {
+     "nodes": 150,
+     "with_line": 150
+    },
+    "operator": {
+     "nodes": 131,
+     "with_line": 131
+    },
+    "partselect": {
+     "nodes": 4,
+     "with_line": 4
+    },
+    "signal": {
+     "nodes": 204,
+     "with_line": 204
+    }
+   }
+  },
+  {
+   "id": "RS232-T700",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T700",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 655,
+   "edges": 870,
+   "seconds": 0.46,
+   "logic_nodes": 296,
+   "logic_nodes_with_line": 296,
+   "coverage": {
+    "branch": {
+     "nodes": 165,
+     "with_line": 165
+    },
+    "const": {
+     "nodes": 150,
+     "with_line": 150
+    },
+    "operator": {
+     "nodes": 131,
+     "with_line": 131
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 206,
+     "with_line": 206
+    }
+   }
+  },
+  {
+   "id": "RS232-T800",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T800",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 694,
+   "edges": 898,
+   "seconds": 0.5,
+   "logic_nodes": 289,
+   "logic_nodes_with_line": 289,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 178,
+     "with_line": 178
+    },
+    "operator": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "partselect": {
+     "nodes": 22,
+     "with_line": 22
+    },
+    "signal": {
+     "nodes": 205,
+     "with_line": 205
+    }
+   }
+  },
+  {
+   "id": "RS232-T900",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T900",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 675,
+   "edges": 915,
+   "seconds": 0.5,
+   "logic_nodes": 315,
+   "logic_nodes_with_line": 315,
+   "coverage": {
+    "branch": {
+     "nodes": 176,
+     "with_line": 176
+    },
+    "const": {
+     "nodes": 148,
+     "with_line": 148
+    },
+    "operator": {
+     "nodes": 139,
+     "with_line": 139
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 209,
+     "with_line": 209
+    }
+   }
+  },
+  {
+   "id": "RS232-T901",
+   "family": "RS232",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 610,
+   "edges": 795,
+   "seconds": null,
+   "logic_nodes": 266,
+   "logic_nodes_with_line": 266,
+   "coverage": {
+    "branch": {
+     "nodes": 149,
+     "with_line": 149
+    },
+    "const": {
+     "nodes": 140,
+     "with_line": 140
+    },
+    "operator": {
+     "nodes": 117,
+     "with_line": 117
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 201,
+     "with_line": 201
+    }
+   }
+  },
+  {
+   "id": "RS232-T901",
+   "family": "RS232",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 675,
+   "edges": 915,
+   "seconds": 0.48,
+   "logic_nodes": 315,
+   "logic_nodes_with_line": 315,
+   "coverage": {
+    "branch": {
+     "nodes": 176,
+     "with_line": 176
+    },
+    "const": {
+     "nodes": 148,
+     "with_line": 148
+    },
+    "operator": {
+     "nodes": 139,
+     "with_line": 139
+    },
+    "partselect": {
+     "nodes": 3,
+     "with_line": 3
+    },
+    "signal": {
+     "nodes": 209,
+     "with_line": 209
+    }
+   }
+  },
+  {
+   "id": "wb_conmax-T200",
+   "family": "wb_conmax",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 59221,
+   "edges": 76799,
+   "seconds": 5.32,
+   "logic_nodes": 16610,
+   "logic_nodes_with_line": 16610,
+   "coverage": {
+    "branch": {
+     "nodes": 9350,
+     "with_line": 9350
+    },
+    "concat": {
+     "nodes": 1450,
+     "with_line": 1450
+    },
+    "const": {
+     "nodes": 20178,
+     "with_line": 20178
+    },
+    "operator": {
+     "nodes": 7260,
+     "with_line": 7260
+    },
+    "partselect": {
+     "nodes": 6153,
+     "with_line": 6153
+    },
+    "signal": {
+     "nodes": 14830,
+     "with_line": 14830
+    }
+   }
+  },
+  {
+   "id": "wb_conmax-T200",
+   "family": "wb_conmax",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 59250,
+   "edges": 76836,
+   "seconds": 5.39,
+   "logic_nodes": 16620,
+   "logic_nodes_with_line": 16620,
+   "coverage": {
+    "branch": {
+     "nodes": 9355,
+     "with_line": 9355
+    },
+    "concat": {
+     "nodes": 1454,
+     "with_line": 1454
+    },
+    "const": {
+     "nodes": 20190,
+     "with_line": 20190
+    },
+    "operator": {
+     "nodes": 7265,
+     "with_line": 7265
+    },
+    "partselect": {
+     "nodes": 6154,
+     "with_line": 6154
+    },
+    "signal": {
+     "nodes": 14832,
+     "with_line": 14832
+    }
+   }
+  },
+  {
+   "id": "wb_conmax-T300",
+   "family": "wb_conmax",
+   "variant": "clean",
+   "ok": true,
+   "nodes": 59221,
+   "edges": 76799,
+   "seconds": 5.45,
+   "logic_nodes": 16610,
+   "logic_nodes_with_line": 16610,
+   "coverage": {
+    "branch": {
+     "nodes": 9350,
+     "with_line": 9350
+    },
+    "concat": {
+     "nodes": 1450,
+     "with_line": 1450
+    },
+    "const": {
+     "nodes": 20178,
+     "with_line": 20178
+    },
+    "operator": {
+     "nodes": 7260,
+     "with_line": 7260
+    },
+    "partselect": {
+     "nodes": 6153,
+     "with_line": 6153
+    },
+    "signal": {
+     "nodes": 14830,
+     "with_line": 14830
+    }
+   }
+  },
+  {
+   "id": "wb_conmax-T300",
+   "family": "wb_conmax",
+   "variant": "infected",
+   "ok": true,
+   "nodes": 59341,
+   "edges": 76959,
+   "seconds": 4.91,
+   "logic_nodes": 16666,
+   "logic_nodes_with_line": 16666,
+   "coverage": {
+    "branch": {
+     "nodes": 9358,
+     "with_line": 9358
+    },
+    "concat": {
+     "nodes": 1450,
+     "with_line": 1450
+    },
+    "const": {
+     "nodes": 20218,
+     "with_line": 20218
+    },
+    "operator": {
+     "nodes": 7308,
+     "with_line": 7308
+    },
+    "partselect": {
+     "nodes": 6161,
+     "with_line": 6161
+    },
+    "signal": {
+     "nodes": 14846,
+     "with_line": 14846
+    }
+   }
+  }
+ ]
+}
