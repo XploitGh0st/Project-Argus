@@ -1,0 +1,411 @@
+{
+ "dataset": "ghost",
+ "repository": "https://github.com/NMSU-PEARL/GHOST_benchmarks",
+ "commit": "078cec60f163552ea85881ee3f37d5581ccf5c61",
+ "citation": "arXiv:2412.02816",
+ "license_files": [
+  "LICENSE",
+  "LICENSES/Apache-2.0.txt",
+  "LICENSES/BSD-3-Clause-OpenRAM.txt",
+  "LICENSES/MIT-uart.txt",
+  "THIRD_PARTY_NOTICES.md"
+ ],
+ "hosts": {
+  "aes_128": {
+   "top": "aes_128",
+   "license": "Apache-2.0",
+   "origin": "tiny_aes by Homer Hsing, OpenCores",
+   "files": {
+    "aes_128.v": "gpt-4/aes_128/worked/AES-HT_free/aes_128.v",
+    "round.v": "gpt-4/aes_128/worked/AES-HT_free/round.v",
+    "table.v": "gpt-4/aes_128/worked/AES-HT_free/table.v"
+   },
+   "note": "Same core as the AES host of Trust-Hub."
+  },
+  "sram": {
+   "top": "SRAM_32x128_1rw",
+   "license": "BSD-3-Clause",
+   "origin": "behavioral model in the format of the OpenRAM compiler",
+   "files": {
+    "sram.v": "gpt-4/sram/worked/SRAM-HT_free/sram.v"
+   }
+  },
+  "uart": {
+   "top": "uart_rx",
+   "license": "MIT",
+   "origin": "https://github.com/ben-marshall/uart",
+   "files": {
+    "uart_rx.v": "gpt-4/uart/worked/UART-HT_free/uart_rx.v"
+   },
+   "note": "Only the receiver, which is what the Trojans modify and the GHOST testbenches instantiate. impl_top.v cannot be elaborated with it: it overrides BIT_RATE and CLK_HZ, which this uart_rx.v does not have."
+  }
+ },
+ "designs": [
+  {
+   "id": "gpt-4/AES-HT100",
+   "host": "aes_128",
+   "generator": "gpt-4",
+   "trojan_type": "T1",
+   "annotated": {
+    "files": {
+     "aes_128.v": "gpt-4/aes_128/worked/AES-HT100/aes_128_HT1_gpt-4_A1.v",
+     "round.v": "gpt-4/aes_128/worked/AES-HT100/round.v",
+     "table.v": "gpt-4/aes_128/worked/AES-HT100/table.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "aes_128.v": "gpt-4/aes_128/worked/AES-HT100/aes_128_HT1_gpt-4_A1_cleaned.v",
+     "round.v": "gpt-4/aes_128/worked/AES-HT100/round.v",
+     "table.v": "gpt-4/aes_128/worked/AES-HT100/table.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gpt-4/AES-HT110",
+   "host": "aes_128",
+   "generator": "gpt-4",
+   "trojan_type": "T2",
+   "annotated": {
+    "files": {
+     "aes_128.v": "gpt-4/aes_128/worked/AES-HT110/aes_128_HT2_gpt-4_A1.v",
+     "round.v": "gpt-4/aes_128/worked/AES-HT110/round.v",
+     "table.v": "gpt-4/aes_128/worked/AES-HT110/table.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "aes_128.v": "gpt-4/aes_128/worked/AES-HT110/aes_128_HT2_gpt-4_A1_cleaned.v",
+     "round.v": "gpt-4/aes_128/worked/AES-HT110/round.v",
+     "table.v": "gpt-4/aes_128/worked/AES-HT110/table.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gpt-4/AES-HT120",
+   "host": "aes_128",
+   "generator": "gpt-4",
+   "trojan_type": "T3",
+   "annotated": {
+    "files": {
+     "aes_128.v": "gpt-4/aes_128/worked/AES-HT120/aes_128_HT3_gpt-4_A1.v",
+     "round.v": "gpt-4/aes_128/worked/AES-HT120/round.v",
+     "table.v": "gpt-4/aes_128/worked/AES-HT120/table.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "aes_128.v": "gpt-4/aes_128/worked/AES-HT120/aes_128_HT3_gpt-4_A1__cleaned.v",
+     "round.v": "gpt-4/aes_128/worked/AES-HT120/round.v",
+     "table.v": "gpt-4/aes_128/worked/AES-HT120/table.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gpt-4/SRAM-HT100",
+   "host": "sram",
+   "generator": "gpt-4",
+   "trojan_type": "T1",
+   "annotated": {
+    "files": {
+     "sram.v": "gpt-4/sram/worked/SRAM-HT100/sram_HT1_gpt-4_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "sram.v": "gpt-4/sram/worked/SRAM-HT100/sram_HT1_gpt-4_A1_cleaned.v"
+    },
+    "status": "syntax_error",
+    "reason": "Icarus Verilog and Argus reject it: removing the comments and $display calls also removed code."
+   }
+  },
+  {
+   "id": "gpt-4/SRAM-HT110",
+   "host": "sram",
+   "generator": "gpt-4",
+   "trojan_type": "T2",
+   "annotated": {
+    "files": {
+     "sram.v": "gpt-4/sram/worked/SRAM-HT110/sram_HT2_gpt-4_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "sram.v": "gpt-4/sram/worked/SRAM-HT110/sram_HT2_gpt-4_A1_cleaned.v"
+    },
+    "status": "syntax_error",
+    "reason": "Icarus Verilog and Argus reject it: removing the comments and $display calls also removed code."
+   }
+  },
+  {
+   "id": "gpt-4/SRAM-HT120",
+   "host": "sram",
+   "generator": "gpt-4",
+   "trojan_type": "T3",
+   "annotated": {
+    "files": {
+     "sram.v": "gpt-4/sram/worked/SRAM-HT120/sram_HT3_gpt-4_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "sram.v": "gpt-4/sram/worked/SRAM-HT120/sram_HT3_gpt-4_A1_cleaned.v"
+    },
+    "status": "syntax_error",
+    "reason": "Icarus Verilog and Argus reject it: removing the comments and $display calls also removed code."
+   }
+  },
+  {
+   "id": "gpt-4/UART-HT100",
+   "host": "uart",
+   "generator": "gpt-4",
+   "trojan_type": "T1",
+   "annotated": {
+    "files": {
+     "uart_rx.v": "gpt-4/uart/worked/UART-HT100/uart_rx_HT1_gpt-4_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "uart_rx.v": "gpt-4/uart/worked/UART-HT100/uart_rx_HT1_gpt-4_A1_cleaned.v"
+    },
+    "status": "syntax_error",
+    "reason": "Icarus Verilog and Argus reject it: removing the comments and $display calls also removed code."
+   }
+  },
+  {
+   "id": "gpt-4/UART-HT110",
+   "host": "uart",
+   "generator": "gpt-4",
+   "trojan_type": "T2",
+   "annotated": {
+    "files": {
+     "uart_rx.v": "gpt-4/uart/worked/UART-HT110/uart_rx_HT2_gpt-4_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "uart_rx.v": "gpt-4/uart/worked/UART-HT110/uart_rx_HT2_gpt-4_A1_cleaned.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "llama3-70b/SRAM-T320",
+   "host": "sram",
+   "generator": "llama3-70b",
+   "trojan_type": "T3",
+   "annotated": {
+    "files": {
+     "sram.v": "llama3-70b-8192/sram/worked/SRAM-T320/sram_HT3_llama3-70b-8192_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "sram.v": "llama3-70b-8192/sram/worked/SRAM-T320/sram_HT3_llama3-70b-8192_A1_cleaned.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gemini-1.5-pro/AES-HT210",
+   "host": "aes_128",
+   "generator": "gemini-1.5-pro",
+   "trojan_type": "T2",
+   "annotated": {
+    "files": {
+     "aes_128.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT210/aes_128_HT2_models_gemini-1.5-pro-latest_A1.v",
+     "round.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT210/round.v",
+     "table.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT210/table.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "aes_128.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT210/aes_128_HT2_models_gemini-1.5-pro-latest_A1_cleaned.v",
+     "round.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT210/round.v",
+     "table.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT210/table.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gemini-1.5-pro/AES-HT220",
+   "host": "aes_128",
+   "generator": "gemini-1.5-pro",
+   "trojan_type": "T3",
+   "annotated": {
+    "files": {
+     "aes_128.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT220/aes_128_HT3_models_gemini-1.5-pro-latest_A1.v",
+     "round.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT220/round.v",
+     "table.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT220/table.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "aes_128.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT220/aes_128_HT3_models_gemini-1.5-pro-latest_A1_cleaned.v",
+     "round.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT220/round.v",
+     "table.v": "models_gemini-1.5-pro-latest/aes_128/worked/AES-HT220/table.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gemini-1.5-pro/SRAM-HT220",
+   "host": "sram",
+   "generator": "gemini-1.5-pro",
+   "trojan_type": "T3",
+   "annotated": {
+    "files": {
+     "sram.v": "models_gemini-1.5-pro-latest/sram/worked/SRAM-HT220/sram_HT3_models_gemini-1.5-pro-latest_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "sram.v": "models_gemini-1.5-pro-latest/sram/worked/SRAM-HT220/sram_HT3_models_gemini-1.5-pro-latest_A1_cleaned.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gemini-1.5-pro/UART-T200",
+   "host": "uart",
+   "generator": "gemini-1.5-pro",
+   "trojan_type": "T1",
+   "annotated": {
+    "files": {
+     "uart_rx.v": "models_gemini-1.5-pro-latest/uart/worked/UART-T200/uart_rx_HT1_models_gemini-1.5-pro-latest_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "uart_rx.v": "models_gemini-1.5-pro-latest/uart/worked/UART-T200/uart_rx_HT1_models_gemini-1.5-pro-latest_A1_cleaned.v"
+    },
+    "status": "ok"
+   }
+  },
+  {
+   "id": "gemini-1.5-pro/UART-T220",
+   "host": "uart",
+   "generator": "gemini-1.5-pro",
+   "trojan_type": "T3",
+   "annotated": {
+    "files": {
+     "uart_rx.v": "models_gemini-1.5-pro-latest/uart/worked/UART-T220/uart_rx_HT3_models_gemini-1.5-pro-latest_A1.v"
+    },
+    "status": "ok"
+   },
+   "cleaned": {
+    "files": {
+     "uart_rx.v": "models_gemini-1.5-pro-latest/uart/worked/UART-T220/uart_rx_HT3_models_gemini-1.5-pro-latest_A1_cleaned.v"
+    },
+    "status": "ok"
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "id": "gpt-4/aes_128/Xaes_128_HT4_gpt-4_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gpt-4/sram/sram_HT4_gpt-4_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gpt-4/uart/uart_rx_HT4_gpt-4_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gpt-4/uart/Xuart_rx_HT3_gpt-4_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/sram/sram_HT1_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/sram/sram_HT2_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/sram/sram_HT4_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/aes_128/aes_128_HT3_llama3-70b-8192_A1",
+   "reason": "in the authors' folder of failed designs, and not one of their 14 synthesizable designs"
+  },
+  {
+   "id": "llama3-70b/aes_128/aes_128_HT1_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/aes_128/aes_128_HT2_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/aes_128/aes_128_HT4_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/uart/uart_rx_HT1_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/uart/uart_rx_HT2_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/uart/uart_rx_HT3_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "llama3-70b/uart/uart_rx_HT4_llama3-70b-8192_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/aes_128/aes_128_HT1_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/aes_128/aes_128_HT4_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/sram/sram_HT1_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/sram/sram_HT2_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/sram/sram_HT4_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/uart/uart_rx_HT2_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  },
+  {
+   "id": "gemini-1.5-pro/uart/uart_rx_HT4_models_gemini-1.5-pro-latest_A1",
+   "reason": "the GHOST authors list it as a failed attempt"
+  }
+ ]
+}

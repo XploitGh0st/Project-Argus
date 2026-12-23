@@ -1,0 +1,239 @@
+{
+ "clean_ip": {
+  "bases": 70,
+  "canonical": {
+   "bases": 70,
+   "clean": 70,
+   "code_lines": 49003,
+   "families": {
+    "ZipCPU/wb2axip": 15,
+    "alexforencich/verilog-axi": 1,
+    "alexforencich/verilog-axis": 4,
+    "alexforencich/verilog-i2c": 1,
+    "alexforencich/verilog-wishbone": 3,
+    "dawsonjon/fpu": 12,
+    "freecores/ac97": 1,
+    "freecores/ata": 1,
+    "freecores/des": 1,
+    "freecores/double_fpu": 1,
+    "freecores/fpu": 1,
+    "freecores/hamming": 1,
+    "freecores/i2c": 1,
+    "freecores/jpegencode": 1,
+    "freecores/sha_core": 3,
+    "freecores/simple_spi": 1,
+    "freecores/ss_pcm": 1,
+    "freecores/usb_phy": 1,
+    "freecores/video_systems": 2,
+    "olofk/wb_intercon": 1,
+    "secworks/avalanche_entropy": 1,
+    "secworks/blake2s": 1,
+    "secworks/fpga_entropy": 1,
+    "secworks/modexp": 1,
+    "secworks/rc4": 1,
+    "secworks/rosc_entropy": 1,
+    "secworks/salsa20": 1,
+    "secworks/sha1": 1,
+    "secworks/sha256": 2,
+    "secworks/sha3": 1,
+    "secworks/sha512": 1,
+    "secworks/siphash": 1,
+    "ultraembedded/core_axi_cache": 1,
+    "ultraembedded/core_ddr3_controller": 1,
+    "ultraembedded/core_mmc": 1,
+    "ultraembedded/core_uriscv": 1
+   },
+   "generators": {},
+   "graph_failures": {},
+   "graphs_built": 70,
+   "infected": 0,
+   "not_converted": {},
+   "samples": 70,
+   "trojan_lines": 0,
+   "trojan_types": {},
+   "without_trojan_lines": []
+  },
+  "clean": 70,
+  "code_lines": 52132,
+  "excluded": {},
+  "families": {
+   "ZipCPU/wb2axip": 15,
+   "alexforencich/verilog-axi": 1,
+   "alexforencich/verilog-axis": 4,
+   "alexforencich/verilog-i2c": 1,
+   "alexforencich/verilog-wishbone": 3,
+   "dawsonjon/fpu": 12,
+   "freecores/ac97": 1,
+   "freecores/ata": 1,
+   "freecores/des": 1,
+   "freecores/double_fpu": 1,
+   "freecores/fpu": 1,
+   "freecores/hamming": 1,
+   "freecores/i2c": 1,
+   "freecores/jpegencode": 1,
+   "freecores/sha_core": 3,
+   "freecores/simple_spi": 1,
+   "freecores/ss_pcm": 1,
+   "freecores/usb_phy": 1,
+   "freecores/video_systems": 2,
+   "olofk/wb_intercon": 1,
+   "secworks/avalanche_entropy": 1,
+   "secworks/blake2s": 1,
+   "secworks/fpga_entropy": 1,
+   "secworks/modexp": 1,
+   "secworks/rc4": 1,
+   "secworks/rosc_entropy": 1,
+   "secworks/salsa20": 1,
+   "secworks/sha1": 1,
+   "secworks/sha256": 2,
+   "secworks/sha3": 1,
+   "secworks/sha512": 1,
+   "secworks/siphash": 1,
+   "ultraembedded/core_axi_cache": 1,
+   "ultraembedded/core_ddr3_controller": 1,
+   "ultraembedded/core_mmc": 1,
+   "ultraembedded/core_uriscv": 1
+  },
+  "generators": {},
+  "graph_failures": {},
+  "graphs_built": 70,
+  "infected": 0,
+  "samples": 70,
+  "trojan_lines": 0,
+  "trojan_types": {},
+  "without_trojan_lines": []
+ },
+ "ghost": {
+  "bases": 3,
+  "canonical": {
+   "bases": 3,
+   "clean": 3,
+   "code_lines": 6168,
+   "families": {
+    "aes_128": 6,
+    "sram": 6,
+    "uart": 5
+   },
+   "generators": {
+    "gemini-1.5-pro": 5,
+    "gpt-4": 8,
+    "llama3-70b": 1
+   },
+   "graph_failures": {},
+   "graphs_built": 17,
+   "infected": 14,
+   "not_converted": {},
+   "samples": 17,
+   "trojan_lines": 231,
+   "trojan_types": {
+    "T1": 4,
+    "T2": 4,
+    "T3": 6
+   },
+   "without_trojan_lines": []
+  },
+  "clean": 3,
+  "code_lines": 5020,
+  "excluded": {
+   "gemini-1.5-pro/aes_128/aes_128_HT1_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gemini-1.5-pro/aes_128/aes_128_HT4_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gemini-1.5-pro/sram/sram_HT1_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gemini-1.5-pro/sram/sram_HT2_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gemini-1.5-pro/sram/sram_HT4_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gemini-1.5-pro/uart/uart_rx_HT2_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gemini-1.5-pro/uart/uart_rx_HT4_models_gemini-1.5-pro-latest_A1": "the GHOST authors list it as a failed attempt",
+   "gpt-4/aes_128/Xaes_128_HT4_gpt-4_A1": "the GHOST authors list it as a failed attempt",
+   "gpt-4/sram/sram_HT4_gpt-4_A1": "the GHOST authors list it as a failed attempt",
+   "gpt-4/uart/Xuart_rx_HT3_gpt-4_A1": "the GHOST authors list it as a failed attempt",
+   "gpt-4/uart/uart_rx_HT4_gpt-4_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/aes_128/aes_128_HT1_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/aes_128/aes_128_HT2_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/aes_128/aes_128_HT3_llama3-70b-8192_A1": "in the authors' folder of failed designs, and not one of their 14 synthesizable designs",
+   "llama3-70b/aes_128/aes_128_HT4_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/sram/sram_HT1_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/sram/sram_HT2_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/sram/sram_HT4_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/uart/uart_rx_HT1_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/uart/uart_rx_HT2_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/uart/uart_rx_HT3_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt",
+   "llama3-70b/uart/uart_rx_HT4_llama3-70b-8192_A1": "the GHOST authors list it as a failed attempt"
+  },
+  "families": {
+   "aes_128": 6,
+   "sram": 6,
+   "uart": 5
+  },
+  "generators": {
+   "gemini-1.5-pro": 5,
+   "gpt-4": 8,
+   "llama3-70b": 1
+  },
+  "graph_failures": {},
+  "graphs_built": 17,
+  "infected": 14,
+  "samples": 17,
+  "trojan_lines": 195,
+  "trojan_types": {
+   "T1": 4,
+   "T2": 4,
+   "T3": 6
+  },
+  "without_trojan_lines": []
+ },
+ "trusthub": {
+  "bases": 5,
+  "canonical": {
+   "bases": 5,
+   "clean": 5,
+   "code_lines": 57125,
+   "families": {
+    "AES": 29,
+    "PIC16F84": 5,
+    "RS232": 15,
+    "wb_conmax": 3
+   },
+   "generators": {
+    "trusthub": 47
+   },
+   "graph_failures": {},
+   "graphs_built": 52,
+   "infected": 47,
+   "not_converted": {},
+   "samples": 52,
+   "trojan_lines": 3197,
+   "trojan_types": {
+    "None": 1,
+    "T1": 8,
+    "T2": 22,
+    "T3": 16
+   },
+   "without_trojan_lines": []
+  },
+  "clean": 5,
+  "code_lines": 49125,
+  "excluded": {
+   "memctrl-T100": "no clean version"
+  },
+  "families": {
+   "AES": 29,
+   "PIC16F84": 5,
+   "RS232": 15,
+   "wb_conmax": 3
+  },
+  "generators": {
+   "trusthub": 47
+  },
+  "graph_failures": {},
+  "graphs_built": 52,
+  "infected": 47,
+  "samples": 52,
+  "trojan_lines": 2646,
+  "trojan_types": {
+   "None": 1,
+   "T1": 8,
+   "T2": 22,
+   "T3": 16
+  },
+  "without_trojan_lines": []
+ }
+}

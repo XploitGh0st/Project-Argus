@@ -89,3 +89,54 @@ def test_artifact_1_1_round_trip_and_1_0_still_loads(tmp_path):
     old = ASTArtifact("t", ("t.v",), artifact.ast)
     loaded = ASTArtifact.load(old.save(tmp_path / "old")["pickle"])
     assert loaded.schema_version == "1.0" and loaded.line_map is None
+
+
+def test_mapping_resolves_includes_from_its_entries():
+    unit = load_sources(
+        {
+            "rtl/a.v": '`include "defs.vh"\n`include "/other/pc/sub.v"\nmodule a; endmodule',
+            "rtl/sub.v": "module sub;\nendmodule",
+            "rtl/defs.vh": "`define W 4",
+        }
+    )
+    assert unit.warnings == ()
+    assert unit.text.count("module sub;") == 1  # included, so not a unit of its own
+    assert unit.text.count("`define W 4") == 1
+    assert unit.files == ("rtl/a.v", "rtl/sub.v", "rtl/defs.vh")
+    assert [str(unit.line_map[n]) for n in range(1, 5)] == [
+        "rtl/defs.vh:1",
+        "rtl/sub.v:1",
+        "rtl/sub.v:2",
+        "rtl/a.v:3",
+    ]
+
+
+def test_mapping_include_prefers_the_directory_of_the_including_file():
+    unit = load_sources(
+        {
+            "x/inc.vh": "wire from_x;",
+            "y/inc.vh": "wire from_y;",
+            "y/m.v": '`include "inc.vh"\nmodule m; endmodule',
+        }
+    )
+    assert "from_y" in unit.text
+    assert "from_x" not in unit.text
+
+
+def test_mapping_keeps_macro_files_and_recursive_entries():
+    unit = load_sources(
+        {
+            "defs.v": "`define W 4",
+            "a.v": '`include "defs.v"\nmodule a; endmodule',
+        }
+    )
+    assert unit.text.count("`define W 4") == 2  # macros may be used by files that do not include
+    loop = load_sources(
+        {
+            "a.v": '`include "b.v"\nmodule a; endmodule',
+            "b.v": '`include "a.v"\nmodule b; endmodule',
+        }
+    )
+    assert "module a;" in loop.text
+    assert "module b;" in loop.text
+    assert any("recursive" in w for w in loop.warnings)

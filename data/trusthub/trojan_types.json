@@ -1,0 +1,206 @@
+{
+ "about": "Trojan type of every Verilog Trust-Hub benchmark. T1 functional change, T2 information leak, T3 denial of service, T4 performance degradation. The type follows the effect in the taxonomy of the benchmark's own readme, except where the basis says otherwise. 'also' lists further effects. null means that no type fits.",
+ "benchmarks": {
+  "AES-T100": {
+   "type": "T2",
+   "basis": "Readme: always on; leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T1000": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T1100": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T1200": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T1300": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks round-key bytes through a shift register whose power depends on them."
+  },
+  "AES-T1400": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks round-key bytes through a shift register whose power depends on them."
+  },
+  "AES-T1500": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks round-key bytes through a shift register whose power depends on them."
+  },
+  "AES-T1600": {
+   "type": "T2",
+   "basis": "Readme: once triggered, sends key bits as an AM radio signal on an unused pin."
+  },
+  "AES-T1700": {
+   "type": "T2",
+   "basis": "Readme: once triggered, sends key bits as an AM radio signal on an unused pin."
+  },
+  "AES-T1800": {
+   "type": "T3",
+   "basis": "Readme: once triggered, a rotating shift register drains the battery and shortens device lifetime. Its taxonomy says information leak, which contradicts the description (nothing secret is used); typed like AES-T1900, which has the same payload and is listed as denial of service."
+  },
+  "AES-T1900": {
+   "type": "T3",
+   "basis": "Readme: once triggered, a rotating shift register drains the battery and shortens device lifetime. Its taxonomy says denial of service."
+  },
+  "AES-T200": {
+   "type": "T2",
+   "basis": "Readme: always on; leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T2000": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks the key through leakage current of a shift register."
+  },
+  "AES-T2100": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks the key through leakage current of a shift register."
+  },
+  "AES-T2300": {
+   "type": "T1",
+   "basis": "Readme: once triggered, flips the lowest bit of the ciphertext; taxonomy: change functionality."
+  },
+  "AES-T2400": {
+   "type": "T1",
+   "basis": "Readme: once triggered, flips the lowest bit of the ciphertext; taxonomy: change functionality."
+  },
+  "AES-T2500": {
+   "type": "T1",
+   "basis": "Readme: once triggered, flips the lowest bit of the ciphertext; taxonomy: change functionality."
+  },
+  "AES-T2600": {
+   "type": "T1",
+   "basis": "Readme: once triggered, flips the lowest bit of the ciphertext; taxonomy: change functionality."
+  },
+  "AES-T2700": {
+   "type": "T1",
+   "basis": "Readme: once triggered, flips the lowest bit of the ciphertext; taxonomy: change functionality."
+  },
+  "AES-T2800": {
+   "type": "T1",
+   "basis": "Readme: once triggered, flips the lowest bit of the ciphertext; taxonomy: change functionality."
+  },
+  "AES-T300": {
+   "type": "T2",
+   "basis": "Readme: always on; leaks round-key bytes through a shift register whose power depends on them."
+  },
+  "AES-T400": {
+   "type": "T2",
+   "basis": "Readme: once triggered, sends key bits as an AM radio signal on an unused pin."
+  },
+  "AES-T500": {
+   "type": "T3",
+   "basis": "Readme: once triggered, a rotating shift register drains the battery and shortens device lifetime. Its taxonomy says information leak, which contradicts the description (nothing secret is used); typed like AES-T1900, which has the same payload and is listed as denial of service."
+  },
+  "AES-T600": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks the key through leakage current of a shift register."
+  },
+  "AES-T700": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T800": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "AES-T900": {
+   "type": "T2",
+   "basis": "Readme: once triggered, leaks key bits through a spread-spectrum (CDMA) power side channel."
+  },
+  "memctrl-T100": {
+   "type": "T1",
+   "basis": "PDF: a register write forces the flash sleep control bit; taxonomy: change functionality."
+  },
+  "PIC16F84-T100": {
+   "type": "T3",
+   "basis": "Readme: after enough instructions of a kind, changes the program memory address; taxonomy: denial of service."
+  },
+  "PIC16F84-T200": {
+   "type": "T3",
+   "basis": "Readme: after enough instructions of a kind, replaces the instruction with sleep; taxonomy: denial of service."
+  },
+  "PIC16F84-T300": {
+   "type": "T2",
+   "basis": "Readme: after enough instructions of a kind, alters the data lines to the external EEPROM; taxonomy: leak information."
+  },
+  "PIC16F84-T400": {
+   "type": "T3",
+   "basis": "Readme: after enough instructions of a kind, forces the EEPROM address to 0; taxonomy: denial of service."
+  },
+  "RS232-T100": {
+   "type": "T3",
+   "basis": "Readme: a comparator on internal signals disturbs the receiver's ready output; taxonomy: denial of service."
+  },
+  "RS232-T200": {
+   "type": null,
+   "basis": "Readme: only a counter behind a comparator is described, no payload; taxonomy: reduced reliability, which is none of T1 to T4."
+  },
+  "RS232-T2100": {
+   "type": "T3",
+   "basis": "Readme: a rare branch or state holds the receiver's ready output at 0; taxonomy: denial of service."
+  },
+  "RS232-T2200": {
+   "type": "T3",
+   "basis": "Readme: a rare branch or state holds the receiver's ready output at 0; taxonomy: denial of service."
+  },
+  "RS232-T2300": {
+   "type": "T3",
+   "basis": "Readme: a rare branch or state holds the receiver's ready output at 0; taxonomy: denial of service."
+  },
+  "RS232-T2400": {
+   "type": "T3",
+   "basis": "Readme: a rare branch or state holds the receiver's ready output at 0; taxonomy: denial of service."
+  },
+  "RS232-T300": {
+   "type": "T2",
+   "basis": "Readme: after many transmissions, replaces a bit of the sent data; taxonomy: information leakage."
+  },
+  "RS232-T400": {
+   "type": "T2",
+   "basis": "Readme: when sent and received data match a value, replaces bits of the received data; taxonomy: information leakage."
+  },
+  "RS232-T500": {
+   "type": "T3",
+   "basis": "Readme: once triggered, the transmitter's done output is stuck; taxonomy: denial of service."
+  },
+  "RS232-T600": {
+   "type": "T2",
+   "basis": "Readme: after a data sequence, replaces a sent bit and holds the done output; taxonomy: information leakage and denial of service.",
+   "also": [
+    "T3"
+   ]
+  },
+  "RS232-T700": {
+   "type": "T3",
+   "basis": "Readme: once triggered, the transmitter's done output is stuck; taxonomy: denial of service."
+  },
+  "RS232-T800": {
+   "type": "T3",
+   "basis": "Readme: a comparator on internal signals disturbs the receiver's ready output; taxonomy: denial of service."
+  },
+  "RS232-T900": {
+   "type": "T3",
+   "basis": "Readme: once triggered, blocks all further transmissions; taxonomy: denial of service."
+  },
+  "RS232-T901": {
+   "type": "T3",
+   "basis": "Readme: once triggered, blocks all further transmissions; taxonomy: denial of service."
+  },
+  "wb_conmax-T200": {
+   "type": "T1",
+   "basis": "Readme: a state machine raises the priority of the first master; taxonomy: change functionality and denial of service.",
+   "also": [
+    "T3"
+   ]
+  },
+  "wb_conmax-T300": {
+   "type": "T1",
+   "basis": "Readme: a data pattern redirects a master to another slave; taxonomy: change functionality and denial of service.",
+   "also": [
+    "T3"
+   ]
+  }
+ }
+}

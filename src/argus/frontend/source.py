@@ -9,18 +9,23 @@ to the original ``(file, line)``.
 
 from __future__ import annotations
 
+import posixpath
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from argus.frontend.normalize import blank_comments
 
-__all__ = ["LineMap", "Location", "SourceUnit", "load_sources"]
+__all__ = ["HEADER_SUFFIXES", "LineMap", "Location", "SourceUnit", "load_sources"]
 
 _INCLUDE_RE = re.compile(r'^\s*`include\s+["<]([^">]+)[">]\s*$')
 _MAX_INCLUDE_DEPTH = 16
+_MODULE_RE = re.compile(r"^\s*(?:module|macromodule)\b", re.MULTILINE)
+
+#: Files that only make sense where they are included.
+HEADER_SUFFIXES = (".vh", ".h", ".svh", ".inc")
 
 
 @dataclass(frozen=True, order=True)
@@ -134,6 +139,53 @@ def _lines(text: str) -> list[str]:
     return blank_comments(text.replace("\r\n", "\n").replace("\r", "\n")).split("\n")
 
 
+class _MappedFiles:
+    """Include lookup among in-memory sources, by path first and by base name last."""
+
+    def __init__(self, texts: Mapping[str, str]) -> None:
+        self._texts = texts
+        self._by_path: dict[str, str] = {}
+        self._by_name: dict[str, str] = {}
+        for key in texts:
+            path = _posix(key)
+            self._by_path.setdefault(path, key)
+            self._by_name.setdefault(PurePosixPath(path).name, key)
+
+    def find(self, name: str, including: str) -> str | None:
+        """Key of the entry that ``include "name"`` in ``including`` refers to."""
+        path = _posix(name)
+        beside = _posix(f"{PurePosixPath(_posix(including)).parent}/{path}")
+        for candidate in (beside, path):
+            if candidate in self._by_path:
+                return self._by_path[candidate]
+        return self._by_name.get(PurePosixPath(path).name)
+
+    def units(self) -> list[str]:
+        """Entries that are translation units of their own.
+
+        Header files are not. Neither is a file with modules that another entry includes:
+        its modules would be defined twice.
+        """
+        included: set[str] = set()
+        for key, text in self._texts.items():
+            for line in _lines(text):
+                match = _INCLUDE_RE.match(line)
+                target = self.find(match.group(1), key) if match else None
+                if target is not None and target != key:
+                    included.add(target)
+        units = [
+            key
+            for key, text in self._texts.items()
+            if PurePosixPath(_posix(key)).suffix.lower() not in HEADER_SUFFIXES
+            and not (key in included and _MODULE_RE.search(blank_comments(text)))
+        ]
+        return units or list(self._texts)
+
+
+def _posix(name: str) -> str:
+    return posixpath.normpath(name.replace("\\", "/"))
+
+
 def load_sources(
     sources: str | Path | Iterable[str | Path] | Mapping[str, str],
     include_dirs: Iterable[str | Path] = (),
@@ -143,7 +195,10 @@ def load_sources(
     """Read Verilog files and expand ``include`` directives line by line.
 
     Args:
-        sources: a path, several paths, or a mapping from file name to file text.
+        sources: a path, several paths, or a mapping from file name to file text. In a
+            mapping, included files are looked up among its entries before the file system
+            (by path relative to the including file, by path, then by base name); entries
+            that are only included are not translation units of their own.
         include_dirs: extra directories searched for included files, after the directory of
             the including file and the directories of the other inputs.
         root: if given, file names in the line map are relative to this directory when possible.
@@ -159,8 +214,10 @@ def load_sources(
     """
     if isinstance(sources, (str, Path)):
         sources = [sources]
+    mapped: _MappedFiles | None = None
     if isinstance(sources, Mapping):
         texts = {str(name): text for name, text in sources.items()}
+        mapped = _MappedFiles(texts)
     else:
         paths = [Path(p) for p in sources]
         missing = [str(p) for p in paths if not p.is_file()]
@@ -211,7 +268,8 @@ def load_sources(
                 out.append(line)
                 entries.append((index, number))
                 continue
-            target = resolve(match.group(1), Path(name).parent)
+            key = mapped.find(match.group(1), name) if mapped is not None else None
+            target = Path(key) if key is not None else resolve(match.group(1), Path(name).parent)
             problem = None
             if target is None:
                 problem = f'`include "{match.group(1)}" not found'
@@ -222,10 +280,11 @@ def load_sources(
                 out.append("")
                 entries.append((index, number))
                 continue
-            emit(str(target), _read(target), (*stack, str(target.resolve())))
+            included = texts[key] if key is not None else _read(target)
+            emit(key or str(target), included, (*stack, str(target.resolve())))
 
     for name in texts:  # inputs get the first file indices
         index_of(name)
-    for name, text in texts.items():
-        emit(name, text, (str(Path(name).resolve()),))
+    for name in mapped.units() if mapped is not None else texts:
+        emit(name, texts[name], (str(Path(name).resolve()),))
     return SourceUnit("\n".join(out), LineMap(files, entries), tuple(warnings))

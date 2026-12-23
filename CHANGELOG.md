@@ -7,6 +7,23 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### External test sets (WP9)
+
+#### Added
+- `argus.external` and `argus external fetch|build|overlap`: Trust-Hub (47 infected, 5 clean), GHOST
+  (14 infected, 3 clean) and 70 clean third-party designs as test sets, with pinned sources and
+  checksums. All 139 graphs build (`results/external/build.json`). The clean designs were chosen
+  among those Argus can parse, so this is not a parse rate.
+- `argus external overlap` lists generated host designs that also occur in a test set.
+
+#### Changed
+- `load_sources` resolves includes from the given files before it looks on disk.
+
+#### Known limitations
+- SystemVerilog and several Verilog constructs (`reg a = 0, b;`, ANSI function arguments,
+  `localparam` in a parameter list) are not supported, so some known cores are missing from the
+  clean set (picorv32, serv, OpenTitan).
+
 ### WP4: generated Trojan dataset
 
 #### Added

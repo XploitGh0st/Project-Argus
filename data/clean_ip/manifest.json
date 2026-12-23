@@ -1,0 +1,897 @@
+{
+ "dataset": "clean_ip",
+ "repositories": {
+  "ZipCPU/wb2axip": {
+   "commit": "2e8d3bc2d26ddc33d1881022a2a2b9d3f0c16b9b",
+   "license": "Apache-2.0",
+   "license_basis": "file headers",
+   "license_files": []
+  },
+  "alexforencich/verilog-axi": {
+   "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+   "license": "MIT",
+   "license_basis": "COPYING in the repository",
+   "license_files": [
+    "COPYING"
+   ]
+  },
+  "alexforencich/verilog-axis": {
+   "commit": "48ff7a7e2ef782cf778d47910cf85835c64b1bce",
+   "license": "MIT",
+   "license_basis": "COPYING in the repository",
+   "license_files": [
+    "COPYING"
+   ]
+  },
+  "alexforencich/verilog-i2c": {
+   "commit": "a65be4045e898a52e791c6ee71f8f79a7cd2e129",
+   "license": "MIT",
+   "license_basis": "COPYING in the repository",
+   "license_files": [
+    "COPYING"
+   ]
+  },
+  "alexforencich/verilog-wishbone": {
+   "commit": "d1fa24a0e5634160536c199eab42f1af720d14ff",
+   "license": "MIT",
+   "license_basis": "COPYING in the repository",
+   "license_files": [
+    "COPYING"
+   ]
+  },
+  "dawsonjon/fpu": {
+   "commit": "c45d5e0a9f1b7e945e2be6770dbc1203825a05c4",
+   "license": "MIT",
+   "license_basis": "COPYING.txt in the repository",
+   "license_files": [
+    "COPYING.txt"
+   ]
+  },
+  "freecores/ac97": {
+   "commit": "a47e1fd5a2c5b9eb962b4790ab31873772b457e5",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/ata": {
+   "commit": "e8744ceb416aec88eb144d4a44d5e4432030b1bf",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/des": {
+   "commit": "6f7865564a0cad10868ccd1d9988043c938fec6b",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/double_fpu": {
+   "commit": "cf173d0b7cc13f0ec367c07f8b322850a1428c74",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/fpu": {
+   "commit": "99ed52c9b2f94e11c10419b5b555438266e919fc",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/hamming": {
+   "commit": "2d8e63d07593d996f02dcfbf62757ced9476eb91",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/i2c": {
+   "commit": "3b067f00ccced753b0502024766a51f58f3e04bc",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/jpegencode": {
+   "commit": "1cd7f75b5f7f2c2e99640b1fd42f7f875b081044",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/sha_core": {
+   "commit": "f90e67a6040d7dd5de54188ed0b8b7ec05d4ac85",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/simple_spi": {
+   "commit": "61c39a5f79fd8477d78f7b04edf6d9d530a904af",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/ss_pcm": {
+   "commit": "da21892c883ea9842221e867f097e8f9532e2557",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/usb_phy": {
+   "commit": "7df8e0f3a9306ee5423216abea29baf7d140206c",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "freecores/video_systems": {
+   "commit": "49605e1d41f54ee0ab75c43c0f7faeda3a3891c4",
+   "license": "LicenseRef-OpenCores-Permissive",
+   "license_basis": "file headers: use and distribution without restriction if the copyright notice and disclaimer stay",
+   "license_files": []
+  },
+  "olofk/wb_intercon": {
+   "commit": "b1872268d950f60bf762cf5e19e4c5283c950db8",
+   "license": "ISC",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/avalanche_entropy": {
+   "commit": "05581e2909c349ed679cb0e03e22480230ed3058",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/blake2s": {
+   "commit": "743f6b209ba2ea8a8305df8d09537f62642a150a",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/fpga_entropy": {
+   "commit": "23e28b901cd48b8688092a2b193c8b25bcdd7e6e",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/modexp": {
+   "commit": "7a3211e0008c7b77c295640079bf014bc57ac6d6",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/rc4": {
+   "commit": "9bce858d1a03927a069e762f709cd813ef6fbdba",
+   "license": "BSD-2-Clause",
+   "license_basis": "file headers",
+   "license_files": []
+  },
+  "secworks/rosc_entropy": {
+   "commit": "5bf95caf940f21a445ea410870674e1bb6b92737",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/salsa20": {
+   "commit": "74de9b4a1f241738a3bfbd92218f5cd08adf3d66",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/sha1": {
+   "commit": "f6221d41cbd4c33520866f773f1d69e9454c0f8f",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/sha256": {
+   "commit": "ccb3c08a2e268dfffd14d0a9f3fc55bf36de2b48",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/sha3": {
+   "commit": "cd7a088e72225bdad773b839efd8455a26b9b250",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/sha512": {
+   "commit": "24b048915205a86a1900084c277a87c4eaa7290d",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "secworks/siphash": {
+   "commit": "5e83b2914a53c53b5bf82b2e637a17f1669a4075",
+   "license": "BSD-2-Clause",
+   "license_basis": "LICENSE.txt in the repository",
+   "license_files": [
+    "LICENSE.txt"
+   ]
+  },
+  "ultraembedded/core_axi_cache": {
+   "commit": "325f432856694a47bf2115436a8fcce4d35ad0be",
+   "license": "BSD-3-Clause",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "ultraembedded/core_ddr3_controller": {
+   "commit": "a03492a6000ca0185c615060b171bda64806a7bb",
+   "license": "Apache-2.0",
+   "license_basis": "file headers",
+   "license_files": []
+  },
+  "ultraembedded/core_mmc": {
+   "commit": "b30e552f3abd096bb17b79d48b46c859877894fe",
+   "license": "Apache-2.0",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  },
+  "ultraembedded/core_uriscv": {
+   "commit": "a6dc9bee3a99f693ba9f2ec526f41c54b4e191a2",
+   "license": "Apache-2.0",
+   "license_basis": "LICENSE in the repository",
+   "license_files": [
+    "LICENSE"
+   ]
+  }
+ },
+ "designs": [
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axi32axi",
+   "files": [
+    "rtl/axi32axi.v",
+    "rtl/axi3reorder.v",
+    "rtl/sfifo.v",
+    "rtl/skidbuffer.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axiempty",
+   "files": [
+    "rtl/axiempty.v",
+    "rtl/skidbuffer.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axil2apb",
+   "files": [
+    "rtl/axil2apb.v",
+    "rtl/skidbuffer.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axildouble",
+   "files": [
+    "rtl/addrdecode.v",
+    "rtl/axildouble.v",
+    "rtl/sfifo.v",
+    "rtl/skidbuffer.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axilite2axi",
+   "files": [
+    "rtl/axilite2axi.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axisbroadcast",
+   "files": [
+    "rtl/axisbroadcast.v",
+    "rtl/sfifo.v",
+    "rtl/skidbuffer.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axissafety",
+   "files": [
+    "rtl/axissafety.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "axixclk",
+   "files": [
+    "rtl/afifo.v",
+    "rtl/axixclk.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "demoaxi",
+   "files": [
+    "rtl/demoaxi.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "sfifothresh",
+   "files": [
+    "rtl/sfifo.v",
+    "rtl/sfifothresh.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "wbc2pipeline",
+   "files": [
+    "rtl/wbc2pipeline.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "wbp2classic",
+   "files": [
+    "rtl/wbp2classic.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "wbsafety",
+   "files": [
+    "rtl/skidbuffer.v",
+    "rtl/wbsafety.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "wbupsz",
+   "files": [
+    "rtl/sfifo.v",
+    "rtl/wbupsz.v"
+   ]
+  },
+  {
+   "repo": "ZipCPU/wb2axip",
+   "top": "wbxclk",
+   "files": [
+    "rtl/afifo.v",
+    "rtl/wbxclk.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-axi",
+   "top": "axil_cdc",
+   "files": [
+    "rtl/axil_cdc.v",
+    "rtl/axil_cdc_rd.v",
+    "rtl/axil_cdc_wr.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-axis",
+   "top": "axis_crosspoint",
+   "files": [
+    "rtl/axis_crosspoint.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-axis",
+   "top": "axis_fifo_adapter",
+   "files": [
+    "rtl/axis_adapter.v",
+    "rtl/axis_fifo.v",
+    "rtl/axis_fifo_adapter.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-axis",
+   "top": "axis_pipeline_fifo",
+   "files": [
+    "rtl/axis_pipeline_fifo.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-axis",
+   "top": "axis_srl_register",
+   "files": [
+    "rtl/axis_srl_register.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-i2c",
+   "top": "i2c_single_reg",
+   "files": [
+    "rtl/i2c_single_reg.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-wishbone",
+   "top": "wb_async_reg",
+   "files": [
+    "rtl/wb_async_reg.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-wishbone",
+   "top": "wb_mux_2",
+   "files": [
+    "rtl/wb_mux_2.v"
+   ]
+  },
+  {
+   "repo": "alexforencich/verilog-wishbone",
+   "top": "wb_reg",
+   "files": [
+    "rtl/wb_reg.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "adder",
+   "files": [
+    "adder/adder.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "divider",
+   "files": [
+    "divider/divider.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "multiplier",
+   "files": [
+    "multiplier/multiplier.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "double_adder",
+   "files": [
+    "double_adder/double_adder.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "double_divider",
+   "files": [
+    "double_divider/double_divider.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "double_multiplier",
+   "files": [
+    "double_multiplier/double_multiplier.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "double_to_float",
+   "files": [
+    "double_to_float/double_to_float.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "double_to_long",
+   "files": [
+    "double_to_long/double_to_long.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "float_to_double",
+   "files": [
+    "float_to_double/float_to_double.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "float_to_int",
+   "files": [
+    "float_to_int/float_to_int.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "int_to_float",
+   "files": [
+    "int_to_float/int_to_float.v"
+   ]
+  },
+  {
+   "repo": "dawsonjon/fpu",
+   "top": "long_to_double",
+   "files": [
+    "long_to_double/long_to_double.v"
+   ]
+  },
+  {
+   "repo": "freecores/ac97",
+   "top": "ac97_top",
+   "files": [
+    "rtl/verilog/ac97_cra.v",
+    "rtl/verilog/ac97_dma_if.v",
+    "rtl/verilog/ac97_dma_req.v",
+    "rtl/verilog/ac97_fifo_ctrl.v",
+    "rtl/verilog/ac97_in_fifo.v",
+    "rtl/verilog/ac97_int.v",
+    "rtl/verilog/ac97_out_fifo.v",
+    "rtl/verilog/ac97_prc.v",
+    "rtl/verilog/ac97_rf.v",
+    "rtl/verilog/ac97_rst.v",
+    "rtl/verilog/ac97_sin.v",
+    "rtl/verilog/ac97_soc.v",
+    "rtl/verilog/ac97_sout.v",
+    "rtl/verilog/ac97_top.v",
+    "rtl/verilog/ac97_wb_if.v",
+    "rtl/verilog/ac97_defines.v"
+   ]
+  },
+  {
+   "repo": "freecores/ata",
+   "top": "atahost_top",
+   "files": [
+    "rtl/verilog/ocidec-1/atahost_controller.v",
+    "rtl/verilog/ocidec-1/atahost_pio_tctrl.v",
+    "rtl/verilog/ocidec-1/atahost_top.v",
+    "rtl/verilog/ocidec-1/atahost_wb_slave.v",
+    "rtl/verilog/ocidec-1/ro_cnt.v",
+    "rtl/verilog/ocidec-1/ud_cnt.v",
+    "rtl/verilog/ocidec-1/timescale.v"
+   ]
+  },
+  {
+   "repo": "freecores/des",
+   "top": "des3",
+   "files": [
+    "rtl/verilog/area_opt/des3.v",
+    "rtl/verilog/area_opt/key_sel3.v",
+    "rtl/verilog/common/crp.v",
+    "rtl/verilog/common/sbox1.v",
+    "rtl/verilog/common/sbox2.v",
+    "rtl/verilog/common/sbox3.v",
+    "rtl/verilog/common/sbox4.v",
+    "rtl/verilog/common/sbox5.v",
+    "rtl/verilog/common/sbox6.v",
+    "rtl/verilog/common/sbox7.v",
+    "rtl/verilog/common/sbox8.v"
+   ]
+  },
+  {
+   "repo": "freecores/double_fpu",
+   "top": "fpu",
+   "files": [
+    "fpu_add.v",
+    "fpu_div.v",
+    "fpu_double.v",
+    "fpu_exceptions.v",
+    "fpu_mul.v",
+    "fpu_round.v",
+    "fpu_sub.v"
+   ]
+  },
+  {
+   "repo": "freecores/fpu",
+   "top": "fcmp",
+   "files": [
+    "fcmp/verilog/fcmp.v"
+   ]
+  },
+  {
+   "repo": "freecores/hamming",
+   "top": "ham_7_4_enc",
+   "files": [
+    "ham_7_4_enc/rtl/verilog/ham_7_4_enc1.v"
+   ]
+  },
+  {
+   "repo": "freecores/i2c",
+   "top": "i2c_master_top",
+   "files": [
+    "rtl/verilog/i2c_master_bit_ctrl.v",
+    "rtl/verilog/i2c_master_byte_ctrl.v",
+    "rtl/verilog/i2c_master_top.v",
+    "rtl/verilog/i2c_master_defines.v"
+   ]
+  },
+  {
+   "repo": "freecores/jpegencode",
+   "top": "jpeg_top",
+   "files": [
+    "cb_dct.v",
+    "cb_huff.v",
+    "cb_quantizer.v",
+    "cbd_q_h.v",
+    "cr_dct.v",
+    "cr_huff.v",
+    "cr_quantizer.v",
+    "crd_q_h.v",
+    "ff_checker.v",
+    "fifo_out.v",
+    "jpeg_top.v",
+    "pre_fifo.v",
+    "rgb2ycbcr.v",
+    "sync_fifo_32.v",
+    "sync_fifo_ff.v",
+    "y_dct.v",
+    "y_huff.v",
+    "y_quantizer.v",
+    "yd_q_h.v"
+   ]
+  },
+  {
+   "repo": "freecores/sha_core",
+   "top": "sha1",
+   "files": [
+    "rtl/sha1.v"
+   ]
+  },
+  {
+   "repo": "freecores/sha_core",
+   "top": "sha256",
+   "files": [
+    "rtl/sha256.v"
+   ]
+  },
+  {
+   "repo": "freecores/sha_core",
+   "top": "sha512",
+   "files": [
+    "rtl/sha512.v"
+   ]
+  },
+  {
+   "repo": "freecores/simple_spi",
+   "top": "simple_spi_top",
+   "files": [
+    "rtl/verilog/fifo4.v",
+    "rtl/verilog/simple_spi_top.v"
+   ]
+  },
+  {
+   "repo": "freecores/ss_pcm",
+   "top": "pcm_slv_top",
+   "files": [
+    "rtl/verilog/pcm_slv_top.v",
+    "rtl/verilog/timescale.v"
+   ]
+  },
+  {
+   "repo": "freecores/usb_phy",
+   "top": "usb_phy",
+   "files": [
+    "rtl/verilog/usb_phy.v",
+    "rtl/verilog/usb_rx_phy.v",
+    "rtl/verilog/usb_tx_phy.v",
+    "rtl/verilog/timescale.v"
+   ]
+  },
+  {
+   "repo": "freecores/video_systems",
+   "top": "rgb2ycrcb",
+   "files": [
+    "common/color_space converters/rgb2ycrcb/rtl/verilog/rgb2ycrcb.v"
+   ]
+  },
+  {
+   "repo": "freecores/video_systems",
+   "top": "ycrcb2rgb",
+   "files": [
+    "common/color_space converters/ycrcb2rgb/rtl/verilog/ycrcb2rgb.v"
+   ]
+  },
+  {
+   "repo": "olofk/wb_intercon",
+   "top": "wb_mux",
+   "files": [
+    "rtl/verilog/wb_mux.v"
+   ]
+  },
+  {
+   "repo": "secworks/avalanche_entropy",
+   "top": "avalanche_entropy",
+   "files": [
+    "src/rtl/avalanche_entropy.v",
+    "src/rtl/avalanche_entropy_core.v"
+   ]
+  },
+  {
+   "repo": "secworks/blake2s",
+   "top": "blake2s",
+   "files": [
+    "src/rtl/blake2s.v",
+    "src/rtl/blake2s_G.v",
+    "src/rtl/blake2s_core.v",
+    "src/rtl/blake2s_m_select.v"
+   ]
+  },
+  {
+   "repo": "secworks/fpga_entropy",
+   "top": "fpga_entropy",
+   "files": [
+    "src/rtl/bp_osc.v",
+    "src/rtl/fpga_entropy.v",
+    "src/rtl/fpga_entropy_core.v"
+   ]
+  },
+  {
+   "repo": "secworks/modexp",
+   "top": "modexp",
+   "files": [
+    "src/rtl/adder32.v",
+    "src/rtl/blockmem1r1w.v",
+    "src/rtl/blockmem2r1w.v",
+    "src/rtl/blockmem2r1wptr.v",
+    "src/rtl/blockmem2rptr1w.v",
+    "src/rtl/modexp.v",
+    "src/rtl/modexp_core.v",
+    "src/rtl/montprod.v",
+    "src/rtl/residue.v",
+    "src/rtl/shl32.v",
+    "src/rtl/shr32.v"
+   ]
+  },
+  {
+   "repo": "secworks/rc4",
+   "top": "rc4",
+   "files": [
+    "src/rtl/rc4.v",
+    "src/rtl/rc4_key_mem.v",
+    "src/rtl/rc4_state_mem.v"
+   ]
+  },
+  {
+   "repo": "secworks/rosc_entropy",
+   "top": "rosc_entropy",
+   "files": [
+    "src/rtl/rosc.v",
+    "src/rtl/rosc_entropy.v",
+    "src/rtl/rosc_entropy_core.v"
+   ]
+  },
+  {
+   "repo": "secworks/salsa20",
+   "top": "salsa20",
+   "files": [
+    "src/rtl/salsa20.v",
+    "src/rtl/salsa20_core.v",
+    "src/rtl/salsa20_qr.v"
+   ]
+  },
+  {
+   "repo": "secworks/sha1",
+   "top": "sha1",
+   "files": [
+    "src/rtl/sha1.v",
+    "src/rtl/sha1_core.v",
+    "src/rtl/sha1_w_mem.v"
+   ]
+  },
+  {
+   "repo": "secworks/sha256",
+   "top": "sha256_axi4",
+   "files": [
+    "src/interfaces/axi4/rtl/sha256_axi4.v",
+    "src/interfaces/axi4/rtl/sha256_axi4_slave.v",
+    "src/rtl/sha256_core.v",
+    "src/rtl/sha256_k_constants.v",
+    "src/rtl/sha256_w_mem.v"
+   ]
+  },
+  {
+   "repo": "secworks/sha256",
+   "top": "sha256_stream",
+   "files": [
+    "src/interfaces/stream/rtl/sha256_stream.v",
+    "src/rtl/sha256_core.v",
+    "src/rtl/sha256_k_constants.v",
+    "src/rtl/sha256_w_mem.v"
+   ]
+  },
+  {
+   "repo": "secworks/sha3",
+   "top": "sha3",
+   "files": [
+    "src/rtl/sha3.v",
+    "src/rtl/sha3_core.v"
+   ]
+  },
+  {
+   "repo": "secworks/sha512",
+   "top": "sha512",
+   "files": [
+    "src/rtl/sha512.v",
+    "src/rtl/sha512_core.v",
+    "src/rtl/sha512_h_constants.v",
+    "src/rtl/sha512_k_constants.v",
+    "src/rtl/sha512_w_mem.v"
+   ]
+  },
+  {
+   "repo": "secworks/siphash",
+   "top": "siphash",
+   "files": [
+    "src/rtl/siphash.v",
+    "src/rtl/siphash_core.v"
+   ]
+  },
+  {
+   "repo": "ultraembedded/core_axi_cache",
+   "top": "l2_cache",
+   "files": [
+    "src_v/l2_cache.v",
+    "src_v/l2_cache_axi_input.v",
+    "src_v/l2_cache_core.v",
+    "src_v/l2_cache_data_ram.v",
+    "src_v/l2_cache_inport.v",
+    "src_v/l2_cache_outport.v",
+    "src_v/l2_cache_tag_ram.v"
+   ]
+  },
+  {
+   "repo": "ultraembedded/core_ddr3_controller",
+   "top": "ddr3_axi",
+   "files": [
+    "src_v/ddr3_axi.v",
+    "src_v/ddr3_axi_pmem.v",
+    "src_v/ddr3_axi_retime.v",
+    "src_v/ddr3_core.v",
+    "src_v/ddr3_dfi_seq.v"
+   ]
+  },
+  {
+   "repo": "ultraembedded/core_mmc",
+   "top": "mmc_card",
+   "files": [
+    "src_v/mmc_card.v",
+    "src_v/mmc_card_fifo.v",
+    "src_v/mmc_cmd_deserialiser.v",
+    "src_v/mmc_cmd_serialiser.v",
+    "src_v/mmc_crc16.v",
+    "src_v/mmc_crc7.v",
+    "src_v/mmc_dat_deserialiser.v",
+    "src_v/mmc_dat_serialiser.v",
+    "src_v/mmc_card_defs.v"
+   ]
+  },
+  {
+   "repo": "ultraembedded/core_uriscv",
+   "top": "riscv_core",
+   "files": [
+    "src_v/riscv_core.v",
+    "src_v/uriscv_alu.v",
+    "src_v/uriscv_branch.v",
+    "src_v/uriscv_csr.v",
+    "src_v/uriscv_lsu.v",
+    "src_v/uriscv_muldiv.v",
+    "src_v/uriscv_defs.v"
+   ]
+  }
+ ],
+ "excluded": []
+}
