@@ -26,7 +26,7 @@ __all__ = [
 ]
 
 #: Bump when the v2 graph of an unchanged design changes; part of the cache key.
-GRAPH_VERSION = 2
+GRAPH_VERSION = 7
 
 _TESTBENCH = re.compile(r"(^test|^tb|_tb$|_test$)", re.IGNORECASE)
 VARIANTS = ("clean", "infected")

@@ -4,8 +4,14 @@ Differences from the Phase 1 digraph (schema 1.0, :mod:`argus.graph.merge_v1`):
 
 * nodes carry ``file``, ``line``, ``module`` and ``width``;
 * data-flow edges are split into ``data``, ``cond`` (the condition input of a branch) and
-  ``register`` (into a register at a clock edge, q(t) to q(t+1));
+  ``register`` (into a register at a clock edge, q(t) to q(t+1)). A clock edge is ``posedge`` or
+  ``negedge`` in the sensitivity list; the name of the clock does not matter;
 * constant lookup tables (``case`` with constant entries) are one ``lut`` node;
+* ``control_dep`` edges come from post-dominators (:mod:`argus.graph.pdg`): from the condition
+  of a decision to every signal whose assignment depends on it, labelled ``direct`` or
+  ``nested``. The Phase 1 edges are kept as ``control_dep_v1``;
+* state machines are found by structure (:mod:`argus.graph.fsm_structural`); ``fsm_trans``
+  edges run from next-state constants to the state register, without extra state nodes;
 * edges are sorted, so the document does not depend on ``PYTHONHASHSEED``.
 
 :func:`build_graph` runs the whole v2 front end; :func:`load_digraph` also reads 1.0 documents.
@@ -24,6 +30,8 @@ from argus.frontend.parser import parse_sources
 from argus.frontend.source import SourceUnit
 from argus.graph.dfg import build_dfg
 from argus.graph.dfg_types import DFGResult
+from argus.graph.fsm_structural import analyse_registers, transition_edges
+from argus.graph.pdg import PDG, build_pdg, match_dependences, root_dependences, short_name
 
 __all__ = [
     "EDGE_KINDS",
@@ -159,8 +167,23 @@ def digraph_from_artifact(artifact: ASTArtifact, config: GraphConfig | None = No
     dfg = build_dfg(
         artifact.ast, artifact.top_module, collapse_tables_from=config.collapse_tables_from
     )
-    nodes = _place_nodes(dfg, artifact)
-    edges = [GEdge(e.src, e.dst, _dfg_edge_kind(e.label, e.sequential), e.label) for e in dfg.edges]
+    pdg = build_pdg(artifact.ast)
+    control = match_dependences(dfg, pdg, artifact.module_at)
+    nodes = _place_nodes(dfg, artifact, control.branch_lines)
+    registers = _register_nodes(dfg, pdg, artifact)
+    edges = [
+        GEdge(
+            e.src,
+            e.dst,
+            _dfg_edge_kind(e.label, e.sequential or (e.label == "assign" and e.dst in registers)),
+            e.label,
+        )
+        for e in dfg.edges
+    ]
+    transitions = transition_edges(analyse_registers(nodes, edges))
+    edges += [GEdge(src, dst, "control_dep", label) for src, dst, label in control.edges]
+    edges += [GEdge(src, dst, "control_dep_v1") for src, dst in root_dependences(dfg)]
+    edges += [GEdge(src, dst, "fsm_trans", label) for src, dst, label in transitions]
     return Digraph(
         top_module=artifact.top_module,
         files=artifact.line_map.files,
@@ -169,15 +192,34 @@ def digraph_from_artifact(artifact: ASTArtifact, config: GraphConfig | None = No
     )
 
 
-def _place_nodes(dfg: DFGResult, artifact: ASTArtifact) -> list[GNode]:
+def _register_nodes(dfg: DFGResult, pdg: PDG, artifact: ASTArtifact) -> set[str]:
+    """Signals assigned at a clock edge, whatever the clock is called.
+
+    The ``_rn<n>_x`` copies of blocking assignments are values within the block, not registers.
+    """
+    registers = pdg.registers()
+    return {
+        n.id
+        for n in dfg.nodes
+        if n.type == "signal"
+        and short_name(n) == n.label
+        and (artifact.module_at(n.line), n.label) in registers
+    }
+
+
+def _place_nodes(
+    dfg: DFGResult, artifact: ASTArtifact, branch_lines: Mapping[str, int]
+) -> list[GNode]:
+    """Map flattened lines to files; ``branch_lines`` overrides the line of some branches."""
     line_map = artifact.line_map
     assert line_map is not None
     module_cache: dict[int, str | None] = {}
     nodes = []
     for n in dfg.nodes:
-        if n.line not in module_cache:
-            module_cache[n.line] = artifact.module_at(n.line)
-        place = line_map.index(n.line)
+        line = branch_lines.get(n.id, n.line)
+        if line not in module_cache:
+            module_cache[line] = artifact.module_at(line)
+        place = line_map.index(line)
         end = line_map.index(n.line_end) if n.line_end else None
         nodes.append(
             GNode(
@@ -188,9 +230,9 @@ def _place_nodes(dfg: DFGResult, artifact: ASTArtifact) -> list[GNode]:
                 file=place[0] if place else None,
                 line=place[1] if place else None,
                 line_end=end[1] if end and place and end[0] == place[0] else None,
-                module=module_cache[n.line],
+                module=module_cache[line],
                 width=n.width,
-                flat_line=n.line,
+                flat_line=line,
             )
         )
     return nodes

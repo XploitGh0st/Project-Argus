@@ -40,12 +40,12 @@ README is part of WP0 Step C.
 
 | Work package | Status |
 | --- | --- |
-| WP0 Open-source restructure and reproducible baseline | In progress: Steps A (restructure into `src/argus`) and B (lint, CI, checksums, `make reproduce-v1`) done; Steps C and D not started |
-| WP1 Source provenance | Not started |
-| WP2 Exact labels from source diffs | Not started |
+| WP0 Open-source restructure and reproducible baseline | Done, except the deletion of old remote branches (Step D), which needs the owner |
+| WP1 Source provenance | Done |
+| WP2 Exact labels from source diffs | Done; the label audit needs a human sign-off |
 | WP3 Honest re-baseline of Phase I models | Not started |
 | WP4 Generated Trojan dataset with a quality gate | Not started |
-| WP5 Graph v2 | Not started |
+| WP5 Graph v2 | Done |
 | WP6 Line embeddings | Not started |
 | WP7 Fusion GNN | Not started |
 | WP8 Formal confirmation stage | Not started |

@@ -7,6 +7,33 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### WP5: graph v2
+
+#### Added
+- `argus.graph.pdg`: control dependence from a statement-level control-flow graph and
+  post-dominators (`control_dep`). The Phase 1 rule is kept as `control_dep_v1` for ablations.
+- `argus.graph.fsm_structural`: state registers and counters found by structure, not by name, and
+  `fsm_trans` edges.
+- `argus.features.rarity` (probability of each condition), `argus.features.structural` and
+  `argus.features.v2.node_matrix` (96 columns). `legacy_matrix` gives the 62 Phase 1 columns.
+- `results/hop_count.json` (`scripts/eval/hop_count.py`): distance from the trigger to the nearest
+  payload target in 39 Trust-Hub pairs: median 9 without control edges, 7 with `control_dep_v1`, 4
+  with `control_dep`. A descriptive study; the target definition was changed once after a first run.
+
+#### Changed
+- Digraph 2.0 documents contain the new edge kinds, and `GRAPH_VERSION` is 7. The golden files of
+  `trojan_trigger` and `fsm_traffic_light` were regenerated for them. A branch on a bare signal
+  now has the line of its `if`, and register edges no longer depend on the clock's name.
+- `results/labels_summary.json` was rerun: 1631 of 2646 Trojan lines carry a node (1629 before).
+- pyverilog's parser tables are computed once per process, so parsing a small design takes
+  milliseconds instead of 0.7 s.
+
+#### Known limitations
+- pyverilog leaves some branches out of the data flow, and they get no control edge: 83 of 1,212
+  in 7 designs checked, all in memctrl-T100.
+- Rarity is exact only for independent inputs. A `?:` nested in an expression gave a wrong value
+  in 37 of 1,200 random conditions that were marked exact.
+
 ### WP2: exact labels
 
 #### Added
@@ -20,7 +47,7 @@ recorded in the repository or from a results file produced by a script in the re
   audit was done by an AI assistant; a human still has to sign it off.
 
 #### Known limitations
-- 1629 of the 2646 Trojan lines carry a graph node; the others are lines such as `end`, `else`
+- 1631 of the 2646 Trojan lines carry a graph node; the others are lines such as `end`, `else`
   and `begin`. A ranking of graph nodes alone cannot reach them.
 
 ### WP1: source provenance

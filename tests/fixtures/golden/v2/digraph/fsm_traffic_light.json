@@ -177,7 +177,7 @@
    "type": "branch",
    "label": "Branch",
    "file": 0,
-   "line": 6,
+   "line": 9,
    "module": "traffic",
    "width": 2
   },
@@ -431,6 +431,108 @@
    "dst": "traffic.state",
    "kind": "register",
    "label": "assign"
+  },
+  {
+   "src": "op_13",
+   "dst": "traffic.state",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "op_17",
+   "dst": "traffic.state",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "op_3",
+   "dst": "traffic.light",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "op_8",
+   "dst": "traffic.state",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "traffic.rst",
+   "dst": "traffic.state",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "traffic.start",
+   "dst": "traffic.state",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "const_14",
+   "dst": "traffic.state",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "const_18",
+   "dst": "traffic.state",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "const_4",
+   "dst": "traffic.light",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "const_9",
+   "dst": "traffic.state",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "traffic.rst",
+   "dst": "traffic.state",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "traffic.start",
+   "dst": "traffic.state",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "traffic.state",
+   "dst": "traffic.light",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "const_11",
+   "dst": "traffic.state",
+   "kind": "fsm_trans",
+   "label": "0->1"
+  },
+  {
+   "src": "const_15",
+   "dst": "traffic.state",
+   "kind": "fsm_trans",
+   "label": "1->2"
+  },
+  {
+   "src": "const_19",
+   "dst": "traffic.state",
+   "kind": "fsm_trans",
+   "label": "2->0"
+  },
+  {
+   "src": "const_6",
+   "dst": "traffic.state",
+   "kind": "fsm_trans",
+   "label": "*->0"
   }
  ]
 }

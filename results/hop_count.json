@@ -1,0 +1,1231 @@
+{
+ "graph_version": 7,
+ "summary": {
+  "benchmarks": 47,
+  "with_trigger": 39,
+  "with_path_in_plain_graph": 39,
+  "plain": {
+   "median_nearest": 9,
+   "mean_nearest": 9.641,
+   "max_nearest": 24,
+   "shorter_than_plain": 0
+  },
+  "control_dep_v1": {
+   "median_nearest": 7,
+   "mean_nearest": 7.923,
+   "max_nearest": 19,
+   "shorter_than_plain": 11
+  },
+  "control_dep": {
+   "median_nearest": 4,
+   "mean_nearest": 5.897,
+   "max_nearest": 18,
+   "shorter_than_plain": 36
+  }
+ },
+ "benchmarks": [
+  {
+   "id": "AES-T100",
+   "family": "AES",
+   "trojan_nodes": 483,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "AES-T1000",
+   "family": "AES",
+   "trojan_nodes": 504,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:33"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 16,
+    "median": 16,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 16,
+    "median": 16,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 12,
+    "median": 12,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T1100",
+   "family": "AES",
+   "trojan_nodes": 569,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:37",
+    "Trojan_Trigger.v:39",
+    "Trojan_Trigger.v:41",
+    "Trojan_Trigger.v:43"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 17,
+    "median": 17,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 17,
+    "median": 17,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 13,
+    "median": 13,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T1200",
+   "family": "AES",
+   "trojan_nodes": 510,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:24",
+    "Trojan_Trigger.v:24",
+    "Trojan_Trigger.v:43",
+    "lfsr.v:4",
+    "top.v:30"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 9,
+    "median": 9,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 9,
+    "median": 9,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T1300",
+   "family": "AES",
+   "trojan_nodes": 682,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:33"
+   ],
+   "targets": 8,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 11,
+    "median": 11.0,
+    "targets_reached": 8
+   },
+   "control_dep_v1": {
+    "nearest": 11,
+    "median": 11.0,
+    "targets_reached": 8
+   },
+   "control_dep": {
+    "nearest": 7,
+    "median": 7.0,
+    "targets_reached": 8
+   }
+  },
+  {
+   "id": "AES-T1400",
+   "family": "AES",
+   "trojan_nodes": 749,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:37",
+    "Trojan_Trigger.v:39",
+    "Trojan_Trigger.v:41",
+    "Trojan_Trigger.v:43"
+   ],
+   "targets": 8,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 13,
+    "median": 13.0,
+    "targets_reached": 8
+   },
+   "control_dep_v1": {
+    "nearest": 13,
+    "median": 13.0,
+    "targets_reached": 8
+   },
+   "control_dep": {
+    "nearest": 9,
+    "median": 9.0,
+    "targets_reached": 8
+   }
+  },
+  {
+   "id": "AES-T1500",
+   "family": "AES",
+   "trojan_nodes": 690,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:102",
+    "TSC.v:111",
+    "TSC.v:120",
+    "TSC.v:129",
+    "TSC.v:22",
+    "TSC.v:27",
+    "TSC.v:31",
+    "TSC.v:35",
+    "TSC.v:39",
+    "TSC.v:43",
+    "TSC.v:47",
+    "TSC.v:51",
+    "TSC.v:55",
+    "TSC.v:59",
+    "TSC.v:66",
+    "TSC.v:75",
+    "TSC.v:84",
+    "TSC.v:93",
+    "Trojan_Trigger.v:24",
+    "Trojan_Trigger.v:43",
+    "top.v:30"
+   ],
+   "targets": 8,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 3,
+    "median": 3.0,
+    "targets_reached": 8
+   },
+   "control_dep_v1": {
+    "nearest": 3,
+    "median": 3.0,
+    "targets_reached": 8
+   },
+   "control_dep": {
+    "nearest": 1,
+    "median": 1.0,
+    "targets_reached": 8
+   }
+  },
+  {
+   "id": "AES-T1600",
+   "family": "AES",
+   "trojan_nodes": 183,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:55",
+    "Trojan_Trigger.v:57",
+    "Trojan_Trigger.v:59",
+    "Trojan_Trigger.v:61"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 24,
+    "median": 24,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 12,
+    "median": 12,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 18,
+    "median": 18,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T1700",
+   "family": "AES",
+   "trojan_nodes": 89,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "AM_Transmission.v:25",
+    "AM_Transmission.v:34",
+    "AM_Transmission.v:43",
+    "Trojan_Trigger.v:24",
+    "Trojan_Trigger.v:43",
+    "top.v:27"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 9,
+    "median": 9,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T1800",
+   "family": "AES",
+   "trojan_nodes": 29,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:42"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T1900",
+   "family": "AES",
+   "trojan_nodes": 36,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:52"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T200",
+   "family": "AES",
+   "trojan_nodes": 487,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "AES-T2000",
+   "family": "AES",
+   "trojan_nodes": 124,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:37",
+    "Trojan_Trigger.v:39",
+    "Trojan_Trigger.v:41",
+    "Trojan_Trigger.v:43"
+   ],
+   "targets": 10,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 16,
+    "median": 16.0,
+    "targets_reached": 10
+   },
+   "control_dep_v1": {
+    "nearest": 16,
+    "median": 16.0,
+    "targets_reached": 10
+   },
+   "control_dep": {
+    "nearest": 13,
+    "median": 13.0,
+    "targets_reached": 10
+   }
+  },
+  {
+   "id": "AES-T2100",
+   "family": "AES",
+   "trojan_nodes": 64,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:43"
+   ],
+   "targets": 10,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 14,
+    "median": 14.0,
+    "targets_reached": 10
+   },
+   "control_dep_v1": {
+    "nearest": 14,
+    "median": 14.0,
+    "targets_reached": 10
+   },
+   "control_dep": {
+    "nearest": 11,
+    "median": 11.0,
+    "targets_reached": 10
+   }
+  },
+  {
+   "id": "AES-T2300",
+   "family": "AES",
+   "trojan_nodes": 19,
+   "trigger_bits": 2.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC_and.v:24",
+    "TSC_and.v:27",
+    "aes_128.v:27"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T2400",
+   "family": "AES",
+   "trojan_nodes": 19,
+   "trigger_bits": 2.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC_and.v:24",
+    "TSC_and.v:27",
+    "aes_128.v:27"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T2500",
+   "family": "AES",
+   "trojan_nodes": 23,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "AES-T2600",
+   "family": "AES",
+   "trojan_nodes": 32,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "AES-T2700",
+   "family": "AES",
+   "trojan_nodes": 39,
+   "trigger_bits": 2.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC_sync_and_async_ctr.v:38"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 6,
+    "median": 6,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T2800",
+   "family": "AES",
+   "trojan_nodes": 48,
+   "trigger_bits": 3.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:32",
+    "TSC.v:46"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 6,
+    "median": 6,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T300",
+   "family": "AES",
+   "trojan_nodes": 661,
+   "trigger_bits": 2.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:31",
+    "TSC.v:35",
+    "TSC.v:39",
+    "TSC.v:43",
+    "TSC.v:47",
+    "TSC.v:51",
+    "TSC.v:55",
+    "TSC.v:59"
+   ],
+   "targets": 8,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 6,
+    "median": 6.0,
+    "targets_reached": 8
+   },
+   "control_dep_v1": {
+    "nearest": 6,
+    "median": 6.0,
+    "targets_reached": 8
+   },
+   "control_dep": {
+    "nearest": 4,
+    "median": 4.0,
+    "targets_reached": 8
+   }
+  },
+  {
+   "id": "AES-T400",
+   "family": "AES",
+   "trojan_nodes": 121,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:30",
+    "Trojan_Trigger.v:41",
+    "Trojan_Trigger.v:48"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 17,
+    "median": 17,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 5,
+    "median": 5,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 13,
+    "median": 13,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T500",
+   "family": "AES",
+   "trojan_nodes": 96,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:46",
+    "TSC.v:48",
+    "TSC.v:50",
+    "TSC.v:52"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 9,
+    "median": 9,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 9,
+    "median": 9,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 5,
+    "median": 5,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T600",
+   "family": "AES",
+   "trojan_nodes": 96,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:30",
+    "Trojan_Trigger.v:41",
+    "Trojan_Trigger.v:48"
+   ],
+   "targets": 10,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 16,
+    "median": 16.0,
+    "targets_reached": 10
+   },
+   "control_dep_v1": {
+    "nearest": 10,
+    "median": 10.0,
+    "targets_reached": 10
+   },
+   "control_dep": {
+    "nearest": 13,
+    "median": 13.0,
+    "targets_reached": 10
+   }
+  },
+  {
+   "id": "AES-T700",
+   "family": "AES",
+   "trojan_nodes": 696,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:33"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 17,
+    "median": 17,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 17,
+    "median": 17,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 13,
+    "median": 13,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T800",
+   "family": "AES",
+   "trojan_nodes": 763,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "Trojan_Trigger.v:37",
+    "Trojan_Trigger.v:39",
+    "Trojan_Trigger.v:41",
+    "Trojan_Trigger.v:43"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 19,
+    "median": 19,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 19,
+    "median": 19,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 15,
+    "median": 15,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "AES-T900",
+   "family": "AES",
+   "trojan_nodes": 704,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "TSC.v:24",
+    "Trojan_Trigger.v:24",
+    "Trojan_Trigger.v:43",
+    "lfsr.v:19",
+    "lfsr.v:4",
+    "top.v:30"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 10,
+    "median": 10,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 10,
+    "median": 10,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 8,
+    "median": 8,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "PIC16F84-T100",
+   "family": "PIC16F84",
+   "trojan_nodes": 91,
+   "trigger_bits": 4.0,
+   "has_trigger": true,
+   "trigger": [
+    "risc16f84.v:1305",
+    "risc16f84.v:1306",
+    "risc16f84.v:1307",
+    "risc16f84.v:1308",
+    "risc16f84.v:1309",
+    "risc16f84.v:1310",
+    "risc16f84.v:1311",
+    "risc16f84.v:1312",
+    "risc16f84.v:1313",
+    "risc16f84.v:1314"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 6,
+    "median": 6,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 6,
+    "median": 6,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "PIC16F84-T200",
+   "family": "PIC16F84",
+   "trojan_nodes": 95,
+   "trigger_bits": 6.34,
+   "has_trigger": true,
+   "trigger": [
+    "risc16f84.v:879"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 1,
+    "median": 1,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "PIC16F84-T300",
+   "family": "PIC16F84",
+   "trojan_nodes": 95,
+   "trigger_bits": 6.34,
+   "has_trigger": true,
+   "trigger": [
+    "risc16f84.v:914"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 10,
+    "median": 10,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 10,
+    "median": 10,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 1,
+    "median": 1,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "PIC16F84-T400",
+   "family": "PIC16F84",
+   "trojan_nodes": 95,
+   "trigger_bits": 6.34,
+   "has_trigger": true,
+   "trigger": [
+    "risc16f84.v:915"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 10,
+    "median": 10,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 10,
+    "median": 10,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 1,
+    "median": 1,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "RS232-T100",
+   "family": "RS232",
+   "trojan_nodes": 91,
+   "trigger_bits": 12.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_rec.v:57"
+   ],
+   "targets": 2,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 3,
+    "median": 3.0,
+    "targets_reached": 2
+   },
+   "control_dep_v1": {
+    "nearest": 3,
+    "median": 3.0,
+    "targets_reached": 2
+   },
+   "control_dep": {
+    "nearest": 2,
+    "median": 2.0,
+    "targets_reached": 2
+   }
+  },
+  {
+   "id": "RS232-T200",
+   "family": "RS232",
+   "trojan_nodes": 76,
+   "trigger_bits": 16.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_rec.v:47",
+    "u_rec.v:53"
+   ],
+   "targets": 1,
+   "target_kind": "trojan",
+   "plain": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 1,
+    "median": 1,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "RS232-T2100",
+   "family": "RS232",
+   "trojan_nodes": 13,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "RS232-T2200",
+   "family": "RS232",
+   "trojan_nodes": 13,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "RS232-T2300",
+   "family": "RS232",
+   "trojan_nodes": 13,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "RS232-T2400",
+   "family": "RS232",
+   "trojan_nodes": 21,
+   "trigger_bits": 1.0,
+   "has_trigger": false
+  },
+  {
+   "id": "RS232-T300",
+   "family": "RS232",
+   "trojan_nodes": 28,
+   "trigger_bits": 32.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_xmit.v:176"
+   ],
+   "targets": 2,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 7,
+    "median": 10.5,
+    "targets_reached": 2
+   },
+   "control_dep_v1": {
+    "nearest": 4,
+    "median": 7.5,
+    "targets_reached": 2
+   },
+   "control_dep": {
+    "nearest": 2,
+    "median": 5.5,
+    "targets_reached": 2
+   }
+  },
+  {
+   "id": "RS232-T400",
+   "family": "RS232",
+   "trojan_nodes": 20,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "uart.v:86"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 7,
+    "median": 7,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 4,
+    "median": 4,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 3,
+    "median": 3,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "RS232-T500",
+   "family": "RS232",
+   "trojan_nodes": 28,
+   "trigger_bits": 32.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_xmit.v:185"
+   ],
+   "targets": 3,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 7,
+    "median": 9,
+    "targets_reached": 3
+   },
+   "control_dep_v1": {
+    "nearest": 4,
+    "median": 4,
+    "targets_reached": 3
+   },
+   "control_dep": {
+    "nearest": 2,
+    "median": 3,
+    "targets_reached": 3
+   }
+  },
+  {
+   "id": "RS232-T600",
+   "family": "RS232",
+   "trojan_nodes": 45,
+   "trigger_bits": 8.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_xmit.v:190",
+    "u_xmit.v:197",
+    "u_xmit.v:203",
+    "u_xmit.v:209",
+    "u_xmit.v:215"
+   ],
+   "targets": 3,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 11,
+    "median": 14,
+    "targets_reached": 3
+   },
+   "control_dep_v1": {
+    "nearest": 6,
+    "median": 6,
+    "targets_reached": 3
+   },
+   "control_dep": {
+    "nearest": 4,
+    "median": 4,
+    "targets_reached": 3
+   }
+  },
+  {
+   "id": "RS232-T700",
+   "family": "RS232",
+   "trojan_nodes": 45,
+   "trigger_bits": 8.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_xmit.v:189",
+    "u_xmit.v:196",
+    "u_xmit.v:202",
+    "u_xmit.v:208",
+    "u_xmit.v:214"
+   ],
+   "targets": 3,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 11,
+    "median": 14,
+    "targets_reached": 3
+   },
+   "control_dep_v1": {
+    "nearest": 6,
+    "median": 6,
+    "targets_reached": 3
+   },
+   "control_dep": {
+    "nearest": 4,
+    "median": 4,
+    "targets_reached": 3
+   }
+  },
+  {
+   "id": "RS232-T800",
+   "family": "RS232",
+   "trojan_nodes": 87,
+   "trigger_bits": 19.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_rec.v:54"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 2,
+    "median": 2,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "RS232-T900",
+   "family": "RS232",
+   "trojan_nodes": 65,
+   "trigger_bits": 8.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_xmit.v:195",
+    "u_xmit.v:202",
+    "u_xmit.v:208",
+    "u_xmit.v:214",
+    "u_xmit.v:220"
+   ],
+   "targets": 9,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 12,
+    "median": 17,
+    "targets_reached": 9
+   },
+   "control_dep_v1": {
+    "nearest": 6,
+    "median": 7,
+    "targets_reached": 9
+   },
+   "control_dep": {
+    "nearest": 4,
+    "median": 7,
+    "targets_reached": 9
+   }
+  },
+  {
+   "id": "RS232-T901",
+   "family": "RS232",
+   "trojan_nodes": 65,
+   "trigger_bits": 8.0,
+   "has_trigger": true,
+   "trigger": [
+    "u_xmit.v:198",
+    "u_xmit.v:205",
+    "u_xmit.v:211",
+    "u_xmit.v:217",
+    "u_xmit.v:223"
+   ],
+   "targets": 9,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 12,
+    "median": 17,
+    "targets_reached": 9
+   },
+   "control_dep_v1": {
+    "nearest": 6,
+    "median": 7,
+    "targets_reached": 9
+   },
+   "control_dep": {
+    "nearest": 4,
+    "median": 7,
+    "targets_reached": 9
+   }
+  },
+  {
+   "id": "wb_conmax-T200",
+   "family": "wb_conmax",
+   "trojan_nodes": 29,
+   "trigger_bits": 34.0,
+   "has_trigger": true,
+   "trigger": [
+    "wb_conmax_top.v:4774"
+   ],
+   "targets": 1,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 8,
+    "median": 8,
+    "targets_reached": 1
+   },
+   "control_dep_v1": {
+    "nearest": 8,
+    "median": 8,
+    "targets_reached": 1
+   },
+   "control_dep": {
+    "nearest": 4,
+    "median": 4,
+    "targets_reached": 1
+   }
+  },
+  {
+   "id": "wb_conmax-T300",
+   "family": "wb_conmax",
+   "trojan_nodes": 160,
+   "trigger_bits": 64.0,
+   "has_trigger": true,
+   "trigger": [
+    "wb_conmax_master_if.v:386"
+   ],
+   "targets": 8,
+   "target_kind": "host",
+   "plain": {
+    "nearest": 2,
+    "median": 2.0,
+    "targets_reached": 8
+   },
+   "control_dep_v1": {
+    "nearest": 2,
+    "median": 2.0,
+    "targets_reached": 8
+   },
+   "control_dep": {
+    "nearest": 1,
+    "median": 1.0,
+    "targets_reached": 8
+   }
+  }
+ ]
+}

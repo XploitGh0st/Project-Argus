@@ -235,6 +235,36 @@
    "dst": "trojan_demo.trigger_cnt",
    "kind": "register",
    "label": "assign"
+  },
+  {
+   "src": "trojan_demo.rst",
+   "dst": "trojan_demo.trigger_cnt",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "trojan_demo.trojan_active",
+   "dst": "trojan_demo.out",
+   "kind": "control_dep",
+   "label": "direct"
+  },
+  {
+   "src": "const_8",
+   "dst": "trojan_demo.out",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "trojan_demo.rst",
+   "dst": "trojan_demo.trigger_cnt",
+   "kind": "control_dep_v1",
+   "label": ""
+  },
+  {
+   "src": "trojan_demo.trigger_cnt",
+   "dst": "trojan_demo.out",
+   "kind": "control_dep_v1",
+   "label": ""
   }
  ]
 }
