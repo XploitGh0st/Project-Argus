@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import tempfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 from pyverilog.vparser.parser import VerilogParser
 
 from argus._pyverilog import ensure_patched
 from argus.frontend.artifact import ASTArtifact
+from argus.frontend.normalize import module_spans, normalize_text
 from argus.frontend.preprocess import (
     TopModuleError,
     find_modules,
@@ -18,8 +19,9 @@ from argus.frontend.preprocess import (
     rename_module,
     strip_comments,
 )
+from argus.frontend.source import SourceUnit, load_sources
 
-__all__ = ["parse_verilog", "parse_verilog_text"]
+__all__ = ["parse_sources", "parse_verilog", "parse_verilog_text"]
 
 # LALR tables are cached here so only the first parse in a process pays for them.
 _TABLE_DIR = Path(tempfile.gettempdir()) / "argus_ast_parsetab"
@@ -95,4 +97,45 @@ def parse_verilog(
         preprocess=preprocess,
         rename_top_to=rename_top_to,
         source_files=tuple(str(p) for p in files),
+    )
+
+
+def parse_sources(
+    sources: SourceUnit | str | Path | Iterable[str | Path] | Mapping[str, str],
+    top_module: str | None = None,
+    *,
+    include_dirs: Iterable[str | Path] = (),
+    defines: Mapping[str, str] | None = None,
+) -> ASTArtifact:
+    """Parse Verilog with the v2 front end: every AST line maps back to ``(file, line)``.
+
+    Args:
+        sources: a :class:`SourceUnit`, or anything :func:`load_sources` accepts.
+        top_module: top module name; auto-detected when ``None``.
+        include_dirs: see :func:`load_sources`; ignored for a :class:`SourceUnit`.
+        defines: macros to define before the first line.
+
+    Returns:
+        An artifact with ``line_map``, ``module_spans`` and the normalized ``text`` set.
+
+    Raises:
+        TopModuleError: top module missing or ambiguous.
+        pyverilog.vparser.plyparser.ParseError: the text is not Verilog pyverilog supports.
+    """
+    ensure_patched()
+    unit = sources if isinstance(sources, SourceUnit) else load_sources(sources, include_dirs)
+    text = normalize_text(unit.text, defines).text
+    spans = module_spans(text)
+    if top_module is None:
+        top_module = find_top_module(text)
+    elif top_module not in spans:
+        raise TopModuleError(f"top module {top_module!r} not defined (found: {list(spans)})")
+    ast = VerilogParser(outputdir=str(_TABLE_DIR), debug=False).parse(text)
+    return ASTArtifact(
+        top_module=top_module,
+        source_files=unit.files,
+        ast=ast,
+        line_map=unit.line_map,
+        module_spans=spans,
+        text=text,
     )
