@@ -57,6 +57,9 @@ demo_presentation.py
 # Datasets: only manifests, checksums and READMEs are committed (plan section 8)
 data/*/raw/
 data/*/raw
+data/*/*.jsonl
+data/emb/
+data/llm/
 
 # Experiment runs and reproductions
 runs/
@@ -68,3 +71,6 @@ runs/
 # SymbiYosys / formal work folders (WP8 writes them under runs/formal/)
 formal_work/
 *.sby_work/
+
+# Documentation site
+site/
