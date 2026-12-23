@@ -48,7 +48,7 @@ README is part of WP0 Step C.
 | WP5 Graph v2 | Done |
 | WP6 Line embeddings | Not started |
 | WP7 Fusion GNN | Not started |
-| WP8 Formal confirmation stage | Not started |
+| WP8 Formal confirmation stage | Done; the optional payload check is not implemented |
 | WP9 Evaluation harness, paper and release | Not started |
 
 Phase 1 results (`results/v1/`) are historical and were measured with noisy labels; they are not

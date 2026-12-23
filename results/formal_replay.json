@@ -1,0 +1,202 @@
+{
+  "description": "Icarus Verilog replay of the Trust-Hub trigger witnesses",
+  "command": "python scripts/eval/formal_replay.py",
+  "summary": {
+    "witnesses": 23,
+    "confirmed_as_is": 19,
+    "confirmed_zero_start": 23,
+    "only_from_zero_start": [
+      "AES-T2300",
+      "AES-T2400",
+      "AES-T2600",
+      "AES-T2800"
+    ],
+    "not_confirmed": []
+  },
+  "designs": [
+    {
+      "id": "AES-T1000",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T1100",
+      "cycle": 3,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T1300",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T1400",
+      "cycle": 3,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T1600",
+      "cycle": 3,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T1800",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2000",
+      "cycle": 3,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2300",
+      "cycle": 7,
+      "as_is": false,
+      "as_is_final": "x",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2400",
+      "cycle": 7,
+      "as_is": false,
+      "as_is_final": "x",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2500",
+      "cycle": 7,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2600",
+      "cycle": 10,
+      "as_is": false,
+      "as_is_final": "0",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2700",
+      "cycle": 14,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T2800",
+      "cycle": 21,
+      "as_is": false,
+      "as_is_final": "0",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T400",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T500",
+      "cycle": 3,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T600",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T700",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "AES-T800",
+      "cycle": 3,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "RS232-T600",
+      "cycle": 4,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "RS232-T700",
+      "cycle": 4,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "RS232-T900",
+      "cycle": 4,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "RS232-T901",
+      "cycle": 4,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    },
+    {
+      "id": "wb_conmax-T300",
+      "cycle": 0,
+      "as_is": true,
+      "as_is_final": "1",
+      "zero_start": true,
+      "zero_start_final": "1"
+    }
+  ]
+}

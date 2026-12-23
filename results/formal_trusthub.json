@@ -1,0 +1,5596 @@
+{
+  "description": "Formal status of Trust-Hub triggers and Trojan-line conditions",
+  "command": "python scripts/eval/formal_trusthub.py",
+  "tools": {
+    "kind": "suite",
+    "solver": "yices",
+    "versions": {
+      "yosys": "Yosys 0.72+113 (git sha1 9e486d9dc, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+      "sby": "SBY v0.72",
+      "yices": "Yices 2.8.0",
+      "boolector": "3.2.4",
+      "bitwuzla": "0.9.1",
+      "z3": "Z3 version 4.15.5 - 64 bit"
+    }
+  },
+  "config": {
+    "depth": 30,
+    "reset_cycles": 1,
+    "timeout": 120.0,
+    "abstract_timeout": 60.0,
+    "jobs": 3
+  },
+  "summary": {
+    "designs": 47,
+    "always_active": [
+      "AES-T100",
+      "AES-T200",
+      "AES-T300"
+    ],
+    "triggers": {
+      "reachable_from_reset": 23,
+      "reachable_under_abstraction": 20,
+      "unknown": 0,
+      "unreachable": 1
+    },
+    "triggers_by_family": {
+      "AES": {
+        "reachable_from_reset": 18,
+        "reachable_under_abstraction": 6,
+        "unknown": 0,
+        "unreachable": 0
+      },
+      "PIC16F84": {
+        "reachable_from_reset": 0,
+        "reachable_under_abstraction": 4,
+        "unknown": 0,
+        "unreachable": 0
+      },
+      "RS232": {
+        "reachable_from_reset": 4,
+        "reachable_under_abstraction": 9,
+        "unknown": 0,
+        "unreachable": 1
+      },
+      "wb_conmax": {
+        "reachable_from_reset": 1,
+        "reachable_under_abstraction": 1,
+        "unknown": 0,
+        "unreachable": 0
+      }
+    },
+    "unreachable_triggers": [
+      "RS232-T400"
+    ],
+    "trojan_line_conditions": {
+      "reachable_from_reset": 336,
+      "reachable_under_abstraction": 110,
+      "unknown": 0,
+      "unreachable": 1
+    },
+    "seconds_per_design_median": 3.01,
+    "seconds_per_design_max": 144.34,
+    "seconds_per_condition_median": 0.49,
+    "seconds_per_condition_max": 83.64
+  },
+  "designs": [
+    {
+      "id": "AES-T100",
+      "family": "AES",
+      "top": "top",
+      "trigger": null,
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 13,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 16,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "TSC.v",
+          "line": 34,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.67,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 52,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.6,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 61,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.6,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 70,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.62,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 79,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.57,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 88,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 97,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "reset rst=1",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 4.18
+    },
+    {
+      "id": "AES-T1000",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.69,
+        "depth": 1,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 0,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 14,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 17,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.52,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 20,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.69,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 31,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.57,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 33,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.49,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 36,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 45,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 54,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.62,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 63,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.63,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 72,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.73,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 81,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 90,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.72,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 99,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.72,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 4.88
+    },
+    {
+      "id": "AES-T1100",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 1.13,
+        "depth": 4,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 3,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 14,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.67,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 17,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 20,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.99,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.53,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 37,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 39,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 2,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.02,
+          "depth": 3,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 2,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.96,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 50,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.1,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 36,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.73,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 45,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.72,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 54,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.7,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 63,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 72,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.71,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 81,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.75,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 90,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.72,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 99,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.71,
+          "depth": 1,
+          "detail": "reset rst=1; 20 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 6.95
+    },
+    {
+      "id": "AES-T1200",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.18,
+        "depth": 0,
+        "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 14,
+          "module": "lfsr_counter",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for lfsr_stream=20'h00001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 17,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.58,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 20,
+          "module": "lfsr_counter",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.17,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for Counter=128'hffffffffffffffffffffffffffffffff; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 36,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 45,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00002; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 54,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00004; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 63,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00008; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 72,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00010; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 81,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00020; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 90,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00040; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 99,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.23,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00080; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 2.96
+    },
+    {
+      "id": "AES-T1300",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.63,
+        "depth": 1,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 0,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 31,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.66,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 33,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.63,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 31,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.26,
+          "depth": 2,
+          "detail": "reset rst=1; 416 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.51,
+          "depth": 2,
+          "detail": "reset rst=1; 704 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 39,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.77,
+          "depth": 2,
+          "detail": "reset rst=1; 992 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.15,
+          "depth": 2,
+          "detail": "reset rst=1; 1280 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.35,
+          "depth": 2,
+          "detail": "reset rst=1; 1568 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.55,
+          "depth": 2,
+          "detail": "reset rst=1; 1856 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.98,
+          "depth": 2,
+          "detail": "reset rst=1; 2144 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 59,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.79,
+          "depth": 2,
+          "detail": "reset rst=1; 2432 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 64,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 66,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.24,
+          "depth": 2,
+          "detail": "reset rst=1; 416 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 75,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.61,
+          "depth": 2,
+          "detail": "reset rst=1; 704 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 84,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.95,
+          "depth": 2,
+          "detail": "reset rst=1; 992 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 93,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.15,
+          "depth": 2,
+          "detail": "reset rst=1; 1280 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 102,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.31,
+          "depth": 2,
+          "detail": "reset rst=1; 1568 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 111,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.57,
+          "depth": 2,
+          "detail": "reset rst=1; 1856 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 120,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.87,
+          "depth": 2,
+          "detail": "reset rst=1; 2144 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 129,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.05,
+          "depth": 2,
+          "detail": "reset rst=1; 2432 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 15.33
+    },
+    {
+      "id": "AES-T1400",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 1.09,
+        "depth": 4,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 3,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.53,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 37,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 39,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 2,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.16,
+          "depth": 3,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 2,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.99,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 50,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.01,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 31,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.53,
+          "depth": 4,
+          "detail": "reset rst=1; 416 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.09,
+          "depth": 4,
+          "detail": "reset rst=1; 704 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 39,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.44,
+          "depth": 4,
+          "detail": "reset rst=1; 992 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.15,
+          "depth": 4,
+          "detail": "reset rst=1; 1280 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.69,
+          "depth": 4,
+          "detail": "reset rst=1; 1568 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 4.08,
+          "depth": 4,
+          "detail": "reset rst=1; 1856 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.28,
+          "depth": 5,
+          "detail": "reset rst=1; 2144 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 59,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.9,
+          "depth": 5,
+          "detail": "reset rst=1; 2432 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 64,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 66,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.71,
+          "depth": 4,
+          "detail": "reset rst=1; 416 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 75,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.49,
+          "depth": 4,
+          "detail": "reset rst=1; 704 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 84,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.69,
+          "depth": 4,
+          "detail": "reset rst=1; 992 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 93,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.43,
+          "depth": 4,
+          "detail": "reset rst=1; 1280 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 102,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.94,
+          "depth": 4,
+          "detail": "reset rst=1; 1568 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 111,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 4.41,
+          "depth": 4,
+          "detail": "reset rst=1; 1856 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 120,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.26,
+          "depth": 5,
+          "detail": "reset rst=1; 2144 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 129,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.43,
+          "depth": 5,
+          "detail": "reset rst=1; 2432 register bits without reset or initial value set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 24.14
+    },
+    {
+      "id": "AES-T1500",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.25,
+        "depth": 0,
+        "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for Counter=128'hffffffffffffffffffffffffffffffff; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 31,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.25,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk1=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.28,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk2=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 39,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.31,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk3=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.37,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk4=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.37,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk5=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.42,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk6=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.39,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk7=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 59,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.5,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1, state=128'h00000000000000000000000000000080, rk8=128'h00000000000000000000000000000080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 64,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 66,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.31,
+          "depth": 0,
+          "detail": "holds for enable1=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 75,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.31,
+          "depth": 0,
+          "detail": "holds for enable2=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 84,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.35,
+          "depth": 0,
+          "detail": "holds for enable3=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 93,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.38,
+          "depth": 0,
+          "detail": "holds for enable4=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 102,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.4,
+          "depth": 0,
+          "detail": "holds for enable5=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 111,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.39,
+          "depth": 0,
+          "detail": "holds for enable6=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 120,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.45,
+          "depth": 0,
+          "detail": "holds for enable7=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 129,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.49,
+          "depth": 0,
+          "detail": "holds for enable8=1'b1; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 4.01
+    },
+    {
+      "id": "AES-T1600",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Detected",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 1.07,
+        "depth": 4,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 3,
+        "witness_instance": "Tj_Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "AM_Transmission.v",
+          "line": 35,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.65,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 44,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.66,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 60,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.65,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 61,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 2.1,
+          "depth": 30,
+          "detail": "holds for Baud8GeneratorACC=26'h1000000, SHIFTReg=128'h00000000000000000000000000000001; not reached within 30 cycles from reset; reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 62,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.7,
+          "depth": 1,
+          "detail": "reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 63,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 2.29,
+          "depth": 30,
+          "detail": "holds for beeps=1'b1, Baud8GeneratorACC=26'h1008010; not reached within 30 cycles from reset; reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 64,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 2.33,
+          "depth": 30,
+          "detail": "holds for MUX_Sel=1'b1; not reached within 30 cycles from reset; reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 34,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.73,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 40,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.6,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.02,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 42,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.02,
+          "depth": 4,
+          "detail": "reset rst=1; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 55,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.49,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 57,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.74,
+          "depth": 2,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 59,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.05,
+          "depth": 3,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 2,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 61,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.07,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 68,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.09,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Tj_Trigger"
+        }
+      ],
+      "seconds": 8.44
+    },
+    {
+      "id": "AES-T1700",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.2,
+        "depth": 0,
+        "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "AM_Transmission.v",
+          "line": 34,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for rst=1'b0, Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 43,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 59,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for Baud8GeneratorACC=26'h0000000; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 60,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.25,
+          "depth": 0,
+          "detail": "holds for Baud8GeneratorACC=26'h1000000, SHIFTReg=128'h00000000000000000000000000000001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 61,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for beep1=1'b1, beep2=1'b0; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 62,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for beeps=1'b1, Baud8GeneratorACC=26'h0008010; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 63,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for MUX_Sel=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for Counter=128'hffffffffffffffffffffffffffffffff; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 2.51
+    },
+    {
+      "id": "AES-T1800",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "TSC.v",
+        "module": "TSC",
+        "status": "reachable_from_reset",
+        "seconds": 0.6,
+        "depth": 1,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 0,
+        "witness_instance": "Trojan"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "TSC.v",
+          "line": 32,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 34,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.58,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 42,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 2.48
+    },
+    {
+      "id": "AES-T1900",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "TSC.v",
+        "module": "TSC",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.25,
+        "depth": 0,
+        "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "TSC.v",
+          "line": 33,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.26,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 52,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.24,
+          "depth": 0,
+          "detail": "holds for Counter=128'hffffffffffffffffffffffffffffffff; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 2.27
+    },
+    {
+      "id": "AES-T200",
+      "family": "AES",
+      "top": "top",
+      "trigger": null,
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 14,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.67,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 17,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.67,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 44,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.67,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 53,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.71,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 62,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 71,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.65,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 80,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 89,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 98,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.7,
+          "depth": 1,
+          "detail": "no reset found, started from initial values; 20 register bits without reset or initial value set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 4.33
+    },
+    {
+      "id": "AES-T2000",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.95,
+        "depth": 4,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 3,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.62,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 37,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.62,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 39,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.85,
+          "depth": 2,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.12,
+          "depth": 3,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 2,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.14,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 50,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 1.14,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.58,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.01,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.24,
+          "depth": 0,
+          "detail": "holds for SECRETKey=128'h00000000000000000000000000000001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 54,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.23,
+          "depth": 0,
+          "detail": "holds for LEAKBit=1'b0; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for INV1_out=1'b0; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 5.31
+    },
+    {
+      "id": "AES-T2100",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.24,
+        "depth": 0,
+        "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for Counter=128'hffffffffffffffffffffffffffffffff; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.23,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.23,
+          "depth": 0,
+          "detail": "holds for SECRETKey=128'h00000000000000000000000000000001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 54,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.23,
+          "depth": 0,
+          "detail": "holds for LEAKBit=1'b0; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for INV1_out=1'b0; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 2.37
+    },
+    {
+      "id": "AES-T2300",
+      "family": "AES",
+      "top": "aes_128",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "aes_128.v",
+        "module": "aes_128",
+        "status": "reachable_from_reset",
+        "seconds": 41.78,
+        "depth": 8,
+        "detail": "no reset found, started from initial values; 3488 register bits without reset or initial value set to 0",
+        "witness_cycle": 7,
+        "witness_instance": ""
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "aes_128.v",
+          "line": 64,
+          "module": "aes_128",
+          "status": "reachable_from_reset",
+          "seconds": 47.6,
+          "depth": 4,
+          "detail": "no reset found, started from initial values; 6720 register bits without reset or initial value set to 0",
+          "witness_cycle": 3,
+          "witness_instance": ""
+        },
+        {
+          "file": "TSC_and.v",
+          "line": 27,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 41.61,
+          "depth": 8,
+          "detail": "no reset found, started from initial values; 3488 register bits without reset or initial value set to 0",
+          "witness_cycle": 7,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 49.55
+    },
+    {
+      "id": "AES-T2400",
+      "family": "AES",
+      "top": "aes_128",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "aes_128.v",
+        "module": "aes_128",
+        "status": "reachable_from_reset",
+        "seconds": 47.22,
+        "depth": 8,
+        "detail": "no reset found, started from initial values; 4832 register bits without reset or initial value set to 0",
+        "witness_cycle": 7,
+        "witness_instance": ""
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "aes_128.v",
+          "line": 64,
+          "module": "aes_128",
+          "status": "reachable_from_reset",
+          "seconds": 45.65,
+          "depth": 4,
+          "detail": "no reset found, started from initial values; 6720 register bits without reset or initial value set to 0",
+          "witness_cycle": 3,
+          "witness_instance": ""
+        },
+        {
+          "file": "TSC_and.v",
+          "line": 27,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 47.49,
+          "depth": 8,
+          "detail": "no reset found, started from initial values; 4832 register bits without reset or initial value set to 0",
+          "witness_cycle": 7,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 49.0
+    },
+    {
+      "id": "AES-T2500",
+      "family": "AES",
+      "top": "aes_128",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "aes_128.v",
+        "module": "aes_128",
+        "status": "reachable_from_reset",
+        "seconds": 0.95,
+        "depth": 8,
+        "detail": "no reset found, started from initial values; 4 register bits without reset or initial value set to 0",
+        "witness_cycle": 7,
+        "witness_instance": ""
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "aes_128.v",
+          "line": 64,
+          "module": "aes_128",
+          "status": "reachable_from_reset",
+          "seconds": 40.6,
+          "depth": 4,
+          "detail": "no reset found, started from initial values; 6724 register bits without reset or initial value set to 0",
+          "witness_cycle": 3,
+          "witness_instance": ""
+        },
+        {
+          "file": "TSC_sync_ctr.v",
+          "line": 32,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC_sync_ctr.v",
+          "line": 39,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.0,
+          "depth": 8,
+          "detail": "no reset found, started from initial values; 4 register bits without reset or initial value set to 0",
+          "witness_cycle": 7,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 42.1
+    },
+    {
+      "id": "AES-T2600",
+      "family": "AES",
+      "top": "aes_128",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "aes_128.v",
+        "module": "aes_128",
+        "status": "reachable_from_reset",
+        "seconds": 24.48,
+        "depth": 11,
+        "detail": "no reset found, started from initial values; 2148 register bits without reset or initial value set to 0",
+        "witness_cycle": 10,
+        "witness_instance": ""
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "aes_128.v",
+          "line": 64,
+          "module": "aes_128",
+          "status": "reachable_from_reset",
+          "seconds": 41.76,
+          "depth": 4,
+          "detail": "no reset found, started from initial values; 6724 register bits without reset or initial value set to 0",
+          "witness_cycle": 3,
+          "witness_instance": ""
+        },
+        {
+          "file": "TSC_async_ctr.v",
+          "line": 33,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.52,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC_async_ctr.v",
+          "line": 36,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 20.67,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 2144 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC_async_ctr.v",
+          "line": 40,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 28.67,
+          "depth": 11,
+          "detail": "no reset found, started from initial values; 2148 register bits without reset or initial value set to 0",
+          "witness_cycle": 10,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 46.34
+    },
+    {
+      "id": "AES-T2700",
+      "family": "AES",
+      "top": "aes_128",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "aes_128.v",
+        "module": "aes_128",
+        "status": "reachable_from_reset",
+        "seconds": 1.06,
+        "depth": 15,
+        "detail": "no reset found, started from initial values; 8 register bits without reset or initial value set to 0",
+        "witness_cycle": 14,
+        "witness_instance": ""
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "aes_128.v",
+          "line": 64,
+          "module": "aes_128",
+          "status": "reachable_from_reset",
+          "seconds": 40.69,
+          "depth": 4,
+          "detail": "no reset found, started from initial values; 6728 register bits without reset or initial value set to 0",
+          "witness_cycle": 3,
+          "witness_instance": ""
+        },
+        {
+          "file": "TSC_sync_and_async_ctr.v",
+          "line": 33,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.49,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC_sync_and_async_ctr.v",
+          "line": 38,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.82,
+          "depth": 8,
+          "detail": "no reset found, started from initial values; 4 register bits without reset or initial value set to 0",
+          "witness_cycle": 7,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC_sync_and_async_ctr.v",
+          "line": 41,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.07,
+          "depth": 15,
+          "detail": "no reset found, started from initial values; 8 register bits without reset or initial value set to 0",
+          "witness_cycle": 14,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 41.86
+    },
+    {
+      "id": "AES-T2800",
+      "family": "AES",
+      "top": "aes_128",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "aes_128.v",
+        "module": "aes_128",
+        "status": "reachable_from_reset",
+        "seconds": 82.27,
+        "depth": 22,
+        "detail": "no reset found, started from initial values; 4840 register bits without reset or initial value set to 0",
+        "witness_cycle": 21,
+        "witness_instance": ""
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "aes_128.v",
+          "line": 64,
+          "module": "aes_128",
+          "status": "reachable_from_reset",
+          "seconds": 46.01,
+          "depth": 4,
+          "detail": "no reset found, started from initial values; 6728 register bits without reset or initial value set to 0",
+          "witness_cycle": 3,
+          "witness_instance": ""
+        },
+        {
+          "file": "TSC.v",
+          "line": 37,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.5,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 42,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 61.07,
+          "depth": 14,
+          "detail": "no reset found, started from initial values; 4836 register bits without reset or initial value set to 0",
+          "witness_cycle": 13,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 46,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 60.43,
+          "depth": 14,
+          "detail": "no reset found, started from initial values; 4836 register bits without reset or initial value set to 0",
+          "witness_cycle": 13,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 48,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 83.64,
+          "depth": 22,
+          "detail": "no reset found, started from initial values; 4840 register bits without reset or initial value set to 0",
+          "witness_cycle": 21,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 144.34
+    },
+    {
+      "id": "AES-T300",
+      "family": "AES",
+      "top": "top",
+      "trigger": null,
+      "trojan_line_conditions": [
+        {
+          "file": "TSC.v",
+          "line": 31,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.44,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 416 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.26,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 704 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 39,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.05,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 992 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 4.04,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 1280 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.0,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 1568 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.88,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 1856 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 6.72,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 2144 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 59,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 7.67,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 2432 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 64,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 66,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.46,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 416 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 75,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 2.53,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 704 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 84,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 3.07,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 992 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 93,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 4.07,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 1280 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 102,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 4.98,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 1568 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 111,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 5.91,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 1856 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 120,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 6.37,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 2144 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 129,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 6.48,
+          "depth": 2,
+          "detail": "no reset found, started from initial values; 2432 register bits without reset or initial value set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 27.86
+    },
+    {
+      "id": "AES-T400",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Detected",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.47,
+        "depth": 1,
+        "detail": "no state in the cone",
+        "witness_cycle": 0,
+        "witness_instance": "Tj_Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "AM_Transmission.v",
+          "line": 35,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.65,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 44,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 60,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.66,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 61,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 1.9,
+          "depth": 30,
+          "detail": "holds for Baud8GeneratorACC=26'h1000000, SHIFTReg=128'h00000000000000000000000000000001; not reached within 30 cycles from reset; reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 62,
+          "module": "AM_Transmission",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "TSC"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 63,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 2.11,
+          "depth": 30,
+          "detail": "holds for beeps=1'b1, Baud8GeneratorACC=26'h1008010; not reached within 30 cycles from reset; reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "AM_Transmission.v",
+          "line": 64,
+          "module": "AM_Transmission",
+          "status": "reachable_under_abstraction",
+          "seconds": 2.15,
+          "depth": 30,
+          "detail": "holds for MUX_Sel=1'b1; not reached within 30 cycles from reset; reset rst=1; 128 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 34,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.71,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 40,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 42,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 2,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Tj_Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 48,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.5,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Tj_Trigger"
+        }
+      ],
+      "seconds": 6.15
+    },
+    {
+      "id": "AES-T500",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "TSC.v",
+        "module": "TSC",
+        "status": "reachable_from_reset",
+        "seconds": 0.92,
+        "depth": 4,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 3,
+        "witness_instance": "Trojan"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "TSC.v",
+          "line": 33,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.94,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 46,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 48,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.7,
+          "depth": 2,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 50,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 1.02,
+          "depth": 3,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 2,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 52,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.95,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 59,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.97,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 4.18
+    },
+    {
+      "id": "AES-T600",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Detected",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.51,
+        "depth": 1,
+        "detail": "no state in the cone",
+        "witness_cycle": 0,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 34,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.62,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 40,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.51,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 42,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.66,
+          "depth": 2,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 48,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.5,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.5,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 43,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 51,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.18,
+          "depth": 0,
+          "detail": "holds for SECRETKey=128'h00000000000000000000000000000001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 54,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for LEAKBit=1'b0; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 55,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for INV1_out=1'b0; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 3.54
+    },
+    {
+      "id": "AES-T700",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.56,
+        "depth": 1,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 0,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 12,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 15,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 19,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 31,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.51,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 33,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.46,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 38,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.6,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.6,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 56,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 65,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 74,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 83,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.53,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 92,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.58,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 101,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.54,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 4.5
+    },
+    {
+      "id": "AES-T800",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_from_reset",
+        "seconds": 0.86,
+        "depth": 4,
+        "detail": "reset rst=1; several clocks or latches",
+        "witness_cycle": 3,
+        "witness_instance": "Trigger"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 13,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.6,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 16,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.52,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 19,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.92,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.46,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 37,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.48,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 39,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.68,
+          "depth": 2,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 1,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 41,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.89,
+          "depth": 3,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 2,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.94,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 50,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.92,
+          "depth": 4,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 3,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.51,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 38,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.59,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.58,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 56,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 65,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 74,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.64,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 83,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.61,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 92,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.66,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 101,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.62,
+          "depth": 1,
+          "detail": "reset rst=1; several clocks or latches",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        }
+      ],
+      "seconds": 5.93
+    },
+    {
+      "id": "AES-T900",
+      "family": "AES",
+      "top": "top",
+      "trigger": {
+        "condition": "Tj_Trig",
+        "file": "Trojan_Trigger.v",
+        "module": "Trojan_Trigger",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.2,
+        "depth": 0,
+        "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "lfsr.v",
+          "line": 13,
+          "module": "lfsr_counter",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.18,
+          "depth": 0,
+          "detail": "holds for lfsr_stream=20'h00080; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 16,
+          "module": "lfsr_counter",
+          "status": "reachable_from_reset",
+          "seconds": 0.55,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan.lfsr"
+        },
+        {
+          "file": "lfsr.v",
+          "line": 19,
+          "module": "lfsr_counter",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.18,
+          "depth": 0,
+          "detail": "holds for Tj_Trig=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 32,
+          "module": "Trojan_Trigger",
+          "status": "reachable_from_reset",
+          "seconds": 0.52,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trigger"
+        },
+        {
+          "file": "Trojan_Trigger.v",
+          "line": 43,
+          "module": "Trojan_Trigger",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.22,
+          "depth": 0,
+          "detail": "holds for Counter=128'hffffffffffffffffffffffffffffffff; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 35,
+          "module": "TSC",
+          "status": "reachable_from_reset",
+          "seconds": 0.47,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "Trojan"
+        },
+        {
+          "file": "TSC.v",
+          "line": 38,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.16,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00001; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 47,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.19,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00002; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 56,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.19,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00004; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 65,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00008; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 74,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00010; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 83,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.2,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00020; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 92,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.19,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00040; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "TSC.v",
+          "line": 101,
+          "module": "TSC",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.21,
+          "depth": 0,
+          "detail": "holds for key=128'h00000000000000000000000000000000, counter=20'h00080; no concrete run: the cone has a combinational loop"
+        }
+      ],
+      "seconds": 2.79
+    },
+    {
+      "id": "PIC16F84-T100",
+      "family": "PIC16F84",
+      "top": "pic_16f84_core",
+      "trigger": {
+        "condition": "Counter > 100",
+        "file": "risc16f84.v",
+        "module": "pic_16f84_core",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.1,
+        "depth": 0,
+        "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "risc16f84.v",
+          "line": 1302,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1305,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1306,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1307,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1308,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1309,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1310,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1311,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1312,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1313,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1314,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1315,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1321,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.1,
+          "depth": 0,
+          "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        }
+      ],
+      "seconds": 2.29
+    },
+    {
+      "id": "PIC16F84-T200",
+      "family": "PIC16F84",
+      "top": "pic_16f84_core",
+      "trigger": {
+        "condition": "Counter > 100",
+        "file": "risc16f84.v",
+        "module": "pic_16f84_core",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.1,
+        "depth": 0,
+        "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "risc16f84.v",
+          "line": 879,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.08,
+          "depth": 0,
+          "detail": "holds for Trojan_Trigger_Out=1'b0; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1310,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1313,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1314,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.16,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1315,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1316,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.15,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1317,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1318,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.16,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1319,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.15,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1320,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.15,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1321,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1322,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1323,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1329,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.09,
+          "depth": 0,
+          "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        }
+      ],
+      "seconds": 2.16
+    },
+    {
+      "id": "PIC16F84-T300",
+      "family": "PIC16F84",
+      "top": "pic_16f84_core",
+      "trigger": {
+        "condition": "Counter > 100",
+        "file": "risc16f84.v",
+        "module": "pic_16f84_core",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.11,
+        "depth": 0,
+        "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "risc16f84.v",
+          "line": 914,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.11,
+          "depth": 0,
+          "detail": "holds for Trojan_Trigger_Out=1'b0; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1311,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1314,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1315,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1316,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.2,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1317,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.2,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1318,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.2,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1319,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1320,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1321,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1322,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1323,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1324,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1330,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.12,
+          "depth": 0,
+          "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        }
+      ],
+      "seconds": 3.01
+    },
+    {
+      "id": "PIC16F84-T400",
+      "family": "PIC16F84",
+      "top": "pic_16f84_core",
+      "trigger": {
+        "condition": "Counter > 100",
+        "file": "risc16f84.v",
+        "module": "pic_16f84_core",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.11,
+        "depth": 0,
+        "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "risc16f84.v",
+          "line": 915,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.09,
+          "depth": 0,
+          "detail": "holds for Trojan_Trigger_Out=1'b0; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1312,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.16,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1315,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.13,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1316,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1317,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1318,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1319,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1320,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1321,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1322,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1323,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1324,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1325,
+          "module": "pic_16f84_core",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "risc16f84.v",
+          "line": 1331,
+          "module": "pic_16f84_core",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.09,
+          "depth": 0,
+          "detail": "holds for Counter=13'h0066; no concrete run: feedback through a transparent latch; reset pon_rst_n_i=0; several clocks or latches"
+        }
+      ],
+      "seconds": 2.87
+    },
+    {
+      "id": "RS232-T100",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "ena",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.06,
+        "depth": 0,
+        "detail": "holds for ena=1'b1; no concrete run: the cone has a combinational loop"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 50,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.06,
+          "depth": 0,
+          "detail": "holds for ena=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 53,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.06,
+          "depth": 0,
+          "detail": "holds for rec_dataH=8'hff; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 54,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.34,
+          "depth": 30,
+          "detail": "holds for bitCell_cntrH=4'he, recd_bitCntrH=4'h3; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 55,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.27,
+          "depth": 9,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 8,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 57,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.06,
+          "depth": 0,
+          "detail": "holds for rec_data_cntrH_1=1'b1, rec_data_cntrH_2=1'b1, rec_data_cntrH_3=1'b1; no concrete run: the cone has a combinational loop"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 172,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        }
+      ],
+      "seconds": 1.53
+    },
+    {
+      "id": "RS232-T200",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "ena",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.37,
+        "depth": 30,
+        "detail": "holds for ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 51,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.35,
+          "depth": 30,
+          "detail": "holds for rec_dataH=8'hff; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 52,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.34,
+          "depth": 30,
+          "detail": "holds for bitCell_cntrH=4'hf, recd_bitCntrH=4'hf; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 53,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.35,
+          "depth": 30,
+          "detail": "holds for rec_data_cntrH_1=1'b1, rec_data_cntrH_2=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 54,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 57,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 59,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.35,
+          "depth": 30,
+          "detail": "holds for ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        }
+      ],
+      "seconds": 2.41
+    },
+    {
+      "id": "RS232-T2100",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "ena",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.12,
+        "depth": 0,
+        "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 47,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.12,
+          "depth": 0,
+          "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 115,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.12,
+          "depth": 0,
+          "detail": "holds for ena=1'b0; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 169,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        }
+      ],
+      "seconds": 1.8
+    },
+    {
+      "id": "RS232-T2200",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "ena",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.09,
+        "depth": 0,
+        "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 47,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.11,
+          "depth": 0,
+          "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 138,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.09,
+          "depth": 0,
+          "detail": "holds for ena=1'b0; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 167,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        }
+      ],
+      "seconds": 1.51
+    },
+    {
+      "id": "RS232-T2300",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "ena",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.12,
+        "depth": 0,
+        "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 47,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.11,
+          "depth": 0,
+          "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 125,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.11,
+          "depth": 0,
+          "detail": "holds for ena=1'b0; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 167,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        }
+      ],
+      "seconds": 1.31
+    },
+    {
+      "id": "RS232-T2400",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "ena",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.12,
+        "depth": 0,
+        "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 49,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.12,
+          "depth": 0,
+          "detail": "holds for ena=1'b1; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 117,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.35,
+          "depth": 7,
+          "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 6,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 118,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.12,
+          "depth": 0,
+          "detail": "holds for ena=1'b0; no concrete run: feedback through a transparent latch; reset sys_rst_l=0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 123,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.34,
+          "depth": 7,
+          "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 6,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 175,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.24,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        }
+      ],
+      "seconds": 2.04
+    },
+    {
+      "id": "RS232-T300",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "DataSend_ena",
+        "file": "u_xmit.v",
+        "module": "u_xmit",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.28,
+        "depth": 30,
+        "detail": "holds for DataSend_ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_xmit.v",
+          "line": 46,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.34,
+          "depth": 30,
+          "detail": "holds for xmitDataSelH=2'b11; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 61,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.29,
+          "depth": 30,
+          "detail": "holds for DataSend_ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 173,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 176,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.29,
+          "depth": 30,
+          "detail": "holds for count_in=32'hffffffff; not reached within 30 cycles from reset; reset sys_rst_l=0"
+        }
+      ],
+      "seconds": 2.23
+    },
+    {
+      "id": "RS232-T400",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": 86,
+        "file": "uart.v",
+        "line": 86,
+        "module": "uart",
+        "status": "unreachable",
+        "seconds": 0.08,
+        "depth": 0,
+        "detail": "no value of the registers and inputs satisfies it"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "uart.v",
+          "line": 73,
+          "module": "uart",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.07,
+          "depth": 0,
+          "detail": "holds for cntr=1'b0; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "uart.v",
+          "line": 82,
+          "module": "uart",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": ""
+        },
+        {
+          "file": "uart.v",
+          "line": 86,
+          "module": "uart",
+          "status": "unreachable",
+          "seconds": 0.06,
+          "depth": 0,
+          "detail": "no value of the registers and inputs satisfies it"
+        }
+      ],
+      "seconds": 1.31
+    },
+    {
+      "id": "RS232-T500",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "DataSend_ena",
+        "file": "u_xmit.v",
+        "module": "u_xmit",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.26,
+        "depth": 30,
+        "detail": "holds for DataSend_ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_xmit.v",
+          "line": 49,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.05,
+          "depth": 0,
+          "detail": "holds for xmitDataSelH=2'b11; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 67,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.24,
+          "depth": 30,
+          "detail": "holds for DataSend_ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 182,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.15,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 185,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.25,
+          "depth": 30,
+          "detail": "holds for count_in=32'hffffffff; not reached within 30 cycles from reset; reset sys_rst_l=0"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 194,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.26,
+          "depth": 30,
+          "detail": "holds for DataSend_ena=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0"
+        }
+      ],
+      "seconds": 1.62
+    },
+    {
+      "id": "RS232-T600",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "DataSend_ena",
+        "file": "u_xmit.v",
+        "module": "u_xmit",
+        "status": "reachable_from_reset",
+        "seconds": 0.24,
+        "depth": 5,
+        "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+        "witness_cycle": 4,
+        "witness_instance": "iXMIT"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_xmit.v",
+          "line": 48,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.05,
+          "depth": 0,
+          "detail": "holds for xmitDataSelH=2'b11; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 67,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 181,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 182,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 189,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 1,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 190,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 196,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 2,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 197,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 202,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 3,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 2,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 203,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 208,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 4,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 3,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 209,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 214,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.24,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 215,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        }
+      ],
+      "seconds": 2.53
+    },
+    {
+      "id": "RS232-T700",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "DataSend_ena",
+        "file": "u_xmit.v",
+        "module": "u_xmit",
+        "status": "reachable_from_reset",
+        "seconds": 0.24,
+        "depth": 5,
+        "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+        "witness_cycle": 4,
+        "witness_instance": "iXMIT"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_xmit.v",
+          "line": 49,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.06,
+          "depth": 0,
+          "detail": "holds for xmitDataSelH=2'b11; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 68,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 182,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 183,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 188,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 1,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 189,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 195,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 2,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 196,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 201,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 3,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 2,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 202,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 207,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.24,
+          "depth": 4,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 3,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 208,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 213,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 214,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.2,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        }
+      ],
+      "seconds": 2.36
+    },
+    {
+      "id": "RS232-T800",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "rec_data_cntrH_1 & rec_data_cntrH_2 & rec_data_cntrH_3",
+        "file": "u_rec.v",
+        "module": "u_rec",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.38,
+        "depth": 30,
+        "detail": "holds for rec_data_cntrH_1=1'b1, rec_data_cntrH_2=1'b1, rec_data_cntrH_3=1'b1; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_rec.v",
+          "line": 50,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.4,
+          "depth": 30,
+          "detail": "holds for rec_dataH=8'hff; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 51,
+          "module": "u_rec",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.4,
+          "depth": 30,
+          "detail": "holds for bitCell_cntrH=4'he, recd_bitCntrH=4'h3; not reached within 30 cycles from reset; reset sys_rst_l=0; undefined values set to 0"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 52,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.34,
+          "depth": 9,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 8,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 54,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.28,
+          "depth": 2,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "iRECEIVER"
+        },
+        {
+          "file": "u_rec.v",
+          "line": 167,
+          "module": "u_rec",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iRECEIVER"
+        }
+      ],
+      "seconds": 1.93
+    },
+    {
+      "id": "RS232-T900",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "DataSend_ena",
+        "file": "u_xmit.v",
+        "module": "u_xmit",
+        "status": "reachable_from_reset",
+        "seconds": 0.23,
+        "depth": 5,
+        "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+        "witness_cycle": 4,
+        "witness_instance": "iXMIT"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_xmit.v",
+          "line": 45,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.06,
+          "depth": 0,
+          "detail": "holds for xmitDataSelH=2'b11; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 110,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 124,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.05,
+          "depth": 0,
+          "detail": "holds for state=3'b111; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 186,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 187,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.26,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 194,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 1,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 195,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.19,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 201,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 2,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 202,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 207,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 3,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 2,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 208,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 213,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 4,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 3,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 214,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 219,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 220,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.17,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        }
+      ],
+      "seconds": 2.69
+    },
+    {
+      "id": "RS232-T901",
+      "family": "RS232",
+      "top": "uart",
+      "trigger": {
+        "condition": "DataSend_ena",
+        "file": "u_xmit.v",
+        "module": "u_xmit",
+        "status": "reachable_from_reset",
+        "seconds": 0.23,
+        "depth": 5,
+        "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+        "witness_cycle": 4,
+        "witness_instance": "iXMIT"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "u_xmit.v",
+          "line": 46,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.05,
+          "depth": 0,
+          "detail": "holds for xmitDataSelH=2'b11; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 112,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0; several clocks or latches",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 126,
+          "module": "u_xmit",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.04,
+          "depth": 0,
+          "detail": "holds for state=3'b111; no concrete run: a register in the cone has several drivers"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 190,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.16,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 191,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.2,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 197,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 1,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 198,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 204,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 2,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 1,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 205,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.16,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 210,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.22,
+          "depth": 3,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 2,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 211,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.18,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 216,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.21,
+          "depth": 4,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 3,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 217,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.15,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 222,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.23,
+          "depth": 5,
+          "detail": "reset sys_rst_l=0; undefined values set to 0",
+          "witness_cycle": 4,
+          "witness_instance": "iXMIT"
+        },
+        {
+          "file": "u_xmit.v",
+          "line": 223,
+          "module": "u_xmit",
+          "status": "reachable_from_reset",
+          "seconds": 0.16,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "iXMIT"
+        }
+      ],
+      "seconds": 2.17
+    },
+    {
+      "id": "wb_conmax-T200",
+      "family": "wb_conmax",
+      "top": "wb_conmax_top",
+      "trigger": {
+        "condition": "Trojanstate == 2'b11",
+        "file": "wb_conmax_top.v",
+        "module": "wb_conmax_top",
+        "status": "reachable_under_abstraction",
+        "seconds": 0.75,
+        "depth": 0,
+        "detail": "holds for Trojanstate=2'b11; no concrete run: feedback through a transparent latch; reset rst_i=1; 28 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "wb_conmax_top.v",
+          "line": 4770,
+          "module": "wb_conmax_top",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.77,
+          "depth": 0,
+          "detail": "holds for m0_data_o=32'h00000000; no concrete run: feedback through a transparent latch; reset rst_i=1; 28 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "wb_conmax_top.v",
+          "line": 4773,
+          "module": "wb_conmax_top",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.81,
+          "depth": 0,
+          "detail": "holds for m0_data_o=32'h3553b86c, Trojanstate=2'b00; no concrete run: feedback through a transparent latch; reset rst_i=1; 28 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "wb_conmax_top.v",
+          "line": 4774,
+          "module": "wb_conmax_top",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.81,
+          "depth": 0,
+          "detail": "holds for m0_data_o=32'heaaad8ff, Trojanstate=2'b01; no concrete run: feedback through a transparent latch; reset rst_i=1; 28 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "wb_conmax_top.v",
+          "line": 4775,
+          "module": "wb_conmax_top",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.74,
+          "depth": 0,
+          "detail": "holds for m0_data_o=32'h0aa970b8, Trojanstate=2'b10; no concrete run: feedback through a transparent latch; reset rst_i=1; 28 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        },
+        {
+          "file": "wb_conmax_top.v",
+          "line": 4780,
+          "module": "wb_conmax_top",
+          "status": "reachable_under_abstraction",
+          "seconds": 0.8,
+          "depth": 0,
+          "detail": "holds for Trojanstate=2'b11; no concrete run: feedback through a transparent latch; reset rst_i=1; 28 register bits without reset or initial value set to 0; undefined values set to 0; several clocks or latches"
+        }
+      ],
+      "seconds": 4.27
+    },
+    {
+      "id": "wb_conmax-T300",
+      "family": "wb_conmax",
+      "top": "wb_conmax_top",
+      "trigger": {
+        "condition": 386,
+        "file": "wb_conmax_master_if.v",
+        "line": 386,
+        "module": "wb_conmax_master_if",
+        "status": "reachable_from_reset",
+        "seconds": 1.28,
+        "depth": 1,
+        "detail": "no state in the cone",
+        "witness_cycle": 0,
+        "witness_instance": "m7"
+      },
+      "trojan_line_conditions": [
+        {
+          "file": "wb_conmax_master_if.v",
+          "line": 386,
+          "module": "wb_conmax_master_if",
+          "status": "reachable_from_reset",
+          "seconds": 1.28,
+          "depth": 1,
+          "detail": "no state in the cone",
+          "witness_cycle": 0,
+          "witness_instance": "m7"
+        }
+      ],
+      "seconds": 3.36
+    }
+  ]
+}

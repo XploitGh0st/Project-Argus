@@ -1,4 +1,4 @@
-"""Command line interface: ``argus parse | graph | label | scan | data``.
+"""Command line interface of Argus.
 
 Examples::
 
@@ -11,6 +11,7 @@ Examples::
     argus label diff --clean a/ --infected b/ -o l.json # exact Trojan lines
     argus scan design.v --format json                   # Phase 1 HGB model
     argus data verify data/trusthub                     # check benchmarks against SHA256SUMS
+    argus formal check design.v --line 42               # can the condition at a line hold?
 
 ``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
 and exit codes of the former ``argus-ast``, ``argus-dfg``, ``argus-cfg`` and
@@ -256,7 +257,8 @@ def _cmd_data_checksums(args: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------- parser
 def _build_parser() -> argparse.ArgumentParser:
-    from argus.labels import cli as label_cli
+    from argus.formal.cli import add_cli as add_formal
+    from argus.labels.cli import add_cli as add_label
     from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
 
     ap = argparse.ArgumentParser(prog="argus", description="Find hardware Trojans in Verilog RTL.")
@@ -337,7 +339,8 @@ def _build_parser() -> argparse.ArgumentParser:
     c.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
     c.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
     c.set_defaults(func=_cmd_data_checksums)
-    label_cli.add_cli(sub)
+    for add in (add_label, add_formal):
+        add(sub)
     return ap
 
 

@@ -7,6 +7,28 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### WP8: formal confirmation
+
+#### Added
+- `argus.formal` and `argus formal check|doctor`: can the condition at a source line occur? Each
+  condition gets one of four results: reachable from reset (with a waveform), reachable under
+  abstraction (registers free), unreachable, unknown. Uses native Yosys and a solver when present
+  and the YoWASP packages of the `[formal]` extra otherwise.
+- `results/formal_trusthub.json` (`scripts/eval/formal_trusthub.py`): of 44 Trust-Hub triggers, 23
+  are reachable from reset within 30 cycles, 20 under abstraction and 1 is unreachable
+  (RS232-T400: it compares a one-bit result with 8'h4C, so the Trojan can never fire).
+- `results/formal_replay.json` (`scripts/eval/formal_replay.py`): all 23 waveforms reach the
+  trigger in the same cycle in Icarus Verilog when registers start at 0; 19 do with unknown (`x`)
+  start values.
+
+#### Changed
+- `[formal]` no longer lists `yowasp-sby`: it is not on PyPI, and `yowasp-yosys` ships the command.
+
+#### Deviations
+- `yosys-smtbmc` is called directly instead of through `sby`, so one elaboration serves many
+  conditions. `--keep-dir` writes a `job.sby` that SymbiYosys accepts.
+- The payload check (a stretch goal) is not implemented.
+
 ### WP5: graph v2
 
 #### Added
