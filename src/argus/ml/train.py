@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import random
 import time
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -228,10 +228,14 @@ class FusionModel:
         return self
 
     def _schedule(self, batches: Sequence[Batch], rng: np.random.Generator) -> list[list[int]]:
-        """Random groups of designs, bounded in number and in total nodes."""
+        """Random groups of designs."""
+        return self._groups(rng.permutation(len(batches)), batches)
+
+    def _groups(self, order: Iterable[int], batches: Sequence[Batch]) -> list[list[int]]:
+        """Consecutive groups of designs, bounded in number and in total nodes."""
         groups: list[list[int]] = [[]]
         nodes = 0
-        for i in rng.permutation(len(batches)):
+        for i in order:
             size = len(batches[i].y)
             full = len(groups[-1]) >= self.config.batch_designs
             if groups[-1] and (full or nodes + size > self.config.max_batch_nodes):
@@ -257,12 +261,16 @@ class FusionModel:
     def _validate(self, val: Sequence[Prepared], batches: Sequence[Batch]) -> float:
         """Mean of line PR-AUC (macro over designs) and design AUROC."""
         results = []
-        for p, batch in zip(val, batches, strict=True):
-            scores = self._lines(batch)[batch.ranked].cpu().numpy()
-            results.append(
-                DesignResult(p.sample.id, p.sample.base, p.sample.is_trojan, scores,
-                             p.y_line[p.ranked])
-            )  # fmt: skip
+        for group in self._groups(range(len(batches)), batches):
+            scores = self._lines(merge([batches[i] for i in group])).cpu().numpy()
+            start = 0
+            for p in (val[i] for i in group):
+                own = scores[start : start + len(p.lines)]
+                start += len(p.lines)
+                results.append(
+                    DesignResult(p.sample.id, p.sample.base, p.sample.is_trojan,
+                                 own[p.ranked], p.y_line[p.ranked])
+                )  # fmt: skip
         metrics = summarize(results, self.config.top_k)
         parts = [metrics.get("line_pr_auc", np.nan), metrics["design_auroc"]]
         finite = [x for x in parts if np.isfinite(x)]

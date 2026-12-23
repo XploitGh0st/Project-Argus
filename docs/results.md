@@ -14,6 +14,8 @@ rules were [registered before training](preregistration_v2.md).
   Trust-Hub has only four hosts, so its intervals are wide.
 - **Shuffled** models are trained on wrong labels on purpose. They must do no better than a random ranking;
   if they do, something leaks.
+- **Upper limit: the true Trojan lines first** is not a model. Where Trojans fill more than 5% of a design, no
+  ranking can reach a Top-5% recall of 1.
 - **Constant rule** learns nothing: it marks lines that compare a signal with a wide constant. A model that
   does not beat it has not learned much.
 

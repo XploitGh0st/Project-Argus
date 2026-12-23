@@ -57,6 +57,7 @@ class ModelSpec:
 DESCRIPTIONS: dict[str, ModelSpec] = {
     "random": ModelSpec("Random ranking (chance level)"),
     "rarity": ModelSpec("FANCI-style rarity ranking"),
+    "best-possible": ModelSpec("Upper limit: the true Trojan lines first"),
     "const-compare": ModelSpec("Hand-written rule: comparison with a wide constant"),
     "llm-prompt": ModelSpec("Prompted open LLM (zero-shot)"),
     "hgb-62": ModelSpec("HGB, 62 Phase 1 features (Phase 1 M1, exact labels)"),
@@ -158,6 +159,7 @@ def make_model(
     simple: dict[str, Any] = {
         "random": baselines.RandomRanking,
         "rarity": baselines.RarityRanking,
+        "best-possible": baselines.BestPossible,
         "const-compare": baselines.ConstantCompare,
         "hgb-62": lambda: baselines.NodeBoosting("legacy"),
         "hgb-v2": lambda: baselines.NodeBoosting("v2"),

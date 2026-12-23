@@ -81,6 +81,11 @@ N_FOLDS = {"S1": 1, "S2": 4, "S3": 2, "S4": 1}
 SEEDS = (0, 1, 2, 3, 4)
 
 
+def _competes(model: str) -> bool:
+    """Whether a row is a detector, not a reference for the lower or upper limit."""
+    return model not in ("random", "best-possible") and "shuffled" not in model
+
+
 @dataclass(frozen=True)
 class Cell:
     """One metric of one model on one test set."""
@@ -209,11 +214,7 @@ def _metric_rows(
     best: dict[str, float] = {}
     for column in columns:
         # Controls and the chance level are not competitors.
-        values = [
-            c[column].mean
-            for m, c in cells.items()
-            if column in c and m != "random" and "shuffled" not in m
-        ]
+        values = [c[column].mean for m, c in cells.items() if column in c and _competes(m)]
         if values:
             best[column] = max(values) if METRICS[column][1] else min(values)
     rows = []
@@ -225,7 +226,7 @@ def _metric_rows(
                 row.append("–" if cells[model] else "not measured yet")
                 continue
             text = cell.text()
-            competes = model != "random" and "shuffled" not in model
+            competes = _competes(model)
             if competes and abs(cell.mean - best[column]) < 5e-4:
                 mean, rest = text.split(" ", 1)
                 text = f"**{mean}** {rest}"
@@ -355,6 +356,7 @@ def _headline_rows(results: Results, models: Sequence[str]) -> list[list[str]]:
 MAIN_MODELS = (
     "random", "const-compare", "rarity", "llm-prompt", "hgb-62", "rgcn-62", "hgb-v2",
     "text-hgb", "text-net", "graph-rgcn", "fusion-hgb", "fusion-rgcn", "fusion-hgt",
+    "best-possible",
 )  # fmt: skip
 
 

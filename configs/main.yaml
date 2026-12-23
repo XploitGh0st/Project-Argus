@@ -9,6 +9,7 @@ splits: [S1, S2, S3, S4]
 seeds: [0, 1, 2, 3, 4]
 models:
   - random
+  - best-possible
   - const-compare
   - rarity
   - llm-prompt

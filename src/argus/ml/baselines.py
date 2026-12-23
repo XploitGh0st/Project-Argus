@@ -161,6 +161,28 @@ class RandomRanking:
         return self.random(len(p.lines))
 
 
+class BestPossible:
+    """Ranks the Trojan lines first: the upper limit of every line metric.
+
+    Not a detector. Many designs have more Trojan lines than fit into 5% of their lines, so even
+    a perfect ranking stays below a Top-5% recall of 1.
+    """
+
+    def fit(
+        self,
+        train: Sequence[Prepared],
+        val: Sequence[Prepared],
+        texts: dict[str, Any] | None = None,
+        seed: int = 0,
+    ) -> BestPossible:
+        """Nothing to learn."""
+        return self
+
+    def predict(self, p: Prepared, text: Any | None = None) -> np.ndarray:
+        """The true line labels."""
+        return p.y_line.astype(np.float64)
+
+
 class ConstantCompare:
     """A one-line rule: a line that tests equality with a wide constant is suspicious.
 

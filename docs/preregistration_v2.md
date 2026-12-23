@@ -114,3 +114,11 @@ and its results do not show generalization to new hosts.
 12. **Added comparison.** `text-hgb` and `fusion-rgcn` are also trained on the embeddings of the better language
     model, on S2 and S4, and reported as an ablation. The result does not change which model is the main
     one, even if the language model does better on a test set.
+13. **No hyperparameter search.** The first two settings of the search scored 0.99992 and 0.99986 of 1 on the
+    validation designs (`results/v2/hyperparameters.json`). Such scores cannot rank settings, so the search was
+    stopped and all networks use the defaults, which were the first setting. The control with shuffled labels
+    was at chance on the same designs (design AUROC 0.47, line AUROC 0.49), so this is not a label leak: the
+    generated Trojans are easy to recognize for a model trained on others of their kind. S1 to S3 can
+    therefore show little difference between models. S4 and S5 carry the evidence.
+14. **Upper limit.** `best-possible` ranks the true Trojan lines first. It is not a model. It shows the highest
+    Top-5% recall that a test set allows, which is below 1 where Trojans fill more than 5% of a design.

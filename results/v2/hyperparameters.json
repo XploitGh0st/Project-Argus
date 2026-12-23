@@ -1,0 +1,64 @@
+{
+ "trials": [
+  {
+   "settings": {
+    "dim": 128,
+    "layers": 3,
+    "learning_rate": 0.002,
+    "dropout": 0.2,
+    "focal_alpha": 0.75
+   },
+   "seed": 0,
+   "score": 0.999922,
+   "best_epoch": 12,
+   "epochs": 25,
+   "seconds": 97.1
+  },
+  {
+   "settings": {
+    "dim": 64,
+    "layers": 3,
+    "learning_rate": 0.005,
+    "dropout": 0.2,
+    "focal_alpha": 0.75
+   },
+   "seed": 0,
+   "score": 0.999856,
+   "best_epoch": 28,
+   "epochs": 41,
+   "seconds": 133.1
+  }
+ ],
+ "model": "fusion-rgcn",
+ "embeddings": "hash",
+ "n_train": 1247,
+ "n_val": 227,
+ "grid": {
+  "dim": [
+   128,
+   64,
+   192
+  ],
+  "layers": [
+   3,
+   2,
+   4
+  ],
+  "learning_rate": [
+   0.002,
+   0.001,
+   0.005
+  ],
+  "dropout": [
+   0.2,
+   0.1,
+   0.4
+  ],
+  "focal_alpha": [
+   0.75,
+   0.5,
+   0.9
+  ]
+ },
+ "score": "mean of line PR-AUC and design AUROC on the validation designs of S1, seed 0"
+}

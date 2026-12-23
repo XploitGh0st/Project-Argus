@@ -31,6 +31,7 @@ _SHORT = {
     "fusion-hgb": "Fusion HGB",
     "fusion-rgcn": "Argus (fusion R-GCN)",
     "fusion-hgt": "Fusion HGT",
+    "best-possible": "Best possible",
 }
 _VARIANTS = {
     "no-cdep": "without control dependence",
