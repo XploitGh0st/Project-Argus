@@ -44,7 +44,7 @@ README is part of WP0 Step C.
 | WP1 Source provenance | Done |
 | WP2 Exact labels from source diffs | Done; the label audit needs a human sign-off |
 | WP3 Honest re-baseline of Phase I models | Not started |
-| WP4 Generated Trojan dataset with a quality gate | Not started |
+| WP4 Generated Trojan dataset with a quality gate | In progress: code done, full generation running |
 | WP5 Graph v2 | Done |
 | WP6 Line embeddings | Not started |
 | WP7 Fusion GNN | Not started |

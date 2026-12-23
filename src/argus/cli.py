@@ -11,6 +11,7 @@ Examples::
     argus label diff --clean a/ --infected b/ -o l.json # exact Trojan lines
     argus scan design.v --format json                   # Phase 1 HGB model
     argus data verify data/trusthub                     # check benchmarks against SHA256SUMS
+    argus dataset generate --server URL --generator M   # insert Trojans with a local model
     argus formal check design.v --line 42               # can the condition at a line hold?
 
 ``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
@@ -257,6 +258,7 @@ def _cmd_data_checksums(args: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------- parser
 def _build_parser() -> argparse.ArgumentParser:
+    from argus.datagen.cli import add_cli as add_dataset
     from argus.formal.cli import add_cli as add_formal
     from argus.labels.cli import add_cli as add_label
     from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
@@ -339,7 +341,7 @@ def _build_parser() -> argparse.ArgumentParser:
     c.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
     c.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
     c.set_defaults(func=_cmd_data_checksums)
-    for add in (add_label, add_formal):
+    for add in (add_label, add_dataset, add_formal):
         add(sub)
     return ap
 

@@ -7,6 +7,14 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### WP4: generated Trojan dataset
+
+#### Added
+- `argus.datagen` and `argus dataset corpus|generate|build`: clean host designs from public Verilog,
+  Trojan insertion by a local language model, and a gate that accepts a design only if it compiles,
+  behaves like its host until the trigger fires, changes behaviour afterwards and has a trigger that
+  can be reached. Accepted designs are renamed and reformatted together with their hosts.
+
 ### WP8: formal confirmation
 
 #### Added
