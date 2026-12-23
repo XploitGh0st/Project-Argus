@@ -7,7 +7,32 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
-### WP0: open-source restructure (in progress: Steps A and B done)
+### WP1: source provenance
+
+#### Added
+- `argus.frontend.parse_sources`: the v2 front end. `load_sources` expands `include` line by
+  line and records a `LineMap`; `normalize_text` rewrites what pyverilog cannot parse without
+  changing the line count (asserted). AST artifacts are schema 1.1 (1.0 still loads).
+- `argus._pyverilog.provenance`: source lines on pyverilog's dataflow objects. It also fixes two
+  pyverilog crashes (`insertCond` was never defined; system calls inside reordered trees).
+- `argus.graph.digraph`: digraph schema 2.0 with `file`, `line`, `module` and `width` on nodes,
+  `data` / `cond` / `register` edge kinds, sorted edges (independent of `PYTHONHASHSEED`),
+  constant lookup tables as one `lut` node, and a reader for 1.0 documents.
+- `argus graph coverage` (`results/wp1/line_coverage.json`): 95 of 95 Trust-Hub builds succeed
+  (Phase 1: 91 of 95); 99.9968% of operator, branch and table nodes have a line, 99.9250% in
+  the worst design.
+- `argus.cache` (content-addressed), `argus.trusthub`, `argus.dataset` (shared sample format).
+
+#### Changed
+- `argus graph build` writes digraph 2.0; `--schema 1.0` gives the Phase 1 graph. The test that
+  pins the Phase 1 output now passes `--schema 1.0`; its golden file is unchanged.
+- Dummy wires for open ports are named after the instance and port position, and implicit nets
+  are declared only for undeclared nets. The Phase 1 pass also declared instance names and
+  named ports (see WP0, known issues); it is kept unchanged for `make reproduce-v1`.
+- The provenance patches make the Phase 1 graph pipeline 3.4% slower in total over four
+  designs, 7.6% on the slowest, AES-T100 (`results/wp1/provenance_overhead.json`; limit 10%).
+
+### WP0: open-source restructure
 
 #### Added
 - `argus data verify` / `argus data checksums`, `data/trusthub/SHA256SUMS` (546 files) and
@@ -116,7 +141,6 @@ recorded in the repository or from a results file produced by a script in the re
   and AES-T100, and WL-3 labels were identical for seeds 0 and 1 on RS232-T100 and
   AES-T100 although the edge order differed. `make reproduce-v1` and CI set
   `PYTHONHASHSEED=0`. Sorting the edges is planned for WP1.
-- mypy (non-blocking) reports 5 errors in 4 files of `src/argus`.
 - Plain `pip install -e ".[dev]"` installs scikit-learn 1.10.0, which loads the 1.9.1
   model with `InconsistentVersionWarning`s; `[ml]` pins 1.9.1.
 - Not checked: `make` was not run (not installed on the development machine; every recipe
