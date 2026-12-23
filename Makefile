@@ -22,7 +22,7 @@ help:
 	@echo "make test-all      all tests, including @slow and @formal"
 	@echo "make lint          ruff check + ruff format --check"
 	@echo "make format        ruff format + ruff check --fix"
-	@echo "make golden        regenerate the DFG/CFG golden files (review the diff!)"
+	@echo "make golden        regenerate the DFG/CFG/digraph golden files (review the diff!)"
 	@echo "make reproduce-v1  re-run Phase 1 from scratch, compare with results/v1/"
 
 setup:
@@ -50,6 +50,7 @@ format:
 golden:
 	$(PY) tests/fixtures/golden/make_golden_dfg.py
 	$(PY) tests/fixtures/golden/make_golden_cfg.py
+	$(PY) tests/fixtures/golden/make_golden_digraph.py
 	git diff --stat -- tests/fixtures/golden tests/fixtures/ast_pkl
 
 # Phase 1 from scratch (needs data/trusthub/raw, see data/trusthub/README.md, and [ml]).

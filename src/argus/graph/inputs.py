@@ -14,6 +14,7 @@ from typing import Any
 
 AST_KIND = "ast"
 AST_SCHEMA = "1.0"
+AST_SCHEMA_LINES = "1.1"  # adds the line map; the AST itself is unchanged
 CFG_KIND = "cfg"
 DFG_KIND = "dfg"
 
@@ -49,10 +50,10 @@ def load_ast_input(source: Any, top_module: str | None = None) -> AstInput:
             payload = pickle.load(fh)  # noqa: S301 - trusted-input contract
         if not isinstance(payload, dict) or payload.get("kind") != AST_KIND:
             raise ValueError(f"{source}: not an AST artifact")
-        if payload.get("schema_version") != AST_SCHEMA:
+        if payload.get("schema_version") not in (AST_SCHEMA, AST_SCHEMA_LINES):
             raise ValueError(
                 f"{source}: unsupported AST schema {payload.get('schema_version')!r}, "
-                f"expected {AST_SCHEMA}"
+                f"expected {AST_SCHEMA} or {AST_SCHEMA_LINES}"
             )
         return AstInput(payload["ast"], top_module or payload.get("top_module"))
 

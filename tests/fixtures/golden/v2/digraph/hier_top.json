@@ -1,0 +1,1768 @@
+{
+ "schema_version": "2.0",
+ "kind": "digraph",
+ "top_module": "hier_top",
+ "files": [
+  "provenance/hier_top.v",
+  "provenance/hier_leaf.v"
+ ],
+ "nodes": [
+  {
+   "id": "hier_top.__unconn_u2_2",
+   "type": "signal",
+   "label": "__unconn_u2_2",
+   "termtype": [
+    "Wire"
+   ],
+   "file": 0,
+   "line": 1,
+   "module": "hier_top",
+   "width": 1
+  },
+  {
+   "id": "hier_top.a",
+   "type": "signal",
+   "label": "a",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 1,
+   "module": "hier_top",
+   "width": 8
+  },
+  {
+   "id": "hier_top.carry",
+   "type": "signal",
+   "label": "carry",
+   "termtype": [
+    "Wire"
+   ],
+   "file": 0,
+   "line": 1,
+   "module": "hier_top",
+   "width": 1
+  },
+  {
+   "id": "hier_top.clk",
+   "type": "signal",
+   "label": "clk",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 1,
+   "module": "hier_top",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u1.a",
+   "type": "signal",
+   "label": "a",
+   "termtype": [
+    "Input"
+   ],
+   "file": 1,
+   "line": 3,
+   "module": "hier_leaf",
+   "width": 8
+  },
+  {
+   "id": "hier_top.u1.c",
+   "type": "signal",
+   "label": "c",
+   "termtype": [
+    "Output"
+   ],
+   "file": 1,
+   "line": 4,
+   "module": "hier_leaf",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u1.clk",
+   "type": "signal",
+   "label": "clk",
+   "termtype": [
+    "Input"
+   ],
+   "file": 1,
+   "line": 2,
+   "module": "hier_leaf",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u1.y",
+   "type": "signal",
+   "label": "y",
+   "termtype": [
+    "Output"
+   ],
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": 8
+  },
+  {
+   "id": "hier_top.u2.a",
+   "type": "signal",
+   "label": "a",
+   "termtype": [
+    "Input"
+   ],
+   "file": 1,
+   "line": 3,
+   "module": "hier_leaf",
+   "width": 8
+  },
+  {
+   "id": "hier_top.u2.c",
+   "type": "signal",
+   "label": "c",
+   "termtype": [
+    "Output"
+   ],
+   "file": 1,
+   "line": 4,
+   "module": "hier_leaf",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u2.clk",
+   "type": "signal",
+   "label": "clk",
+   "termtype": [
+    "Input"
+   ],
+   "file": 1,
+   "line": 2,
+   "module": "hier_leaf",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u2.y",
+   "type": "signal",
+   "label": "y",
+   "termtype": [
+    "Output"
+   ],
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": 8
+  },
+  {
+   "id": "hier_top.u3.a",
+   "type": "signal",
+   "label": "a",
+   "termtype": [
+    "Input"
+   ],
+   "file": 1,
+   "line": 3,
+   "module": "hier_leaf",
+   "width": 8
+  },
+  {
+   "id": "hier_top.u3.c",
+   "type": "signal",
+   "label": "c",
+   "termtype": [
+    "Output"
+   ],
+   "file": 1,
+   "line": 4,
+   "module": "hier_leaf",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u3.clk",
+   "type": "signal",
+   "label": "clk",
+   "termtype": [
+    "Input"
+   ],
+   "file": 1,
+   "line": 2,
+   "module": "hier_leaf",
+   "width": 1
+  },
+  {
+   "id": "hier_top.u3.y",
+   "type": "signal",
+   "label": "y",
+   "termtype": [
+    "Output"
+   ],
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": 8
+  },
+  {
+   "id": "hier_top.y",
+   "type": "signal",
+   "label": "y",
+   "termtype": [
+    "Output"
+   ],
+   "file": 0,
+   "line": 1,
+   "module": "hier_top",
+   "width": 8
+  },
+  {
+   "id": "ps_1",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_2",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "const_3",
+   "type": "const",
+   "label": "9'd1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "op_4",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_5",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_6",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_7",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_8",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_9",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_10",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_11",
+   "type": "const",
+   "label": "1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_12",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_13",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_14",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_15",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_16",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_17",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_18",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_19",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_20",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_21",
+   "type": "const",
+   "label": "1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "ps_22",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_23",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "const_24",
+   "type": "const",
+   "label": "9'd1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "op_25",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_26",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_27",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_28",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_29",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_30",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "ps_31",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_32",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "const_33",
+   "type": "const",
+   "label": "9'd1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "op_34",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_35",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_36",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_37",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_38",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_39",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_40",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_41",
+   "type": "const",
+   "label": "1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_42",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_43",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_44",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_45",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_46",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_47",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_48",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_49",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_50",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_51",
+   "type": "const",
+   "label": "1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "ps_52",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_53",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "const_54",
+   "type": "const",
+   "label": "9'd1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "op_55",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_56",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_57",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_58",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_59",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_60",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "cat_61",
+   "type": "concat",
+   "label": "Concat",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": 8
+  },
+  {
+   "id": "ps_62",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": 4
+  },
+  {
+   "id": "const_63",
+   "type": "const",
+   "label": "3",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": null
+  },
+  {
+   "id": "const_64",
+   "type": "const",
+   "label": "0",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": null
+  },
+  {
+   "id": "ps_65",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": 4
+  },
+  {
+   "id": "const_66",
+   "type": "const",
+   "label": "7",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": null
+  },
+  {
+   "id": "const_67",
+   "type": "const",
+   "label": "4",
+   "file": 0,
+   "line": 4,
+   "module": "hier_top",
+   "width": null
+  },
+  {
+   "id": "ps_68",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_69",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "const_70",
+   "type": "const",
+   "label": "9'd1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "op_71",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_72",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_73",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_74",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_75",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_76",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_77",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_78",
+   "type": "const",
+   "label": "1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_79",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_80",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_81",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_82",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_83",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_84",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_85",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_86",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_87",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_88",
+   "type": "const",
+   "label": "1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "ps_89",
+   "type": "partselect",
+   "label": "Partselect",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_90",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "const_91",
+   "type": "const",
+   "label": "9'd1",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": 9
+  },
+  {
+   "id": "op_92",
+   "type": "operator",
+   "label": "Plus",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_93",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "op_94",
+   "type": "operator",
+   "label": "Minus",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_95",
+   "type": "const",
+   "label": "7",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_96",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 5,
+   "module": "hier_leaf",
+   "width": null
+  },
+  {
+   "id": "const_97",
+   "type": "const",
+   "label": "0",
+   "file": 1,
+   "line": 6,
+   "module": "hier_leaf",
+   "width": null
+  }
+ ],
+ "edges": [
+  {
+   "src": "cat_61",
+   "dst": "hier_top.u3.a",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "const_10",
+   "dst": "op_8",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_11",
+   "dst": "op_5",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_13",
+   "dst": "op_12",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_14",
+   "dst": "op_12",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_17",
+   "dst": "op_16",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_19",
+   "dst": "op_18",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_20",
+   "dst": "op_18",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_21",
+   "dst": "op_15",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_24",
+   "dst": "op_23",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_26",
+   "dst": "op_25",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_28",
+   "dst": "op_27",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_29",
+   "dst": "op_27",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_3",
+   "dst": "op_2",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_30",
+   "dst": "ps_22",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "const_33",
+   "dst": "op_32",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_37",
+   "dst": "op_36",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_39",
+   "dst": "op_38",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_40",
+   "dst": "op_38",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_41",
+   "dst": "op_35",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_43",
+   "dst": "op_42",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_44",
+   "dst": "op_42",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_47",
+   "dst": "op_46",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_49",
+   "dst": "op_48",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_50",
+   "dst": "op_48",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_51",
+   "dst": "op_45",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_54",
+   "dst": "op_53",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_56",
+   "dst": "op_55",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_58",
+   "dst": "op_57",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_59",
+   "dst": "op_57",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_60",
+   "dst": "ps_52",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "const_63",
+   "dst": "ps_62",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "const_64",
+   "dst": "ps_62",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "const_66",
+   "dst": "ps_65",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "const_67",
+   "dst": "ps_65",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "const_7",
+   "dst": "op_6",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_70",
+   "dst": "op_69",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_74",
+   "dst": "op_73",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_76",
+   "dst": "op_75",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_77",
+   "dst": "op_75",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_78",
+   "dst": "op_72",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_80",
+   "dst": "op_79",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_81",
+   "dst": "op_79",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_84",
+   "dst": "op_83",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_86",
+   "dst": "op_85",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_87",
+   "dst": "op_85",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_88",
+   "dst": "op_82",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_9",
+   "dst": "op_8",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_91",
+   "dst": "op_90",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_93",
+   "dst": "op_92",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_95",
+   "dst": "op_94",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "const_96",
+   "dst": "op_94",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_97",
+   "dst": "ps_89",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "hier_top.a",
+   "dst": "hier_top.u1.a",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.a",
+   "dst": "hier_top.u2.a",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.a",
+   "dst": "ps_62",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "hier_top.a",
+   "dst": "ps_65",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "hier_top.clk",
+   "dst": "hier_top.u1.clk",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.clk",
+   "dst": "hier_top.u2.clk",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.clk",
+   "dst": "hier_top.u3.clk",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.u1.a",
+   "dst": "op_2",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "hier_top.u1.a",
+   "dst": "op_23",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "hier_top.u1.c",
+   "dst": "hier_top.carry",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.u1.y",
+   "dst": "hier_top.y",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.u2.a",
+   "dst": "op_32",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "hier_top.u2.a",
+   "dst": "op_53",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "hier_top.u2.c",
+   "dst": "hier_top.__unconn_u2_2",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "hier_top.u3.a",
+   "dst": "op_69",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "hier_top.u3.a",
+   "dst": "op_90",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_12",
+   "dst": "op_4",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_15",
+   "dst": "ps_1",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "op_16",
+   "dst": "op_15",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_18",
+   "dst": "op_16",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_2",
+   "dst": "ps_1",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "op_23",
+   "dst": "ps_22",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "op_25",
+   "dst": "ps_22",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "op_27",
+   "dst": "op_25",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_32",
+   "dst": "ps_31",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "op_34",
+   "dst": "ps_31",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "op_35",
+   "dst": "op_34",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_36",
+   "dst": "op_35",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_38",
+   "dst": "op_36",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_4",
+   "dst": "ps_1",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "op_42",
+   "dst": "op_34",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_45",
+   "dst": "ps_31",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "op_46",
+   "dst": "op_45",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_48",
+   "dst": "op_46",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_5",
+   "dst": "op_4",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_53",
+   "dst": "ps_52",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "op_55",
+   "dst": "ps_52",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "op_57",
+   "dst": "op_55",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_6",
+   "dst": "op_5",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_69",
+   "dst": "ps_68",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "op_71",
+   "dst": "ps_68",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "op_72",
+   "dst": "op_71",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_73",
+   "dst": "op_72",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_75",
+   "dst": "op_73",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_79",
+   "dst": "op_71",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_8",
+   "dst": "op_6",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_82",
+   "dst": "ps_68",
+   "kind": "data",
+   "label": "LSB"
+  },
+  {
+   "src": "op_83",
+   "dst": "op_82",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "op_85",
+   "dst": "op_83",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_90",
+   "dst": "ps_89",
+   "kind": "data",
+   "label": "VAR"
+  },
+  {
+   "src": "op_92",
+   "dst": "ps_89",
+   "kind": "data",
+   "label": "MSB"
+  },
+  {
+   "src": "op_94",
+   "dst": "op_92",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "ps_1",
+   "dst": "hier_top.u1.c",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "ps_22",
+   "dst": "hier_top.u1.y",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "ps_31",
+   "dst": "hier_top.u2.c",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "ps_52",
+   "dst": "hier_top.u2.y",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "ps_62",
+   "dst": "cat_61",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "ps_65",
+   "dst": "cat_61",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "ps_68",
+   "dst": "hier_top.u3.c",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "ps_89",
+   "dst": "hier_top.u3.y",
+   "kind": "data",
+   "label": "assign"
+  }
+ ]
+}

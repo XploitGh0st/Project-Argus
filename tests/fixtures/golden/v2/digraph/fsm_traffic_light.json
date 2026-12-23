@@ -1,0 +1,436 @@
+{
+ "schema_version": "2.0",
+ "kind": "digraph",
+ "top_module": "traffic",
+ "files": [
+  "fsm_traffic_light.v"
+ ],
+ "nodes": [
+  {
+   "id": "traffic._rn0_light",
+   "type": "signal",
+   "label": "_rn0_light",
+   "termtype": [
+    "Rename"
+   ],
+   "file": 0,
+   "line": 17,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "traffic._rn1_light",
+   "type": "signal",
+   "label": "_rn1_light",
+   "termtype": [
+    "Rename"
+   ],
+   "file": 0,
+   "line": 18,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "traffic.clk",
+   "type": "signal",
+   "label": "clk",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "traffic.light",
+   "type": "signal",
+   "label": "light",
+   "termtype": [
+    "Output",
+    "Reg"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "traffic.rst",
+   "type": "signal",
+   "label": "rst",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "traffic.start",
+   "type": "signal",
+   "label": "start",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "traffic.state",
+   "type": "signal",
+   "label": "state",
+   "termtype": [
+    "Reg"
+   ],
+   "file": 0,
+   "line": 3,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "const_1",
+   "type": "const",
+   "label": "2'd3",
+   "file": 0,
+   "line": 17,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "br_2",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 17,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "op_3",
+   "type": "operator",
+   "label": "Eq",
+   "file": 0,
+   "line": 17,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "const_4",
+   "type": "const",
+   "label": "2'd2",
+   "file": 0,
+   "line": 17,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "br_5",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 6,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "const_6",
+   "type": "const",
+   "label": "2'd0",
+   "file": 0,
+   "line": 6,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "br_7",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 9,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "op_8",
+   "type": "operator",
+   "label": "Eq",
+   "file": 0,
+   "line": 9,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "const_9",
+   "type": "const",
+   "label": "2'd0",
+   "file": 0,
+   "line": 9,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "br_10",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 6,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "const_11",
+   "type": "const",
+   "label": "2'd1",
+   "file": 0,
+   "line": 9,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "br_12",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 10,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "op_13",
+   "type": "operator",
+   "label": "Eq",
+   "file": 0,
+   "line": 10,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "const_14",
+   "type": "const",
+   "label": "2'd1",
+   "file": 0,
+   "line": 10,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "const_15",
+   "type": "const",
+   "label": "2'd2",
+   "file": 0,
+   "line": 10,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "br_16",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 11,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "op_17",
+   "type": "operator",
+   "label": "Eq",
+   "file": 0,
+   "line": 11,
+   "module": "traffic",
+   "width": 1
+  },
+  {
+   "id": "const_18",
+   "type": "const",
+   "label": "2'd2",
+   "file": 0,
+   "line": 11,
+   "module": "traffic",
+   "width": 2
+  },
+  {
+   "id": "const_19",
+   "type": "const",
+   "label": "2'd0",
+   "file": 0,
+   "line": 11,
+   "module": "traffic",
+   "width": 2
+  }
+ ],
+ "edges": [
+  {
+   "src": "br_10",
+   "dst": "br_7",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "br_12",
+   "dst": "br_7",
+   "kind": "data",
+   "label": "FALSE"
+  },
+  {
+   "src": "br_16",
+   "dst": "br_12",
+   "kind": "data",
+   "label": "FALSE"
+  },
+  {
+   "src": "br_2",
+   "dst": "traffic.light",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "br_7",
+   "dst": "br_5",
+   "kind": "data",
+   "label": "FALSE"
+  },
+  {
+   "src": "const_1",
+   "dst": "traffic._rn0_light",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "const_11",
+   "dst": "br_10",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "const_14",
+   "dst": "op_13",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_15",
+   "dst": "br_12",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "const_18",
+   "dst": "op_17",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_19",
+   "dst": "br_16",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "const_4",
+   "dst": "op_3",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_6",
+   "dst": "br_5",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "const_9",
+   "dst": "op_8",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "traffic._rn0_light",
+   "dst": "br_2",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "traffic._rn1_light",
+   "dst": "br_2",
+   "kind": "data",
+   "label": "FALSE"
+  },
+  {
+   "src": "traffic.state",
+   "dst": "op_13",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "traffic.state",
+   "dst": "op_17",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "traffic.state",
+   "dst": "op_3",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "traffic.state",
+   "dst": "op_8",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "traffic.state",
+   "dst": "traffic._rn1_light",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "op_13",
+   "dst": "br_12",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "op_17",
+   "dst": "br_16",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "op_3",
+   "dst": "br_2",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "op_8",
+   "dst": "br_7",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "traffic.rst",
+   "dst": "br_5",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "traffic.start",
+   "dst": "br_10",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "br_5",
+   "dst": "traffic.state",
+   "kind": "register",
+   "label": "assign"
+  }
+ ]
+}

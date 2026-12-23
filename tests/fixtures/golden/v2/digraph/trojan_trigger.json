@@ -1,0 +1,240 @@
+{
+ "schema_version": "2.0",
+ "kind": "digraph",
+ "top_module": "trojan_demo",
+ "files": [
+  "trojan_trigger.v"
+ ],
+ "nodes": [
+  {
+   "id": "trojan_demo.clk",
+   "type": "signal",
+   "label": "clk",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "trojan_demo",
+   "width": 1
+  },
+  {
+   "id": "trojan_demo.data",
+   "type": "signal",
+   "label": "data",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "trojan_demo",
+   "width": 8
+  },
+  {
+   "id": "trojan_demo.out",
+   "type": "signal",
+   "label": "out",
+   "termtype": [
+    "Output"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "trojan_demo",
+   "width": 8
+  },
+  {
+   "id": "trojan_demo.rst",
+   "type": "signal",
+   "label": "rst",
+   "termtype": [
+    "Input"
+   ],
+   "file": 0,
+   "line": 2,
+   "module": "trojan_demo",
+   "width": 1
+  },
+  {
+   "id": "trojan_demo.trigger_cnt",
+   "type": "signal",
+   "label": "trigger_cnt",
+   "termtype": [
+    "Reg"
+   ],
+   "file": 0,
+   "line": 3,
+   "module": "trojan_demo",
+   "width": 16
+  },
+  {
+   "id": "trojan_demo.trojan_active",
+   "type": "signal",
+   "label": "trojan_active",
+   "termtype": [
+    "Wire"
+   ],
+   "file": 0,
+   "line": 4,
+   "module": "trojan_demo",
+   "width": 1
+  },
+  {
+   "id": "br_1",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 12,
+   "module": "trojan_demo",
+   "width": 8
+  },
+  {
+   "id": "op_2",
+   "type": "operator",
+   "label": "Unot",
+   "file": 0,
+   "line": 12,
+   "module": "trojan_demo",
+   "width": 8
+  },
+  {
+   "id": "br_3",
+   "type": "branch",
+   "label": "Branch",
+   "file": 0,
+   "line": 7,
+   "module": "trojan_demo",
+   "width": 16
+  },
+  {
+   "id": "const_4",
+   "type": "const",
+   "label": "16'd0",
+   "file": 0,
+   "line": 7,
+   "module": "trojan_demo",
+   "width": 16
+  },
+  {
+   "id": "op_5",
+   "type": "operator",
+   "label": "Plus",
+   "file": 0,
+   "line": 8,
+   "module": "trojan_demo",
+   "width": 16
+  },
+  {
+   "id": "const_6",
+   "type": "const",
+   "label": "16'd1",
+   "file": 0,
+   "line": 8,
+   "module": "trojan_demo",
+   "width": 16
+  },
+  {
+   "id": "op_7",
+   "type": "operator",
+   "label": "Eq",
+   "file": 0,
+   "line": 11,
+   "module": "trojan_demo",
+   "width": 1
+  },
+  {
+   "id": "const_8",
+   "type": "const",
+   "label": "16'hBEEF",
+   "file": 0,
+   "line": 11,
+   "module": "trojan_demo",
+   "width": 16
+  }
+ ],
+ "edges": [
+  {
+   "src": "br_1",
+   "dst": "trojan_demo.out",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "const_4",
+   "dst": "br_3",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "const_6",
+   "dst": "op_5",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "const_8",
+   "dst": "op_7",
+   "kind": "data",
+   "label": "1"
+  },
+  {
+   "src": "op_2",
+   "dst": "br_1",
+   "kind": "data",
+   "label": "TRUE"
+  },
+  {
+   "src": "op_5",
+   "dst": "br_3",
+   "kind": "data",
+   "label": "FALSE"
+  },
+  {
+   "src": "op_7",
+   "dst": "trojan_demo.trojan_active",
+   "kind": "data",
+   "label": "assign"
+  },
+  {
+   "src": "trojan_demo.data",
+   "dst": "br_1",
+   "kind": "data",
+   "label": "FALSE"
+  },
+  {
+   "src": "trojan_demo.data",
+   "dst": "op_2",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "trojan_demo.trigger_cnt",
+   "dst": "op_5",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "trojan_demo.trigger_cnt",
+   "dst": "op_7",
+   "kind": "data",
+   "label": "0"
+  },
+  {
+   "src": "trojan_demo.rst",
+   "dst": "br_3",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "trojan_demo.trojan_active",
+   "dst": "br_1",
+   "kind": "cond",
+   "label": "COND"
+  },
+  {
+   "src": "br_3",
+   "dst": "trojan_demo.trigger_cnt",
+   "kind": "register",
+   "label": "assign"
+  }
+ ]
+}

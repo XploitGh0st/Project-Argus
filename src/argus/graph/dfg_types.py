@@ -52,6 +52,10 @@ class Node:
     type: str
     label: str
     termtype: tuple[str, ...] = ()  # only for signals: e.g. ("Input",) or ("Reg", "Output")
+    # Not part of the DFG 1.0 document; used by the digraph 2.0 builder.
+    line: int = 0  # flattened source line, 0 = unknown
+    line_end: int = 0  # last line of a collapsed lookup table, else 0
+    width: int | None = None  # bits, None = unknown or not constant
 
 
 @dataclass(frozen=True)
@@ -60,6 +64,7 @@ class Edge:
     dst: str
     label: str
     sequential: bool = False  # True on the edge into a register assigned at a clock edge
+    line: int = 0  # flattened line of the consuming expression or statement, 0 = unknown
 
 
 @dataclass(frozen=True)

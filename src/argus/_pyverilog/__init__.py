@@ -12,13 +12,15 @@ __all__ = ["ensure_patched", "is_patched"]
 
 
 def ensure_patched() -> None:
-    """Apply the pyverilog performance and bug-fix patches once per process.
+    """Apply the performance, bug-fix and line-provenance patches once per process.
 
     Safe to call any number of times; only the first call changes pyverilog.
     """
     from argus._pyverilog.patches import apply_pyverilog_patches
+    from argus._pyverilog.provenance import apply_provenance_patches
 
     apply_pyverilog_patches()
+    apply_provenance_patches()
 
 
 def is_patched() -> bool:
