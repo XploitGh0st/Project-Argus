@@ -13,6 +13,7 @@ Examples::
     argus data verify data/trusthub                     # check benchmarks against SHA256SUMS
     argus dataset generate --server URL --generator M   # insert Trojans with a local model
     argus external build                                # Trust-Hub, GHOST and clean IP samples
+    argus text embed samples.jsonl --model M            # line embeddings
     argus formal check design.v --line 42               # can the condition at a line hold?
 
 ``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
@@ -264,6 +265,7 @@ def _build_parser() -> argparse.ArgumentParser:
     from argus.formal.cli import add_cli as add_formal
     from argus.labels.cli import add_cli as add_label
     from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
+    from argus.text.cli import add_cli as add_text
 
     ap = argparse.ArgumentParser(prog="argus", description="Find hardware Trojans in Verilog RTL.")
     ap.add_argument("--version", action="version", version=f"argus {__version__}")
@@ -343,7 +345,7 @@ def _build_parser() -> argparse.ArgumentParser:
     c.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
     c.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
     c.set_defaults(func=_cmd_data_checksums)
-    for add in (add_label, add_dataset, add_external, add_formal):
+    for add in (add_label, add_dataset, add_external, add_text, add_formal):
         add(sub)
     return ap
 

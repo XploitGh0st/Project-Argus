@@ -7,6 +7,19 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### WP6: line embeddings
+
+#### Added
+- `argus.text.normalize`: one output line per code line, without comments, names or strings, so no
+  model can read a name such as `Trojan_Trigger`.
+- `argus.text.embed` and `argus text embed`: one vector per line from a code language model
+  (2048-token windows with an overlap of 256), stored once per design.
+- `scripts/eval/embedding_choice.py` and `notebooks/colab/01_embed.ipynb`.
+
+#### Deviations
+- No 7B Verilog model with a clear licence and a ready 4-bit file was found, so the second candidate
+  is `henil08/verilog-coder-1.5b`. `CodeV-QW-7B` is configured but untested.
+
 ### External test sets (WP9)
 
 #### Added

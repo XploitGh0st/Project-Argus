@@ -46,7 +46,7 @@ README is part of WP0 Step C.
 | WP3 Honest re-baseline of Phase I models | Not started |
 | WP4 Generated Trojan dataset with a quality gate | In progress: code done, full generation running |
 | WP5 Graph v2 | Done |
-| WP6 Line embeddings | Not started |
+| WP6 Line embeddings | In progress: code done; the model choice needs the generated dataset |
 | WP7 Fusion GNN | Not started |
 | WP8 Formal confirmation stage | Done; the optional payload check is not implemented |
 | WP9 Evaluation harness, paper and release | In progress: external test sets done |
