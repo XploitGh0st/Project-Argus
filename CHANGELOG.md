@@ -31,6 +31,14 @@ recorded in the repository or from a results file produced by a script in the re
 - Runs on different data are not compared, and a run is repeated when any setting, label or model version
   changed. A hypothesis is decided only when all seeds and folds are there.
 - The network computes its line scores in full precision; in half precision many lines were tied.
+- The formal stage could call a condition unreachable without a proof: start values acted as constraints,
+  only one branch of `cond ? x : y` was checked, and `z`, ROMs and long condition lists were mishandled. Such
+  cases now give the right status or `unknown`. No Trust-Hub result changed. The test fixture
+  `registered.v` has one line split in two, because its old form expected this fault.
+- Generated designs: one spelling of constants and parentheses for clean, infected and external code,
+  inserted code is placed next to code of its kind, and the near-duplicate filter works. The clean hosts were
+  chosen with the faulty filter, so the evaluation groups near-copies.
+- Canonical external designs marked some unchanged lines as Trojan lines.
 - Part selects of signals whose range does not start at 0 no longer break the rarity features.
 
 ### WP7: fusion network

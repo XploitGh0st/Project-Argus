@@ -7,7 +7,11 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-__all__ = ["STATUSES", "Condition", "CoverResult", "FormalConfig", "Witness"]
+__all__ = ["FORMAL_VERSION", "STATUSES", "Condition", "CoverResult", "FormalConfig", "Witness"]
+
+#: Changes whenever a check can return another result for the same input and settings. Part of
+#: the key of every stored result.
+FORMAL_VERSION = "2"
 
 #: Every status a check can return, strongest evidence of an alert first.
 STATUSES: tuple[str, ...] = (

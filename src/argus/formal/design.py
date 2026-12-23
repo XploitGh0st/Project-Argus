@@ -20,6 +20,7 @@ from argus.frontend.artifact import ASTArtifact
 from argus.frontend.normalize import KEYWORDS, expand_macros, tokenize
 
 __all__ = [
+    "WIDE_SELECT",
     "Cone",
     "Hit",
     "Instrumented",
@@ -27,19 +28,40 @@ __all__ = [
     "analyze_cone",
     "elaborate_script",
     "harness",
+    "implicit_names",
     "instrument",
+    "may_float",
     "parse_hits",
+    "read_script",
+    "reduce_script",
+    "release_floating",
     "smt_script",
     "step_script",
+    "undefined_left",
 ]
 
 HARNESS = "argus_harness"
+_BLOCK = re.MULTILINE | re.DOTALL
 _HIT = re.compile(r"^([^/]+)/((?:.*\.)?)argus_cond_(\d+)$")
 _RESET_NAME = re.compile(
     r"(?<![A-Za-z])(?:sys|core|ext|glb|hw|[ainmspx])?_?(?:rst|reset|clr|clear)", re.IGNORECASE
 )
-# What a system task call follows when it is part of an expression.
-_EXPRESSION = frozenset("= ( , + - * / % & | ^ < > ? ~ ! { [".split())
+# Tasks that only print, record or stop: without them the hardware is the same. Any other task
+# stays in the text, and Yosys refuses the design if it does not know it.
+_OUTPUT_TASKS = frozenset(
+    f"${stem}{base}"
+    for stem in "display write strobe monitor fdisplay fwrite fstrobe fmonitor".split()
+    for base in ("", "b", "o", "h")
+) | frozenset(
+    """$monitoron $monitoroff $fclose $fflush $finish $stop $fatal $error $warning $info
+    $timeformat $printtimescale $dumpfile $dumpvars $dumpon $dumpoff $dumpall $dumplimit
+    $dumpflush $dumpports $dumpportson $dumpportsoff $dumpportsall $dumpportslimit
+    $dumpportsflush $sdf_annotate $fsdbDumpfile $fsdbDumpvars $fsdbDumpon $fsdbDumpoff
+    $shm_open $shm_probe $shm_close $vcdpluson $vcdplusoff $vcdplusmemon""".split()
+)
+_MEMORY_TASKS = frozenset({"$readmemh", "$readmemb"})
+# A constant with undefined bits in RTLIL text (a name starts with a backslash or `$`).
+_CONSTANT = re.compile(r"(?<![^\s{])(\d+'s?)([01xzm-]+)(?![^\s}])")
 _FLIP_FLOPS = (
     "ff dff dffe adff adffe aldff aldffe sdff sdffe sdffce dffsr dffsre sr dlatch adlatch dlatchsr"
 ).split()
@@ -55,11 +77,15 @@ class Instrumented:
         text: Verilog for Yosys.
         signals: per condition, the signal names behind ``argus_sig_<i>_<k>``.
         notes: what was removed from the design.
+        unloaded: memories that a removed ``$readmemh`` or ``$readmemb`` fills.
+        expressions: per condition, its text with macros expanded.
     """
 
     text: str
     signals: tuple[tuple[str, ...], ...]
     notes: tuple[str, ...] = ()
+    unloaded: tuple[str, ...] = ()
+    expressions: tuple[str, ...] = ()
 
 
 def _expand(source: str, expr: str) -> str:
@@ -67,15 +93,17 @@ def _expand(source: str, expr: str) -> str:
     return expand_macros(f"{source}\n{' '.join(expr.split())}").rsplit("\n", 1)[1].strip()
 
 
-def _drop_system_tasks(text: str) -> tuple[str, list[str]]:
-    """Remove statement-level system tasks (``$display(...)`` -> nothing), keeping lines."""
+def _drop_system_tasks(text: str) -> tuple[str, tuple[str, ...]]:
+    """Remove tasks without hardware (``$display(...)`` -> nothing), keeping lines.
+
+    Returns:
+        The text and the names of the memories whose loading was removed.
+    """
     tokens = tokenize(text)
     edits: list[tuple[int, int]] = []
-    names: set[str] = set()
+    unloaded: dict[str, None] = {}
     for i, token in enumerate(tokens):
-        if token.kind != "system" or i == 0:
-            continue
-        if tokens[i - 1].text in _EXPRESSION:
+        if token.kind != "system" or token.text not in _OUTPUT_TASKS | _MEMORY_TASKS:
             continue
         j = i + 1
         while j < len(tokens) and tokens[j].text != ";":
@@ -83,11 +111,27 @@ def _drop_system_tasks(text: str) -> tuple[str, list[str]]:
         if j == len(tokens):
             continue
         edits.append((token.start, tokens[j].start))
-        names.add(token.text)
+        if token.text in _MEMORY_TASKS:
+            unloaded[_second_argument([t.text for t in tokens[i + 1 : j]])] = None
     for start, end in reversed(edits):
         text = text[:start] + "\n" * text.count("\n", start, end) + text[end:]
-    notes = ["memory image not loaded"] if names & {"$readmemh", "$readmemb"} else []
-    return text, notes
+    return text, tuple(unloaded)
+
+
+def _second_argument(tokens: Sequence[str]) -> str:
+    """Last name in the second argument of a call, or ``*`` (any memory) if there is none."""
+    depth = commas = 0
+    name = "*"
+    for text in tokens:
+        if text in "([{":
+            depth += 1
+        elif text in ")]}":
+            depth -= 1
+        elif text == "," and depth == 1:
+            commas += 1
+        elif commas == 1 and depth == 1 and re.fullmatch(r"\\?[A-Za-z_][\w$]*", text):
+            name = text.lstrip("\\")
+    return name
 
 
 def instrument(
@@ -104,15 +148,17 @@ def instrument(
     Raises:
         KeyError: a condition names an unknown module.
     """
-    text, notes = _drop_system_tasks(artifact.text)
+    text, unloaded = _drop_system_tasks(artifact.text)
     lines = text.split("\n")
     added: dict[str, list[str]] = {}
     signals: list[tuple[str, ...]] = []
+    expressions: list[str] = []
     for i, condition in enumerate(conditions):
         if condition.module not in artifact.module_spans:
             raise KeyError(condition.module)
         expr = _expand(source or "", condition.expr) if "`" in condition.expr else condition.expr
         expr = " ".join(expr.split())
+        expressions.append(expr)
         declared = declared_signals(artifact, condition.module)
         tokens = tokenize(expr)
         used = tuple(
@@ -142,29 +188,41 @@ def instrument(
         at = ends[same.index(name)]
         line = lines[last - 1]
         lines[last - 1] = f"{line[:at]} {' '.join(added[name])} {line[at:]}"
-    return Instrumented("\n".join(lines) + "\n", tuple(signals), tuple(notes))
+    notes = ("memory image not loaded",) if unloaded else ()
+    text = "\n".join(lines) + "\n"
+    return Instrumented(text, tuple(signals), notes, unloaded, tuple(expressions))
 
 
 # --------------------------------------------------------------------------------- Yosys
-def elaborate_script(top: str, missing: Iterable[str] = ()) -> str:
-    """Read ``design.v``, flatten it and keep only the logic that drives conditions.
-
-    Undefined values (``x``, undriven nets, outputs of missing modules) become free
-    ``$anyseq`` values before any optimization can pick a value for them.
-    """
-    drop = [f"delete t:{name}" for name in missing]
+def read_script(top: str, missing: Iterable[str] = ()) -> str:
+    """Read ``design.v`` and flatten it, with outputs of missing modules undriven."""
     return "\n".join(
         [
             "read_verilog design.v",
             f"hierarchy -top {_identifier(top)}",
-            *drop,
+            *(f"delete t:{name}" for name in missing),
             "proc -noopt",  # opt_expr would fold away `y = ~y` before it is seen
             "flatten",
             "delete t:$print t:$check t:$assert t:$assume t:$cover t:$live t:$fair",
             "delete -port i:* o:* %i",  # an inout is driven by the design or free
             "delete -output o:*",
             "opt_clean",
+            "",
+        ]
+    )
+
+
+def reduce_script(unloaded: Iterable[str] = ()) -> str:
+    """Free all undefined values and keep only the logic that drives conditions.
+
+    Undefined values (``x``, undriven nets, outputs of missing modules) become free
+    ``$anyseq`` values before any optimization can pick a value for them. The content of the
+    memories ``unloaded`` becomes undefined, whatever an ``initial`` block writes to them.
+    """
+    return "\n".join(
+        [
             "setundef -undriven -anyseq",
+            *(f"delete t:$meminit* r:MEMID=*{name} %i" for name in unloaded),
             "memory_collect",
             "opt_clean",
             "tee -q -o hits.txt select -list w:*argus_cond_*",
@@ -172,6 +230,52 @@ def elaborate_script(top: str, missing: Iterable[str] = ()) -> str:
             "",
         ]
     )
+
+
+def elaborate_script(top: str, missing: Iterable[str] = (), unloaded: Iterable[str] = ()) -> str:
+    """:func:`read_script` and :func:`reduce_script` in one run, for a design without ``z``."""
+    return read_script(top, missing) + reduce_script(unloaded)
+
+
+def may_float(text: str) -> bool:
+    """Whether a design text can contain a high-impedance value."""
+    return (
+        re.search(r"'\s*[sS]?[bBoOhHdD]\s*[\da-fA-FxX_]*[zZ?]|\b(?:buf|not)if[01]\b", text)
+        is not None
+    )
+
+
+def release_floating(rtlil: str) -> str:
+    """Turn ``z`` into ``x`` in RTLIL text.
+
+    A released net can have any value, but Yosys frees only ``x``, and its SAT encoding reads
+    ``z`` as 0.
+    """
+    return _CONSTANT.sub(lambda m: m[1] + m[2].replace("z", "x"), rtlil)
+
+
+def undefined_left(rtlil: str) -> str:
+    """Why a cone that was refuted may still have values that are not free, or ``""``.
+
+    The SAT encoding gives undefined constants and the result of a division by zero a fixed
+    value, so a proof that rests on them says nothing.
+    """
+    for line in rtlil.splitlines():
+        if line.lstrip().startswith("connect "):
+            code = line.split("  # ")[0]
+            if any(set(m[2]) - {"0", "1"} for m in _CONSTANT.finditer(code)):
+                return "undefined constants are left in the cone"
+    for cell in re.findall(r"^\s*cell \$(?:div|mod|divfloor|modfloor) .*?^\s*end$", rtlil, _BLOCK):
+        divisor = re.search(r"^\s*connect \\B (.*)$", cell, re.MULTILINE)
+        if divisor is None or not re.match(r"\d", divisor[1]):
+            return "a division by zero in the cone is undefined"
+    return ""
+
+
+def implicit_names(log: str) -> list[tuple[int, str]]:
+    """Line in ``design.v`` and name of every net that Yosys had to make up."""
+    found = re.findall(r"design\.v:(\d+)\S*: Warning: Identifier `\\(\S+)' is implicitly", log)
+    return [(int(line), name) for line, name in found]
 
 
 @dataclass(frozen=True)
@@ -200,6 +304,35 @@ def parse_hits(text: str) -> list[Hit]:
 
 def _identifier(name: str) -> str:
     return name if re.fullmatch(r"[A-Za-z_]\w*", name) else f"\\{name.lstrip(chr(92))}"
+
+
+# A bit select outside the vector is undefined, but `$shiftx` reads as 0 there.
+WIDE_SELECT = """(* techmap_celltype = "$shiftx" *)
+module argus_shiftx (A, B, Y);
+  parameter A_SIGNED = 0;
+  parameter B_SIGNED = 0;
+  parameter A_WIDTH = 1;
+  parameter B_WIDTH = 1;
+  parameter Y_WIDTH = 1;
+  input [A_WIDTH-1:0] A;
+  input [B_WIDTH-1:0] B;
+  output [Y_WIDTH-1:0] Y;
+  wire [Y_WIDTH-1:0] inside;
+  \\$shift #(.A_SIGNED(0), .B_SIGNED(B_SIGNED), .A_WIDTH(A_WIDTH), .B_WIDTH(B_WIDTH),
+    .Y_WIDTH(Y_WIDTH)) shift (.A(A), .B(B), .Y(inside));
+  wire signed [B_WIDTH+32:0] from = {{33{B_SIGNED ? B[B_WIDTH-1] : 1'b0}}, B};
+  genvar i;
+  generate
+    for (i = 0; i < Y_WIDTH; i = i + 1) begin : bits
+      wire signed [B_WIDTH+32:0] at = from + i;
+      assign Y[i] = at >= 0 && at < A_WIDTH ? inside[i] : 1'bx;
+    end
+  endgenerate
+endmodule
+"""
+# Frees what is undefined only in some cases: table entries without a value, which appear as
+# `x` once the table is logic, reset values and bit selects outside a vector.
+_FREE_UNDEFINED = ("techmap -map ../select.v", "setundef -undriven -anyseq")
 
 
 def abstract_script(hits: Sequence[Hit], n_signals: int, timeout: float) -> str:
@@ -237,7 +370,9 @@ def abstract_script(hits: Sequence[Hit], n_signals: int, timeout: float) -> str:
             "write_rtlil cone.il",
             "memory_map -rom-only",
             f"cutpoint {_STATE_CELLS}",
+            *_FREE_UNDEFINED,
             "opt_clean",
+            "write_rtlil cut.il",
             "tee -q -o cut_check.txt check",
             f"sat -timeout {max(1, int(timeout))} -prove argus_hits 0 "
             + " ".join(f"-show {name}" for name in shown),
@@ -247,21 +382,31 @@ def abstract_script(hits: Sequence[Hit], n_signals: int, timeout: float) -> str:
 
 
 def step_script(timeout: float) -> str:
-    """Decide whether the condition can hold one clock edge after an arbitrary state.
+    """Decide whether the condition can hold at power-up or one edge after an arbitrary state.
 
     The cut-point run cannot refute a condition that only reads a register
     (``if (fire)`` with ``fire <= x == 1 && x == 2``), because it frees that register. Here
     all registers are free before the edge and take their next value after it. Only for a
     cone with one clock.
+
+    ``sat`` turns ``init`` attributes into constraints on the first step. That is wanted for
+    the state at power-up (``power_up.txt``), but would make the state before the edge
+    (``step.txt``) the first one instead of an arbitrary one.
     """
+    sat = f"sat -timeout {max(1, int(timeout))}"
     return "\n".join(
         [
             "read_rtlil cone.il",
             "memory_map -rom-only",
             "cutpoint t:$mem t:$mem_v2",
             "async2sync",
+            "dffunmap",
+            *_FREE_UNDEFINED,
             "opt_clean",
-            f"sat -timeout {max(1, int(timeout))} -seq 2 -prove-skip 1 -prove argus_hits 0",
+            "write_rtlil step.il",
+            f"tee -q -o power_up.txt {sat} -seq 1 -prove argus_hits 0",
+            "setattr -unset init w:*",
+            f"tee -q -o step.txt {sat} -seq 2 -prove-skip 1 -prove argus_hits 0",
             "",
         ]
     )
@@ -281,7 +426,7 @@ class Cone:
         resets: input port to the level that activates it.
         state_bits: register and memory bits in the cone.
         unset_bits: register bits with neither a detected reset nor an initial value.
-        preset_bits: register bits with an initial value but no detected reset.
+        preset_bits: register bits with an initial value.
         free_values: ``x`` or undriven values (or missing modules) in the cone.
     """
 
@@ -421,6 +566,8 @@ def analyze_cone(document: Mapping[str, Any]) -> Cone:
             flops.append(cell)
         elif kind.startswith("$mem"):
             memories.append(cell)
+            table = not _parameter(cell, "WR_PORTS")
+            free += table and "x" in str(cell["parameters"].get("INIT", ""))
         elif kind == "$anyseq":
             free += 1
         for pin, wires in cell["connections"].items():
@@ -460,6 +607,8 @@ def analyze_cone(document: Mapping[str, Any]) -> Cone:
     unset = preset = 0
     for cell in flops:
         pins, width = cell["connections"], len(cell["connections"]["Q"])
+        known = sum(1 for bit in pins["Q"] if bit in initialized)
+        preset += known
         has_reset = False
         for pin, polarity, votes in (
             ("ARST", "ARST_POLARITY", async_votes),
@@ -480,8 +629,6 @@ def analyze_cone(document: Mapping[str, Any]) -> Cone:
                 sync_votes[port, value] = sync_votes.get((port, value), 0) + width
                 has_reset = True
         if not has_reset:
-            known = sum(1 for bit in pins["Q"] if bit in initialized)
-            preset += known
             unset += width - known
     total = sum(len(cell["connections"]["Q"]) for cell in flops)
     resets: dict[str, int] = {}

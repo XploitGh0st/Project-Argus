@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from argus.formal import (
+    FORMAL_VERSION,
     STATUSES,
     Condition,
     CoverResult,
@@ -182,6 +183,7 @@ def main() -> int:
     document = {
         "description": "Formal status of Trust-Hub triggers and Trojan-line conditions",
         "command": "python scripts/eval/formal_trusthub.py",
+        "formal_version": FORMAL_VERSION,
         "tools": {"kind": tools.kind, "solver": solver, "versions": tools.versions()},
         "config": {
             "depth": config.depth,

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import bisect
+import re
 from dataclasses import dataclass, field
 
 __all__ = ["VcdTrace", "parse_vcd", "to_literal"]
+
+_INDEX = re.compile(r"<(-?\d+)>")
 
 
 @dataclass
@@ -62,7 +65,8 @@ def parse_vcd(text: str) -> VcdTrace:
         if not words:
             continue
         if words[0] == "$scope":
-            scopes.append(words[2] if len(words) > 2 else "")
+            # yosys-smtbmc writes the scope of `g[0]` as `g<0>`.
+            scopes.append(_INDEX.sub(r"[\1]", words[2]) if len(words) > 2 else "")
         elif words[0] == "$upscope" and scopes:
             scopes.pop()
         elif words[0] == "$var" and len(words) >= 5:

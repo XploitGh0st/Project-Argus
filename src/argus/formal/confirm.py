@@ -5,8 +5,8 @@ Per condition, in this order:
 1. **Cut-point run.** Every register, latch and memory output in the condition's cone becomes
    a free value and one SAT query decides the remaining combinational logic. No solution
    proves the condition ``unreachable`` from any state.
-   A condition that survives is also checked one clock edge after an arbitrary state, which
-   refutes tests of a register that can never load the value.
+   A condition that survives is also checked at power-up and one clock edge after an
+   arbitrary state, which refutes tests of a register that can never load the value.
 2. **Concrete run.** Bounded model checking (``yosys-smtbmc`` in cover mode, the engine that
    SymbiYosys uses) from reset. A hit gives a VCD witness.
 """
@@ -20,17 +20,15 @@ import tempfile
 import time
 from collections.abc import Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, replace
-from pathlib import Path
+from dataclasses import dataclass, field, replace
+from pathlib import Path, PurePosixPath
+from posixpath import normpath
 from typing import Any
 
 from argus.cache import cache_key, cache_root
-from argus.formal.conditions import (
-    ConditionFinder,
-    blocking_hazard,
-    missing_modules,
-)
+from argus.formal.conditions import ConditionFinder, missing_modules
 from argus.formal.design import (
+    WIDE_SELECT,
     Cone,
     Hit,
     Instrumented,
@@ -38,23 +36,30 @@ from argus.formal.design import (
     analyze_cone,
     elaborate_script,
     harness,
+    implicit_names,
     instrument,
+    may_float,
     parse_hits,
+    read_script,
+    reduce_script,
+    release_floating,
     smt_script,
     step_script,
+    undefined_left,
 )
 from argus.formal.tools import RunResult, Toolchain, ToolsNotFoundError, find_toolchain, run_tool
 from argus.formal.types import STATUSES, Condition, CoverResult, FormalConfig, Witness
 from argus.formal.vcd import parse_vcd, to_literal
 from argus.frontend.artifact import ASTArtifact
+from argus.frontend.normalize import blank_comments
 from argus.frontend.parser import parse_sources
 from argus.frontend.source import SourceUnit, load_sources
 
 __all__ = ["check_cover", "check_covers", "confirm_alerts"]
 
-_HEADER_SUFFIXES = (".vh", ".h", ".svh", ".inc")
 # The query over a clock edge rarely decides anything after a few seconds.
 _STEP_SECONDS = 10.0
+_INCLUDE = re.compile(r'^\s*`include\s+["<]([^">]+)[">]', re.MULTILINE)
 _STEP = re.compile(r"Checking cover reachability in step (\d+)")
 
 
@@ -64,13 +69,25 @@ class _Design:
 
     artifact: ASTArtifact
     unit: SourceUnit
+    finder: ConditionFinder
+    doubt: str = ""  # why the text may not be the whole design
+
+
+@dataclass(frozen=True)
+class _Elaborated:
+    """A design in ``full.il`` with the wires of its conditions."""
+
+    prepared: Instrumented
+    hits: list[Hit]
+    names: list[tuple[int, str]]  # see implicit_names
 
 
 @dataclass(frozen=True)
 class _Abstract:
     """Outcome of the cut-point run.
 
-    ``hit`` is ``None`` if it was not decided. ``obstacle`` says why the cone has no
+    ``hit`` is ``None`` if it was not decided; if it is false, ``detail`` says why the proof
+    does not count, if it does not. ``obstacle`` says why the cone has no
     cycle-accurate model, so that the concrete run is not possible.
     """
 
@@ -79,18 +96,30 @@ class _Abstract:
     obstacle: str = ""
 
 
-def _load(
-    files: Mapping[str, str], top: str | None, config: FormalConfig, workdir: Path
-) -> _Design:
+def _load(files: Mapping[str, str], top: str | None, config: FormalConfig) -> _Design:
     """Parse the design; headers among ``files`` are only read through ``include``."""
-    headers = {n: t for n, t in files.items() if n.lower().endswith(_HEADER_SUFFIXES)}
-    sources = {n: t for n, t in files.items() if n not in headers}
-    folder = workdir / "include"
-    folder.mkdir()
-    for name, text in headers.items():
-        (folder / Path(name).name).write_text(text, encoding="utf-8", newline="\n")
-    unit = load_sources(sources or files, [folder, *config.include_dirs])
-    return _Design(parse_sources(unit, top), unit)
+    unit = load_sources(files, config.include_dirs)
+    artifact = parse_sources(unit, top)
+    doubt = unit.warnings[0] if unit.warnings else _ambiguous_include(files)
+    return _Design(artifact, unit, ConditionFinder(artifact), doubt)
+
+
+def _ambiguous_include(files: Mapping[str, str]) -> str:
+    """Name an ``include`` that fits several different files equally well, or ``""``.
+
+    The front end looks beside the including file, then for the path as written, then takes
+    the first file of that name.
+    """
+    texts = {PurePosixPath(Path(name).as_posix()): text for name, text in files.items()}
+    for path, text in texts.items():
+        for target in _INCLUDE.findall(blank_comments(text)):
+            direct = {normpath(path.parent / target), normpath(target)}
+            if any(normpath(p) in direct for p in texts):
+                continue
+            name = PurePosixPath(target).name
+            if len({t for p, t in texts.items() if p.name == name}) > 1:
+                return f'{path}: `include "{target}" fits several files'
+    return ""
 
 
 def _yosys(tools: Toolchain, folder: Path, name: str, script: str, timeout: float) -> RunResult:
@@ -111,16 +140,33 @@ def _elaborate(
     tools: Toolchain,
     config: FormalConfig,
     folder: Path,
-) -> tuple[Instrumented, list[Hit]] | str:
+) -> _Elaborated | str:
     """Write ``full.il`` with all condition wires; returns an error text on failure."""
-    folder.mkdir()
+    folder.mkdir(parents=True)
     prepared = instrument(design.artifact, conditions, design.unit.text)
-    (folder / "design.v").write_text(prepared.text, encoding="utf-8", newline="\n")
-    script = elaborate_script(design.artifact.top_module, missing_modules(design.artifact))
-    run = _yosys(tools, folder, "elaborate", script, config.elaborate_timeout)
+    for name, text in (("design.v", prepared.text), ("select.v", WIDE_SELECT)):
+        (folder / name).write_text(text, encoding="utf-8", newline="\n")
+    top, missing = design.artifact.top_module, missing_modules(design.artifact)
+    start = time.perf_counter()
+    if may_float(prepared.text):
+        script = read_script(top, missing) + "write_rtlil raw.il\n"
+        run = _yosys(tools, folder, "read", script, config.elaborate_timeout)
+        if not run.ok:
+            return _failure("elaboration", run)
+        log = run.output
+        raw = (folder / "raw.il").read_text(encoding="utf-8")
+        (folder / "raw.il").write_text(release_floating(raw), encoding="utf-8", newline="\n")
+        script = "read_rtlil raw.il\n" + reduce_script(prepared.unloaded)
+        left = max(1.0, config.elaborate_timeout - (time.perf_counter() - start))
+        run = _yosys(tools, folder, "elaborate", script, left)
+    else:
+        script = elaborate_script(top, missing, prepared.unloaded)
+        run = _yosys(tools, folder, "elaborate", script, config.elaborate_timeout)
+        log = run.output
     if not run.ok:
         return _failure("elaboration", run)
-    return prepared, parse_hits((folder / "hits.txt").read_text(encoding="utf-8"))
+    hits = parse_hits((folder / "hits.txt").read_text(encoding="utf-8"))
+    return _Elaborated(prepared, hits, implicit_names(log))
 
 
 def _run_abstract(
@@ -148,7 +194,8 @@ def _run_abstract(
     elif re.search(r"^Found [1-9]\d* SCCs\.", log("loops.txt"), re.MULTILINE):
         obstacle = "the cone has a combinational loop"
     if "no model found: SUCCESS" in run.output:
-        return _Abstract(False, "")
+        # A proof that rests on an undefined value is none.
+        return _Abstract(False, undefined_left(log("cut.il")))
     if "model found: FAIL" not in run.output:
         return _Abstract(None, "cut-point run timed out in the SAT solver")
     values = re.findall(r"argus_sig_\d+_(\d+)\s.*\s([01x]+)\s*$", run.output, re.MULTILINE)
@@ -242,24 +289,45 @@ def _read_witness(
         raise ValueError("the trace does not contain the hit")
     step = int(vcd.value("smt_step", fire) or "0", 2)
     index = hits[0].condition
+    cycle = (step - skipped) // factor
     for hit in hits:
         prefix = f"argus_harness.dut.{hit.prefix}"
+        if f"{prefix}argus_cond_{index}" not in vcd.widths:
+            continue
         if vcd.value(f"{prefix}argus_cond_{index}", fire) == "1":
             values = {
                 name: to_literal(bits)
                 for k, name in enumerate(signals)
-                if (bits := vcd.value(f"{prefix}argus_sig_{index}_{k}", fire)) is not None
+                if f"{prefix}argus_sig_{index}_{k}" in vcd.widths
+                and (bits := vcd.value(f"{prefix}argus_sig_{index}_{k}", fire)) is not None
             }
-            return Witness("", (step - skipped) // factor, values, hit.instance)
-    raise ValueError("no instance of the condition holds in the trace")
+            return Witness("", cycle, values, hit.instance)
+    return Witness("", cycle)  # the trace is valid, only the instance has an unknown name
 
 
 # -------------------------------------------------------------------------------- checks
+def _never_after_an_edge(folder: Path, cone: Cone) -> bool:
+    """Whether the runs of :func:`step_script` refuted the condition.
+
+    A design with start values is also in a known state before the first edge. Without them
+    the registers hold nothing in particular there, and that state is not considered.
+    """
+    needed = ["step.txt", *(["power_up.txt"] if cone.preset_bits else [])]
+    return all(
+        "no model found: SUCCESS" in (folder / name).read_text(encoding="utf-8", errors="replace")
+        for name in needed
+    )
+
+
+def _uses(expr: str, name: str) -> bool:
+    return re.search(rf"(?<![\w$.]){re.escape(name)}(?![\w$])", re.sub(r"\s", "", expr)) is not None
+
+
 def _solve(
     design: _Design,
     condition: Condition,
     index: int,
-    elaborated: tuple[Instrumented, list[Hit]],
+    elaborated: _Elaborated,
     tools: Toolchain,
     config: FormalConfig,
     folder: Path,
@@ -274,8 +342,12 @@ def _solve(
         notes = "; ".join(text for text in (detail, *prepared.notes) if text)
         return CoverResult(status, time.perf_counter() - start, depth, witness, notes)
 
-    def refuted(detail: str) -> CoverResult:
-        hazard = blocking_hazard(design.artifact, condition)
+    def refuted(detail: str, doubt: str) -> CoverResult:
+        """``unreachable``, unless something about the design or the proof is uncertain."""
+        doubt = doubt or design.doubt
+        if doubt:
+            return result("unknown", f"never true in the model, but {doubt}")
+        hazard = design.finder.hazard(condition)
         if not hazard:
             return result("unreachable", detail)
         names = ", ".join(sorted(hazard))
@@ -283,25 +355,39 @@ def _solve(
             "unknown", f"never true at the end of the block, but {names} changes inside it"
         )
 
-    prepared, all_hits = elaborated
-    hits = [h for h in all_hits if h.condition == index]
+    prepared = elaborated.prepared
+    last = design.artifact.module_spans[condition.module][1]
+    made_up = [
+        name
+        for line, name in elaborated.names
+        if line == last and _uses(prepared.expressions[index], name)
+    ]
+    if made_up:  # Yosys invents a one-bit net, whatever the name stands for
+        return result("unknown", f"{made_up[0]} is not a signal of module {condition.module!r}")
+    paths = [name for _, name in elaborated.names if "." in name]
+    doubt = f"the design uses the hierarchical name {paths[0]}" if paths else ""
+    hits = [h for h in elaborated.hits if h.condition == index]
     signals = prepared.signals[index]
     if not hits:
         return result("unknown", f"module {condition.module!r} is not instantiated below the top")
     folder.mkdir()
     abstract = _run_abstract(hits, signals, tools, config, folder)
     if abstract.hit is False:
-        return refuted("no value of the registers and inputs satisfies it")
+        return refuted(
+            "no value of the registers and inputs satisfies it", abstract.detail or doubt
+        )
     fallback = "reachable_under_abstraction" if abstract.hit else "unknown"
     if not (folder / "cone.json").is_file():
         return result(fallback, abstract.detail)
     cone = analyze_cone(json.loads((folder / "cone.json").read_text(encoding="utf-8")))
-    stepwise = cone.single_clock and cone.state_bits and not cone.preset_bits
-    if abstract.hit and stepwise and not abstract.obstacle:
+    if abstract.hit and cone.single_clock and cone.state_bits and not abstract.obstacle:
         limit = min(_STEP_SECONDS, config.abstract_timeout)
-        step = _yosys(tools, folder, "step", step_script(limit), limit + 10)
-        if step.ok and "no model found: SUCCESS" in step.output:
-            return refuted("no clock edge leads to it from any register state")
+        step = _yosys(tools, folder, "step", step_script(limit), 2 * limit + 10)
+        if step.ok and _never_after_an_edge(folder, cone):
+            return refuted(
+                "no clock edge leads to it from any register state",
+                undefined_left((folder / "step.il").read_text(encoding="utf-8")) or doubt,
+            )
     if not config.concrete:
         return result(fallback, abstract.detail)
     missing = missing_modules(design.artifact) if cone.free_values else []
@@ -425,7 +511,7 @@ def check_covers(
     with _Workdir(config) as workdir:
         start = time.perf_counter()
         try:
-            design = _load(files, top, config, workdir)
+            design = _load(files, top, config)
         except Exception as exc:  # noqa: BLE001 - pyverilog raises many types
             seconds = time.perf_counter() - start
             return [CoverResult("unknown", seconds, detail=_parse_problem(exc))] * len(conditions)
@@ -457,19 +543,45 @@ def check_cover(
 
 
 # -------------------------------------------------------------------------------- alerts
-def _alert_conditions(
-    design: _Design, finder: ConditionFinder, file: str, line: int, limit: int
-) -> list[Condition]:
+@dataclass
+class _Alert:
+    """An alert line, its conditions and what a proof about it would leave open."""
+
+    file: str
+    line: int
+    # Checked at once, and only if all of those are refuted.
+    first: list[Condition] = field(default_factory=list)
+    second: list[Condition] = field(default_factory=list)
+    unchecked: int = 0
+    unguarded: bool = False
+
+
+def _plan(design: _Design, file: str, line: int, limit: int) -> _Alert:
+    """Find the conditions of a line and split them into two rounds of at most ``limit``."""
     assert design.artifact.line_map is not None  # parse_sources always sets it
-    flat = design.artifact.line_map.flat_lines(Path(file).as_posix(), line)
-    found: dict[tuple[str, str], Condition] = {}
-    for lookup in (finder.at, finder.guards):
-        for number in flat:
-            for condition in lookup(number):
-                found.setdefault((condition.module, condition.expr), condition)
-        if found:
-            break
-    return list(found.values())[:limit]
+    alert = _Alert(file, line)
+    tests: dict[_Key, Condition] = {}
+    others: dict[_Key, Condition] = {}
+    for number in design.artifact.line_map.flat_lines(Path(file).as_posix(), line):
+        found = design.finder.line(number)
+        for condition in found.tests:
+            tests.setdefault(_key(design, condition), condition)
+        for condition in found.others:
+            others.setdefault(_key(design, condition), condition)
+        alert.unguarded |= found.unguarded
+    alert.first = list(tests.values())[:limit]
+    rest = [*tests.values()][limit:] + [c for key, c in others.items() if key not in tests]
+    alert.second = rest[:limit]
+    alert.unchecked = len(rest) - len(alert.second)
+    return alert
+
+
+_Key = tuple[str, str, frozenset[str]]
+
+
+def _key(design: _Design, condition: Condition) -> _Key:
+    """Conditions with the same key have the same result, wherever they are written."""
+    return condition.module, condition.expr, frozenset(design.finder.hazard(condition))
 
 
 def confirm_alerts(
@@ -482,7 +594,9 @@ def confirm_alerts(
     """Check the conditions behind scan alerts.
 
     An alert line is mapped to the conditions tested on it or, for a payload line, to the
-    innermost condition that guards it. Each distinct condition is checked once.
+    innermost conditions that guard it. If all of them are refuted, the conditions of other
+    code on the line, such as the other branch of a one-line ``if`` or ``?:``, are checked
+    too. Each distinct condition is checked once.
 
     Args:
         files: see :func:`check_cover`.
@@ -495,56 +609,89 @@ def confirm_alerts(
         One dict per alert, in order: ``file``, ``line``, ``status`` (the strongest status
         among its conditions), ``seconds``, ``detail``, ``witness`` and ``conditions`` (each
         with ``module``, ``expr`` and its own result). An alert without a condition is
-        ``unknown``. ``unreachable`` means that every condition was proved unreachable.
+        ``unknown``. ``unreachable`` means that every condition was proved unreachable and
+        that no code of the line runs without one; if that is not certain, for example
+        because of ``config.max_conditions``, the status is ``unknown``.
     """
     config = config or FormalConfig()
-    alerts = [(str(file), int(line)) for file, line in locations]
-    if not alerts:
+    places = [(str(file), int(line)) for file, line in locations]
+    if not places:
         return []
 
     def without_conditions(detail: str) -> list[dict[str, Any]]:
-        return [_alert(file, line, [], detail) for file, line in alerts]
+        return [_alert(file, line, [], detail) for file, line in places]
 
     try:
         tools = find_toolchain(config.oss_cad_suite)
         tools.solver(config.solver)
     except ToolsNotFoundError as exc:
         return without_conditions(str(exc))
+    results: dict[_Key, CoverResult] = {}
     with _Workdir(config) as workdir:
         try:
-            design = _load(files, top, config, workdir)
+            design = _load(files, top, config)
         except Exception as exc:  # noqa: BLE001 - pyverilog raises many types
             return without_conditions(_parse_problem(exc))
-        finder = ConditionFinder(design.artifact)
-        per_alert = [
-            _alert_conditions(design, finder, file, line, config.max_conditions)
-            for file, line in alerts
-        ]
-        distinct = {(c.module, c.expr): c for group in per_alert for c in group}
-        results = dict(
-            zip(
-                distinct,
-                _check(design, list(distinct.values()), tools, config, workdir, max_workers),
-                strict=True,
+        alerts = [_plan(design, file, line, config.max_conditions) for file, line in places]
+
+        def refuted(alert: _Alert) -> bool:
+            return bool(alert.first) and all(
+                results[_key(design, c)].status == "unreachable" for c in alert.first
             )
-        )
-    return [
-        _alert(file, line, [(c, results[c.module, c.expr]) for c in group], "")
-        for (file, line), group in zip(alerts, per_alert, strict=True)
-    ]
+
+        for name in ("first", "second"):
+            if name == "second":
+                for alert in alerts:
+                    if not refuted(alert):
+                        alert.second = []
+            wanted = {_key(design, c): c for alert in alerts for c in getattr(alert, name)}
+            wanted = {key: c for key, c in wanted.items() if key not in results}
+            found = _check(
+                design, list(wanted.values()), tools, config, workdir / name, max_workers
+            )
+            results.update(zip(wanted, found, strict=True))
+        return [
+            _alert(
+                alert.file,
+                alert.line,
+                [(c, results[_key(design, c)]) for c in (*alert.first, *alert.second)],
+                "",
+                _open_question(alert),
+            )
+            for alert in alerts
+        ]
+
+
+def _open_question(alert: _Alert) -> str:
+    """Why the line may still be active if all checked conditions were refuted."""
+    if alert.unguarded:
+        return "the line also holds code that no known condition guards"
+    if alert.unchecked:
+        return f"{alert.unchecked} further conditions of the line were not checked"
+    return ""
 
 
 def _alert(
-    file: str, line: int, checks: list[tuple[Condition, CoverResult]], problem: str
+    file: str,
+    line: int,
+    checks: list[tuple[Condition, CoverResult]],
+    problem: str,
+    question: str = "",
 ) -> dict[str, Any]:
-    """Aggregate the checks of one alert; the strongest status wins."""
+    """Aggregate the checks of one alert; the strongest status wins.
+
+    ``question`` turns ``unreachable`` into ``unknown``.
+    """
     best = min(checks, key=lambda pair: STATUSES.index(pair[1].status), default=None)
     chosen = best[1] if best is not None else None
+    status = chosen.status if chosen else "unknown"
     detail = chosen.detail if chosen else problem or "no condition tests or guards this line"
+    if status == "unreachable" and question:
+        status, detail = "unknown", f"no checked condition can hold, but {question}"
     return {
         "file": file,
         "line": line,
-        "status": chosen.status if chosen else "unknown",
+        "status": status,
         "seconds": round(sum(result.seconds for _, result in checks), 3),
         "detail": detail,
         "witness": chosen.to_dict()["witness"] if chosen else None,

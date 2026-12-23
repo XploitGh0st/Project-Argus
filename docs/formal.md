@@ -26,7 +26,7 @@ alerts = confirm_alerts(files, None, [("trojan.v", 11), ("trojan.v", 12)], Forma
 | --- | --- |
 | `reachable_from_reset` | A trace from reset makes the condition true. The VCD file is the witness; `cycle` counts from the end of reset. |
 | `reachable_under_abstraction` | Some value of the registers makes it true, but no trace was found within the depth and time limits. `detail` says which value, and why there is no trace. A deep counter trigger ends here. |
-| `unreachable` | Proved: no value of registers and inputs makes it true, or no clock edge can lead to such a value. |
+| `unreachable` | Proved: no value of registers and inputs makes it true, or neither the start values nor any clock edge can lead to such a value. For an alert, this holds for all code on the line. |
 | `unknown` | Tool missing, time limit, unreadable design or a case where a proof would not be sound. `detail` has the reason. |
 
 `reachable_*` does not mean "Trojan": ordinary conditions are reachable too. The status removes alerts that
@@ -40,6 +40,7 @@ cannot fire, and gives the reviewer an input sequence for those that can.
 3. **Cut-point run.** Every register, latch and memory output becomes a free value and one SAT query decides
    what is left. If a condition survives and the cone has a single clock, a second query asks whether it can
    hold one clock edge after an arbitrary state. This refutes tests of a register that can never load the value.
+   If registers of the cone have start values, the condition must also be false in the state they describe.
 4. **Concrete run.** `yosys-smtbmc` (the engine SymbiYosys uses) searches from reset, 30 cycles deep and at
    most 120 s by default. The VCD is parsed for the cycle and the values of the condition's signals.
 
@@ -56,21 +57,46 @@ cannot fire, and gives the reviewer an input sequence for those that can.
 
 ### Undefined values and proofs
 
-In the cut-point run every undefined value is free, so an `unreachable` verdict holds for all of them. These
-cases never give a proof:
+In the cut-point run every undefined value is free, so an `unreachable` verdict holds for all of them:
 
-- a combinational loop is cut, because a loop without a stable value would make any statement provable;
-- a net with several drivers gives `unknown`, as the solver would assume that they agree;
-- if the `always` block around the condition assigns one of its signals with `=`, the condition may have seen an
-  intermediate value, so `unreachable` becomes `unknown`;
-- outputs of undefined modules are free, and there is no concrete run.
+- `x` constants, undriven nets and outputs of undefined modules (which also rule out a concrete run);
+- released nets: a tri-state bus or an `inout` pin that the design drives with `z` can have any value;
+- memories that `$readmemh` or `$readmemb` fills, because the image is not read, even if an `initial` block
+  writes to them as well;
+- table entries without a value (`default: d = 8'hxx`) and bit selects outside a vector.
+
+These cases never give a proof. The first is cut and stays `reachable_under_abstraction`, the others are
+`unknown`:
+
+- a combinational loop, because a loop without a stable value would make any statement provable;
+- a net with several drivers, as the solver would assume that they agree;
+- an `always` or `initial` block that assigns one of the condition's signals with `=`, because the condition may
+  have seen an intermediate value;
+- a missing include file, or an include name that fits several different files;
+- hierarchical names (`u1.count`) in the design, for which Yosys makes up a one-bit net;
+- a division by a value that may be 0, and any undefined constant that is left in the cone.
+
+A proof makes three assumptions. Inputs, asynchronous resets included, change at most once per clock cycle.
+A register without a start value holds nothing in particular before the first clock edge or reset, and that state
+is not considered. Signals are 0 or 1: a simulator that also knows `x` and `z` can take an `else` or `casex`
+branch that hardware never takes.
 
 ## Lines and conditions
 
 `confirm_alerts` maps a line to the tests written on it: `if` and `?:` conditions, `case` items (with `casez` and
 `casex` wildcards), and 1-bit expressions assigned to a signal. A payload line has no test, so the innermost
 condition that guards it is used, negated for an `else` branch. A `case` item stands for its own match, without
-the priority of earlier items. An alert gets the strongest status among its conditions.
+the priority of earlier items; it is compared at the width and sign that all items of the `case` share. An alert
+gets the strongest status among its conditions.
+
+A line can hold more than its test. In `assign y = SAFE ? a : b;` with `SAFE = 0` the test never holds, but the
+line drives `y` all the time. If all tests of a line are refuted, Argus therefore also checks the guards of the
+other code on it, here `!(SAFE)`. The line is `unreachable` only if those are refuted too. It is `unknown` if some
+of its code has no guard that can be checked, or if more conditions are left than two rounds of `max_conditions`
+(4 by default) cover.
+
+A 1-bit assignment such as `assign fire = count == 9;` is judged by the value 1. If it is always 0, the line is
+`unreachable`, although the constant 0 is still driven.
 
 ## Tools
 
@@ -118,8 +144,9 @@ clean twin, and every condition on its Trojan lines. Result in
 | wb_conmax | 2 | 1 | 1 | 0 | 0 |
 | **All** | **44** | **23** | **20** | **1** | **0** |
 
-AES-T100, T200 and T300 are always active and have no trigger. The median time per design was 3.0 s for all its
-conditions, the maximum 144 s (AES-T2800).
+AES-T100, T200 and T300 are always active and have no trigger. The median time per design was 2.2 s for all its
+conditions, the maximum 180 s (AES-T2800). Of the 447 conditions on Trojan lines, 336 are reachable from reset, 110
+under abstraction and 1 is unreachable (the RS232-T400 trigger below).
 
 **The unreachable trigger is a defect of the benchmark.** RS232-T400 (`uart.v:86`) compares the result of a
 comparison, which is 0 or 1, with a concatenation of state constants that equals `8'h4C`. The Trojan can
@@ -146,4 +173,10 @@ all-zero power-up state.
   registers, genvars) are skipped, as are indexed part selects (`a[i +: 4]`), which PyVerilog misreads.
 - Level-sensitive counters (`always @(rst, data) count <= count + 1;`) count simulator events. They have no
   cycle-accurate hardware model, so they stay `reachable_under_abstraction`.
-- The images of `$readmemh` are not loaded; such a memory reads as free (cut-point run) or 0 (concrete run).
+- The images of `$readmemh` are not loaded; such a memory reads as free (cut-point run) or 0 (concrete run), so a
+  trace that depends on its content is weaker evidence. `detail` then says "memory image not loaded".
+- System tasks that only print, record or stop the simulation are removed. A design with another task that Yosys
+  does not know is `unknown`.
+
+Stored results carry `argus.formal.FORMAL_VERSION`, which changes whenever a check can give another answer for the
+same input.

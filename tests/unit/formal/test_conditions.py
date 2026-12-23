@@ -38,7 +38,7 @@ def test_payload_line_has_a_guard_but_no_condition(guards):
 
 def test_case_items(guards):
     wildcard = _exprs(conditions_at(guards, _line(guards, "8'b1???_0001")))
-    assert wildcard == ["(((a) & 8'b10001111) == 8'b10000001)"]
+    assert wildcard == ["(((a) | 8'b01110000) == 8'b11110001)"]
     assert _exprs(guards_at(guards, _line(guards, "y <= 8'd1"))) == wildcard
     assert _exprs(conditions_at(guards, _line(guards, "8'd4, 8'd5"))) == [
         "((a) == (8'd4)) || ((a) == (8'd5))"

@@ -7,9 +7,17 @@ the ``(file, line)`` alerts of a scan. See ``docs/formal.md`` for the method and
 from argus.formal.conditions import conditions_at, expr_text, guards_at
 from argus.formal.confirm import check_cover, check_covers, confirm_alerts
 from argus.formal.tools import Toolchain, ToolsNotFoundError, find_toolchain
-from argus.formal.types import STATUSES, Condition, CoverResult, FormalConfig, Witness
+from argus.formal.types import (
+    FORMAL_VERSION,
+    STATUSES,
+    Condition,
+    CoverResult,
+    FormalConfig,
+    Witness,
+)
 
 __all__ = [
+    "FORMAL_VERSION",
     "STATUSES",
     "Condition",
     "CoverResult",

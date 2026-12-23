@@ -24,7 +24,7 @@ from typing import Any
 
 from pyverilog.vparser import ast as vast
 
-from argus.formal import Condition, FormalConfig, check_cover
+from argus.formal import FORMAL_VERSION, Condition, FormalConfig, check_cover
 from argus.formal.conditions import ConditionFinder
 from argus.formal.vcd import VcdTrace, parse_vcd
 from argus.frontend import parse_sources
@@ -174,6 +174,7 @@ def main() -> int:
     document = {
         "description": "Icarus Verilog replay of the Trust-Hub trigger witnesses",
         "command": "python scripts/eval/formal_replay.py",
+        "formal_version": FORMAL_VERSION,
         "summary": summary,
         "designs": rows,
     }

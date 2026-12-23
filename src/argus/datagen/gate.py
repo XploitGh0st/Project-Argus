@@ -42,7 +42,7 @@ __all__ = [
 #: Bump when a verdict on an unchanged candidate can change; part of the gate's cache key.
 GATE_VERSION = 1
 #: The same for the formal check.
-FORMAL_VERSION = 1
+FORMAL_VERSION = 2
 
 _STEPS_BEFORE_FORCE = 200
 _ANALYSIS_SECONDS = 20.0

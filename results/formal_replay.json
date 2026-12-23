@@ -1,6 +1,7 @@
 {
   "description": "Icarus Verilog replay of the Trust-Hub trigger witnesses",
   "command": "python scripts/eval/formal_replay.py",
+  "formal_version": "2",
   "summary": {
     "witnesses": 23,
     "confirmed_as_is": 19,
