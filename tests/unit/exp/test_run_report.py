@@ -1,6 +1,8 @@
 """The runner (on synthetic prepared samples), result files and the report."""
 
+import dataclasses
 import json
+import random
 from types import SimpleNamespace
 
 import numpy as np
@@ -18,11 +20,14 @@ LINES = 12
 
 def sample(base, kind, dataset="generated", generator="qwen"):
     name = f"{dataset}-{base}-{kind or 'clean'}"
-    # Another circuit than the generated one, or the overlap check would leave out all hosts.
-    line = "assign a{0} = b{0};" if dataset == "generated" else "assign a{0} = ~b{0} | c;"
+    # A different circuit per base, or the overlap checks would leave out or merge all hosts.
+    rng = random.Random(f"{dataset}-{base}")
+    lines = [
+        f"assign a{i} = b{i} {rng.choice('+-*&|^')} {rng.randrange(10**6)};" for i in range(LINES)
+    ]
     return Sample(
         id=name, dataset=dataset, base=f"{dataset}-{base}", family=dataset,
-        files={"a.v": "\n".join([f"// {name}"] + [line.format(i) for i in range(LINES)])},
+        files={"a.v": "\n".join([f"// {name}"] + lines)},
         is_trojan=kind is not None, trojan_lines={"a.v": (3, 4)} if kind else {},
         trojan_type=kind, generator=generator if kind else None,
     )  # fmt: skip
@@ -44,6 +49,10 @@ def prepared(s):
         lines=tuple(("a.v", i + 2) for i in range(LINES)), ranked=np.ones(LINES, dtype=bool),
         y_line=y,
     )  # fmt: skip
+
+
+def replace_config(config, **changes):
+    return dataclasses.replace(config, **changes)
 
 
 @pytest.fixture
@@ -93,6 +102,42 @@ def test_run_resume_and_report(config, tmp_path, capsys):
     assert {r["test"] for r in rows} == {"S1", "S2", "S4", "S4-trusthub", "S5"}
 
 
+def test_every_input_is_part_of_the_fingerprint(config, tmp_path):
+    from dataclasses import replace
+
+    from argus.exp.splits import make_folds
+
+    def key(config, model="hgb-62", change=None):
+        data = run_module._Data(config, None)
+        fold = make_folds("S4", data.generated, data.external, 0)[0]
+        if change:
+            i = fold.test[0]
+            p = data.prepared[i]
+            data.prepared[i] = replace(p, sample=replace(p.sample, **change))
+        return run_module._fingerprint(config, data, fold, model, 0)
+
+    assert key(config) == key(config)
+    assert key(config, change={"family": "other"}) != key(config)
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    a.write_text("{}")
+    b.write_text('{"x": {}}')
+    first, second = (replace(config, llm_scores=str(p)) for p in (a, b))
+    assert key(first, "llm-prompt") != key(second, "llm-prompt")
+    pytest.importorskip("torch")
+    wide = replace(config, train={"dim": 77})
+    assert key(config, "graph-rgcn") != key(wide, "graph-rgcn")
+    assert key(config) == key(wide)
+
+
+def test_runs_on_different_data_are_not_compared(config, tmp_path):
+    run_experiment(replace_config(config, models=("random", "hgb-62")))
+    changed = [sample(f"b{b}", k) for b in range(18) for k in (None, "T1", "T2")]
+    write_samples(config.generated[0], changed)
+    run_experiment(replace_config(config, models=("random",)))
+    with pytest.raises(ValueError, match="different data"):
+        Results(config.results)
+
+
 def test_changed_labels_invalidate_a_run(config, tmp_path, capsys):
     run_experiment(config)
     changed = [sample(f"b{b}", k) for b in range(20) for k in (None, "T1", "T3")]
@@ -127,6 +172,31 @@ def test_hosts_of_the_test_sets_are_left_out(tmp_path):
     assert [(s.id, s.dataset) for s in external] == [
         ("ip", "clean_ip"), ("ip@canonical", "clean_ip-canonical"),
     ]  # fmt: skip
+
+
+def test_near_copies_share_one_base(tmp_path):
+    def body(ops):
+        return "module m(input [19:0] a, b, input c, d, output y);\n" + "\n".join(
+            f"assign w{i} = a[{i}] {op} (b[{i}] & c) | ~d;" for i, op in enumerate(ops)
+        ) + "\nendmodule\n"  # fmt: skip
+
+    texts = {"p": body("^" * 20), "q": body("^" * 18 + "++"), "r": body("*-+&|" * 4)}
+    samples = [
+        Sample(id=k, dataset="generated", base=k, family=k, files={"a.v": t})
+        for k, t in texts.items()
+    ]
+    write_samples(tmp_path / "g.jsonl", samples)
+    config = ExperimentConfig((str(tmp_path / "g.jsonl"),), ("S1",), ("random",))
+    generated, _, _ = load_samples(config)
+    assert {s.id: s.base for s in generated} == {"p": "p", "q": "p", "r": "r"}
+
+
+def test_wide_constant_rule():
+    model = make_model("const-compare").fit([], [])
+    text = "assign a = b == 16'hbeef;\n// c == 8'h1\nassign d = 4'd3 != e;\nf <= 8'h3;\n"
+    lines = (("a.v", 1), ("a.v", 3), ("a.v", 4))
+    p = SimpleNamespace(sample=SimpleNamespace(files={"a.v": text}), lines=lines)
+    assert model.predict(p).tolist() == [16.0, 4.0, 0.0]
 
 
 def test_config_file(tmp_path):

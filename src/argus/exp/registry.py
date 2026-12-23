@@ -8,16 +8,29 @@ permuted labels, as the leakage control.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass, fields, replace
+from dataclasses import asdict, dataclass, fields, replace
 from typing import Any, Protocol
 
 import numpy as np
 
 from argus.exp.prepare import Prepared
 
-__all__ = ["DESCRIPTIONS", "Detector", "ModelSpec", "SHUFFLED", "VARIANTS", "make_model", "needs"]
+__all__ = [
+    "DESCRIPTIONS",
+    "MODEL_VERSION",
+    "SHUFFLED",
+    "VARIANTS",
+    "Detector",
+    "ModelSpec",
+    "make_model",
+    "needs",
+    "settings",
+]
 
 SHUFFLED = "shuffled"
+
+#: Bump when the code of any model changes its predictions; finished runs are then repeated.
+MODEL_VERSION = 1
 
 
 class Detector(Protocol):
@@ -42,6 +55,7 @@ class ModelSpec:
 DESCRIPTIONS: dict[str, ModelSpec] = {
     "random": ModelSpec("Random ranking (chance level)"),
     "rarity": ModelSpec("FANCI-style rarity ranking"),
+    "const-compare": ModelSpec("Hand-written rule: comparison with a wide constant"),
     "llm-prompt": ModelSpec("Prompted open LLM (zero-shot)"),
     "hgb-62": ModelSpec("HGB, 62 Phase 1 features (Phase 1 M1, exact labels)"),
     "rgcn-62": ModelSpec(
@@ -90,6 +104,23 @@ def needs(name: str) -> bool:
     return _parse(name)[0].text
 
 
+def _train_config(name: str, train: Mapping[str, Any] | None) -> Any:
+    from argus.ml.options import GraphOptions
+    from argus.ml.train import TrainConfig
+
+    spec, changes = _parse(name)
+    values = {**(train or {}), **(spec.network or {}), **changes}
+    inputs = {f.name for f in fields(GraphOptions)}
+    options = GraphOptions(**{k: v for k, v in values.items() if k in inputs})
+    config = TrainConfig(**{k: v for k, v in values.items() if k not in inputs})
+    return replace(config, options=options)
+
+
+def settings(name: str, train: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    """Every setting of a network, defaults included; empty for the other models."""
+    return asdict(_train_config(name, train)) if _parse(name)[0].network is not None else {}
+
+
 def make_model(
     name: str, train: Mapping[str, Any] | None = None, llm_scores: str | None = None
 ) -> Detector:
@@ -102,16 +133,10 @@ def make_model(
     """
     from argus.ml import baselines
 
-    spec, changes = _parse(name)
-    if spec.network is not None:
-        from argus.ml.options import GraphOptions
-        from argus.ml.train import FusionModel, TrainConfig
+    if _parse(name)[0].network is not None:
+        from argus.ml.train import FusionModel
 
-        settings = {**(train or {}), **spec.network, **changes}
-        inputs = {f.name for f in fields(GraphOptions)}
-        options = GraphOptions(**{k: v for k, v in settings.items() if k in inputs})
-        config = TrainConfig(**{k: v for k, v in settings.items() if k not in inputs})
-        return FusionModel(replace(config, options=options))
+        return FusionModel(_train_config(name, train))
     base = name.split("/")[0]
     if base == "llm-prompt":
         if llm_scores is None:
@@ -120,6 +145,7 @@ def make_model(
     simple: dict[str, Any] = {
         "random": baselines.RandomRanking,
         "rarity": baselines.RarityRanking,
+        "const-compare": baselines.ConstantCompare,
         "hgb-62": lambda: baselines.NodeBoosting("legacy"),
         "hgb-v2": lambda: baselines.NodeBoosting("v2"),
         "text-hgb": baselines.LineBoosting,

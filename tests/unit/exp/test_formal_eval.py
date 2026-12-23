@@ -37,6 +37,15 @@ def test_check_summarize_and_resume(tmp_path, monkeypatch):
     assert row["true_alert_survival"] == 1.0
     formal_eval.check_designs(samples, scores, tmp_path / "o.json")
     assert len(calls) == 2
+    # Another ranking, as after a new training, is checked again.
+    scores["t"] = scores["t"][::-1].copy()
+    formal_eval.check_designs(samples, scores, tmp_path / "o.json")
+    assert len(calls) == 3 and calls[2][0] == ("m.v", 8)
+    # The summary covers the given designs, not everything in the file.
+    only = formal_eval.check_designs(samples[:1], scores, tmp_path / "o.json")
+    assert only["summary"]["all"]["designs"] == 1
+    scores["t"] = scores["t"][::-1].copy()
+    doc = formal_eval.check_designs(samples, scores, tmp_path / "o.json")
     assert json.loads((tmp_path / "o.json").read_text())["summary"] == doc["summary"]
 
 

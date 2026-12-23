@@ -3,15 +3,19 @@
 import pytest
 
 from argus.exp import report
-from argus.exp.claims import MISSING, PRIMARY, verdicts
+from argus.exp.claims import MISSING, PRIMARY, controls, verdicts
 from argus.exp.report import Cell
 
 
 class FakeResults:
     n_resamples = 10
 
-    def __init__(self, means):
+    def __init__(self, means, complete=True):
         self.means = means
+        self.all_runs = complete
+
+    def complete(self, test, model):
+        return self.all_runs
 
     def cells(self, test, model):
         mean = self.means.get(test)
@@ -51,6 +55,20 @@ def test_partial_negative_and_missing(monkeypatch):
     assert found["H4"] == "Not supported"
     assert found["H5"] == "Supported only on S3, S4 Trust-Hub"
     assert found["H6"] == "Not supported"
+
+
+def test_controls(monkeypatch):
+    found = {"S1": (0.01, -0.1, 0.1), "S2": (0.04, 0.01, 0.06), "S3": (0.2, 0.1, 0.3)}
+    monkeypatch.setattr(report, "paired_difference", lambda *a: found.get(a[1]))
+    rows = controls(FakeResults({}), ("argus/shuffled",))
+    assert [row[-1] for row in rows] == ["Pass", "Pass", "FAIL", MISSING]
+
+
+def test_nothing_is_decided_from_some_of_the_seeds(monkeypatch):
+    monkeypatch.setattr(report, "paired_difference", lambda *a: (0.1, 0.05, 0.2))
+    means = {"S1": 0.9, "S2": 0.8, "S3": 0.7, "S4-trusthub": 0.5}
+    rows = verdicts(FakeResults(means, complete=False), "argus", None)
+    assert {row[3] for row in rows} == {MISSING}
 
 
 @pytest.mark.parametrize("means", [{}, {"S1": 0.9}])

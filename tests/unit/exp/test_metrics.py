@@ -125,3 +125,19 @@ def test_bootstrap_is_wider_when_bases_are_shared():
     same = [DesignResult(r.design, f"b{i % 4}", r.is_trojan, r.scores, r.labels)
             for i, r in enumerate(results)]  # fmt: skip
     assert set(bootstrap_ci([run_of(alone)], 200)) == set(bootstrap_ci([run_of(same)], 200))
+
+
+def test_recall_on_lines_with_a_node():
+    scores = np.zeros(40)
+    scores[[3, 4]] = 1.0
+    labels = np.zeros(40, dtype=int)
+    labels[[3, 10, 11]] = 1
+    has_node = np.ones(40, dtype=bool)
+    has_node[[10, 11]] = False
+    result = DesignResult("d", "b", True, scores, labels, "g", has_node)
+    metrics = summarize([result])
+    assert metrics["line_top5pct_recall"] == pytest.approx(1 / 3)
+    assert metrics["line_top5pct_recall_on_nodes"] == 1.0
+    # A design without such a line has no value and does not count in the mean.
+    nothing = DesignResult("e", "c", True, scores, labels, "g", np.zeros(40, dtype=bool))
+    assert summarize([result, nothing])["line_top5pct_recall_on_nodes"] == 1.0

@@ -5,6 +5,8 @@ Definitions:
 * **Design score**: mean of the ``k`` largest line scores of a design.
 * **Top-p% line recall**: share of a design's Trojan lines among its highest ``p`` percent of
   ranked lines (at least one line); averaged over designs with a Trojan.
+* **Top-5% recall, lines with a node**: the same over the Trojan lines that carry a graph node.
+  Models that score only nodes cannot find the others, so this compares them on equal terms.
 * **Hit@n**: share of Trojan designs with at least one Trojan line among the top ``n`` lines.
 * **FPR at 90% recall**: smallest false-positive rate over design thresholds that find at
   least 90% of the Trojan designs.
@@ -22,6 +24,7 @@ import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 __all__ = [
+    "METRIC_VERSION",
     "DesignRecord",
     "DesignResult",
     "Run",
@@ -35,6 +38,10 @@ __all__ = [
 ]
 
 
+#: Bump when a metric changes; finished runs are then repeated.
+METRIC_VERSION = 2
+
+
 @dataclass(frozen=True)
 class DesignResult:
     """Scores of one test design (ranked lines only)."""
@@ -45,6 +52,7 @@ class DesignResult:
     scores: np.ndarray
     labels: np.ndarray
     group: str = ""
+    has_node: np.ndarray | None = None
 
     @property
     def n_trojan_lines(self) -> int:
@@ -64,6 +72,15 @@ def trojan_ranks(result: DesignResult) -> np.ndarray:
     """1-based ranks of the Trojan lines, ties broken against them, ascending."""
     order = np.lexsort((result.labels, -result.scores))
     return np.flatnonzero(result.labels[order] == 1) + 1
+
+
+def _recall_on_nodes(result: DesignResult, budget: int) -> float:
+    """Recall within ``budget`` lines over the Trojan lines with a graph node; NaN without any."""
+    if result.has_node is None:
+        return float("nan")
+    order = np.lexsort((result.labels, -result.scores))
+    wanted = (result.labels[order] == 1) & result.has_node[order]
+    return float(wanted[:budget].sum() / wanted.sum()) if wanted.any() else float("nan")
 
 
 def best_f1_threshold(labels: np.ndarray, scores: np.ndarray) -> float:
@@ -96,6 +113,8 @@ def _line_row(result: DesignResult) -> dict[str, float]:
     for percent in (1, 5):
         budget = max(1, int(np.ceil(n * percent / 100)))
         row[f"line_top{percent}pct_recall"] = float(np.mean(ranks <= budget))
+        if percent == 5:
+            row["line_top5pct_recall_on_nodes"] = _recall_on_nodes(result, budget)
     for top in (1, 5, 10):
         row[f"line_hit_at_{top}"] = float(ranks[0] <= top)
     # Recall when the budget is exactly the number of Trojan lines.
@@ -154,8 +173,9 @@ class _Table:
         rows = [r.lines for r in run.records]
         names = next((list(row) for row in rows if row), [])
         self.line_names = names
-        self.has_lines = np.array([bool(row) for row in rows], dtype=float)
-        self.line_values = np.array([[row.get(n, 0.0) for n in names] for row in rows])
+        values = np.array([[row.get(n, np.nan) for n in names] for row in rows])
+        self.line_known = np.isfinite(values).astype(float)
+        self.line_values = np.nan_to_num(values)
         self.order = np.argsort(-self.scores, kind="stable")
         ordered = self.scores[self.order]
         # First index of every run of equal scores, highest scores first.
@@ -195,8 +215,7 @@ class _Table:
                 design_fpr=fpr,
             )
         if self.line_names:
-            n = weights @ self.has_lines
-            means = _divide(weights @ self.line_values, n[:, None])
+            means = _divide(weights @ self.line_values, weights @ self.line_known)
             out.update({name: means[:, i] for i, name in enumerate(self.line_names)})
         return out
 

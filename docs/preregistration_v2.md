@@ -83,3 +83,25 @@ and its results do not show generalization to new hosts.
    hypothesis. Reason: a difference between the two shows how much the source style matters.
 3. **H4 test set.** The alerts are those of Argus with seed 0 on infected designs of S1 and S4, all
    datasets pooled. Reason: the original text did not name the designs.
+
+**2026-12-23, after a code review and still before any v2 model was trained on real data**
+
+4. **Near-copies of a host stay together.** The filter that should have removed near-duplicate hosts from
+   the generated set was faulty. Generated hosts that share at least half of their token shingles, in either
+   direction, now form one group, and splits and bootstrap treat a group as one base design.
+5. **Bootstrap unit of the external sets.** Designs are resampled by host family: Trust-Hub by its four
+   hosts (two versions of the AES host had counted as two), GHOST by host, clean IP by source repository.
+6. **Same notation everywhere.** Constants and redundant parentheses are written in one way in clean,
+   infected and external designs before a model sees the text. The inserted code had used one style that
+   its hosts rarely use.
+7. **A rule as a baseline.** `const-compare` marks lines that compare with a constant and scores them by its
+   width. Most generated triggers contain such a comparison, so this shows how much needs no learning.
+8. **Control rule.** The design score takes the highest lines, so it depends on the design's length and
+   chance is not exactly 0.5. The shuffled controls are compared with `random` on the same designs instead
+   of with 0.5. A control passes if the interval of the difference includes 0 or the difference is below
+   0.05, for line AUROC and design AUROC on S1 to S3 and S4 Trust-Hub.
+9. **Lines without a graph node.** `hgb-62`, `hgb-v2` and `rarity` score graph nodes and cannot find Trojan
+   lines without one. Top-5% recall over the lines that have a node is reported in addition for all models.
+   H6 is still decided on the primary metric; the report says if the other metric disagrees.
+10. **Completeness.** A hypothesis is decided only when all five seeds and all folds of the models it
+    compares are present.

@@ -9,6 +9,7 @@ threshold was chosen on validation data when the model was trained.
 
 from __future__ import annotations
 
+import re
 import tempfile
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -16,7 +17,16 @@ from typing import Any
 
 import numpy as np
 
-__all__ = ["DEFAULT_CHECKPOINT", "GRAPH_CHECKPOINT", "detect", "format_report", "rerank"]
+from argus.frontend.source import HEADER_SUFFIXES, load_sources
+
+__all__ = [
+    "DEFAULT_CHECKPOINT",
+    "GRAPH_CHECKPOINT",
+    "detect",
+    "format_report",
+    "load_design",
+    "rerank",
+]
 
 #: The released model in a source checkout.
 DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / "models" / "v2" / "model.pt"
@@ -32,6 +42,40 @@ _FORMAL_ORDER = {
 }
 
 
+_TESTBENCH = re.compile(r"(^test|^tb|_tb$|_test$)", re.IGNORECASE)
+
+
+def load_design(target: str | Path) -> tuple[dict[str, str], list[str]]:
+    """Read a Verilog file, or all Verilog and header files below a folder.
+
+    Args:
+        target: a file, or a folder; in a folder, files that look like testbenches are skipped.
+
+    Returns:
+        File name (relative to the folder) to text in sorted order, and folders in which
+        ``include`` files outside the design may lie.
+
+    Raises:
+        FileNotFoundError: the path does not exist.
+        ValueError: there is no Verilog file.
+    """
+    path = Path(target).resolve()
+    if not path.exists():
+        raise FileNotFoundError(f"{target} does not exist")
+    if path.is_file():
+        return {path.name: path.read_text(encoding="utf-8", errors="replace")}, [str(path.parent)]
+    files = {
+        f.relative_to(path).as_posix(): f.read_text(encoding="utf-8", errors="replace")
+        for f in sorted(path.rglob("*"))
+        if f.is_file()
+        and f.suffix.lower() in (".v", *HEADER_SUFFIXES)
+        and not _TESTBENCH.search(f.stem)
+    }
+    if not any(name.lower().endswith(".v") for name in files):
+        raise ValueError(f"no Verilog file in {target} (testbenches are skipped)")
+    return files, []
+
+
 def rerank(alerts: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     """Move alerts whose conditions are proved unreachable to the end.
 
@@ -42,12 +86,12 @@ def rerank(alerts: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{**alert, "rank": i} for i, alert in enumerate(ordered, start=1)]
 
 
-def _embed(files: Mapping[str, str], model_key: str, root: Path) -> Any:
+def _embed(files: Mapping[str, str], model_key: str, root: Path, device: str | None) -> Any:
     from argus.text.embed import create_embedder, embed_designs, load_embeddings
 
     found = load_embeddings(files, model_key, root)
     if found is None:
-        embed_designs([files], create_embedder(model_key), root)
+        embed_designs([files], create_embedder(model_key, device=device), root)
         found = load_embeddings(files, model_key, root)
     if found is None:
         raise ValueError("the design has no code lines")
@@ -83,8 +127,8 @@ def detect(
 
     Returns:
         A JSON-ready report with ``verdict`` (``suspicious`` or ``no_finding``), ``score``,
-        ``threshold`` and ``alerts`` (rank, file, line, code, score and, with ``confirm``, the
-        formal result).
+        ``threshold``, ``warnings`` (such as a missing include) and ``alerts`` (rank, file, line,
+        code, score and, with ``confirm``, the formal result).
 
     Raises:
         FileNotFoundError: the checkpoint does not exist.
@@ -99,7 +143,8 @@ def detect(
     if not Path(checkpoint).is_file():
         raise FileNotFoundError(f"no model at {checkpoint}")
     model, extra = FusionModel.load(checkpoint, device)
-    graph = build_graph(dict(files), top, include_dirs=include_dirs)
+    unit = load_sources(dict(files), include_dirs)
+    graph = build_graph(unit, top)
     sample = Sample(
         id="scan", dataset="scan", base="scan", family="scan", files=dict(files), is_trojan=False
     )
@@ -109,7 +154,7 @@ def detect(
     text = None
     if model.config.options.use_text:
         with tempfile.TemporaryDirectory() as temporary:
-            text = _embed(files, extra["embeddings"], Path(embeddings_root or temporary))
+            text = _embed(files, extra["embeddings"], Path(embeddings_root or temporary), device)
     scores = model.predict(prepared, text)
     score = design_score(scores[prepared.ranked], model.config.top_k)
     limit = float(extra["threshold"]) if threshold is None else threshold
@@ -145,6 +190,7 @@ def detect(
         "model": str(checkpoint),
         "nodes": len(graph.nodes),
         "lines": int(prepared.ranked.sum()),
+        "warnings": list(unit.warnings),
         "alerts": alerts,
     }
 
@@ -155,6 +201,7 @@ def format_report(report: Mapping[str, Any]) -> str:
         f"top module : {report['top_module']} ({report['lines']} lines, {report['nodes']} nodes)",
         f"verdict    : {report['verdict']} "
         f"(score {report['score']:.4f}, threshold {report['threshold']:.4f})",
+        *(f"warning    : {w}" for w in report["warnings"]),
         "",
         "Most suspicious lines:",
     ]

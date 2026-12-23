@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 
-from argus.exp.claims import verdicts
+from argus.exp.claims import controls, verdicts
 from argus.exp.figures import write_figures
 from argus.exp.metrics import DesignRecord, Run, bootstrap_ci, run_metrics
 from argus.exp.registry import DESCRIPTIONS, VARIANTS
@@ -38,6 +38,7 @@ METRICS: dict[str, tuple[str, bool]] = {
     "line_pr_auc": ("Line PR-AUC", True),
     "line_top1pct_recall": ("Top-1% recall", True),
     "line_top5pct_recall": ("Top-5% recall", True),
+    "line_top5pct_recall_on_nodes": ("Top-5% recall, lines with a node", True),
     "line_hit_at_1": ("Hit@1", True),
     "line_hit_at_5": ("Hit@5", True),
     "line_hit_at_10": ("Hit@10", True),
@@ -50,7 +51,7 @@ DESIGN_COLUMNS = (
 )  # fmt: skip
 LINE_COLUMNS = (
     "line_auroc", "line_pr_auc", "line_top1pct_recall", "line_top5pct_recall",
-    "line_hit_at_1", "line_hit_at_5", "line_hit_at_10",
+    "line_top5pct_recall_on_nodes", "line_hit_at_1", "line_hit_at_5", "line_hit_at_10",
 )  # fmt: skip
 
 #: Test sets: name -> (split directory, datasets kept from the test records, title).
@@ -73,6 +74,11 @@ TESTS: dict[str, tuple[str, tuple[str, ...] | None, str]] = {
     ),
     "S5": ("S4", ("clean_ip",), "S5 clean real IP"),
 }
+
+
+#: What the pre-registration asks for: the folds of each split and the seeds.
+N_FOLDS = {"S1": 1, "S2": 4, "S3": 2, "S4": 1}
+SEEDS = (0, 1, 2, 3, 4)
 
 
 @dataclass(frozen=True)
@@ -103,7 +109,21 @@ class Results:
         for path in sorted(Path(root).glob("*/*/*/seed*.json.gz")):
             doc, run = load_run(path)
             self.runs.setdefault((doc["split"], doc["model"]), []).append((doc, run))
+        self._check_same_data()
         self._cells: dict[tuple[str, str], dict[str, Cell]] = {}
+
+    def _check_same_data(self) -> None:
+        """All models of a split, fold and seed must have seen the same designs and labels."""
+        seen: dict[tuple[str, str, int], tuple[str, str]] = {}
+        for (split, model), runs in self.runs.items():
+            for doc, _ in runs:
+                key = (split, doc["fold"], doc["seed"])
+                first, data = seen.setdefault(key, (model, doc["data_key"]))
+                if data != doc["data_key"]:
+                    raise ValueError(
+                        f"{split}/{doc['fold']} seed {doc['seed']}: {model} and {first} were run "
+                        "on different data; run `argus exp run` again for both"
+                    )
 
     def models(self, split: str) -> list[str]:
         """Models with at least one run on a split, in registry order."""
@@ -126,6 +146,14 @@ class Results:
             if records:
                 out.append((doc, Run(records, run.threshold)))
         return out
+
+    def complete(self, test: str, model: str) -> bool:
+        """Whether a model has all registered seeds and folds of a test set."""
+        found = {(d["fold"], d["seed"]) for d, _ in self.selected(test, model)}
+        folds = {fold for fold, _ in found}
+        return len(folds) == N_FOLDS[TESTS[test][0]] and found == {
+            (f, s) for f in folds for s in SEEDS
+        }
 
     def cells(self, test: str, model: str) -> dict[str, Cell]:
         """Every metric of a model on a test set; empty if it was not run."""
@@ -325,8 +353,8 @@ def _headline_rows(results: Results, models: Sequence[str]) -> list[list[str]]:
 
 
 MAIN_MODELS = (
-    "random", "rarity", "llm-prompt", "hgb-62", "rgcn-62", "hgb-v2", "text-hgb", "text-net",
-    "graph-rgcn", "fusion-hgb", "fusion-rgcn", "fusion-hgt",
+    "random", "const-compare", "rarity", "llm-prompt", "hgb-62", "rgcn-62", "hgb-v2",
+    "text-hgb", "text-net", "graph-rgcn", "fusion-hgb", "fusion-rgcn", "fusion-hgt",
 )  # fmt: skip
 
 
@@ -379,6 +407,11 @@ def write_report(
         ["ID", "Claim", "Measured (Top-5% recall unless stated)", "Verdict"],
         verdicts(results, best, formal),
     )
+    table(
+        "## Controls: models trained on shuffled labels",
+        ["Model", "Test set", "Line AUROC minus random", "Design AUROC minus random", "Result"],
+        controls(results, (f"{best}/shuffled", "hgb-62/shuffled")),
+    )
     for test, (split, _, title) in TESTS.items():
         text += [f"## {title}", "", _counts(results, test, best), ""]
         models = [m for m in MAIN_MODELS if (split, m) in results.runs]
@@ -386,7 +419,9 @@ def write_report(
             continue
         models += [m for m in results.models(split) if m.endswith("/shuffled")]
         # S5 has no Trojan designs, so only the false-positive rate is defined.
-        levels = {"Design level": ("design_fpr",) if test == "S5" else DESIGN_COLUMNS}
+        levels: dict[str, tuple[str, ...]] = {
+            "Design level": ("design_fpr",) if test == "S5" else DESIGN_COLUMNS
+        }
         if test != "S5":
             levels["Line level"] = LINE_COLUMNS
         for level, columns in levels.items():

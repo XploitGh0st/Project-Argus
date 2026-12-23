@@ -22,7 +22,8 @@ Config keys (paths are relative to the working directory)::
     checkpoints: runs/models     # optional: also store the trained networks
 
 Generated hosts that also occur in an ``external`` set are left out of every split
-(:func:`argus.external.similarity.contaminated_bases`); each run file lists them.
+(:func:`argus.external.similarity.contaminated_bases`); each run file lists them. Hosts that are
+near-copies of each other get one common ``base``, so no split separates them.
 ``external_canonical`` holds the external designs renamed and reformatted like the generated
 ones. They are tested as extra designs of S4 (dataset ``<name>-canonical``).
 """
@@ -45,6 +46,7 @@ import numpy as np
 from argus.cache import cache_key
 from argus.dataset import Sample, read_samples
 from argus.exp.metrics import (
+    METRIC_VERSION,
     DesignRecord,
     DesignResult,
     Run,
@@ -103,14 +105,17 @@ def load_samples(config: ExperimentConfig) -> tuple[list[Sample], list[Sample], 
 
     Returns:
         The generated samples without overlapping hosts, the external samples, and the hosts left
-        out with the test design each one resembles.
+        out with the test design each one resembles. The ``base`` of a generated sample is its
+        group of similar hosts (:func:`argus.external.similarity.host_groups`).
     """
-    from argus.external.similarity import contaminated_bases
+    from argus.external.similarity import contaminated_bases, host_groups
 
     generated = [s for path in config.generated for s in read_samples(path)]
     external = [s for path in config.external for s in read_samples(path)]
     dropped = contaminated_bases(generated, external) if external else {}
     generated = [s for s in generated if s.base not in dropped]
+    groups = host_groups(generated)
+    generated = [replace(s, base=groups[s.base]) for s in generated]
     for path in config.external_canonical:
         external += [
             replace(s, id=f"{s.id}@canonical", dataset=f"{s.dataset}-canonical")
@@ -251,27 +256,53 @@ class _Data:
         return {i: self._texts[i] for i in ids}
 
 
+def _cluster(sample: Sample) -> str:
+    """Unit of the bootstrap: the host group, or for external designs the host family.
+
+    Trust-Hub has several versions of one host, and one repository gives many clean IP designs;
+    they are not independent.
+    """
+    if sample.dataset == "generated":
+        return sample.base
+    return f"{sample.dataset.removesuffix('-canonical')}:{sample.family}"
+
+
+def _data_key(data: _Data, fold: Fold) -> str:
+    """Hash of the designs, labels and partition of a fold, independent of the model."""
+
+    def content(ids: Sequence[str]) -> str:
+        rows = []
+        for i in ids:
+            s = data.prepared[i].sample
+            rows.append([
+                s.id, s.content_key, s.to_dict()["trojan_lines"], s.is_trojan, s.trojan_type,
+                s.dataset, _cluster(s),
+            ])  # fmt: skip
+        return json.dumps(rows)
+
+    return cache_key({part: content(getattr(fold, part)) for part in ("train", "val", "test")}, {})
+
+
 def _fingerprint(config: ExperimentConfig, data: _Data, fold: Fold, model: str, seed: int) -> str:
+    """Hash of everything that decides the result of a run."""
+    from argus.exp.registry import DESCRIPTIONS, MODEL_VERSION, settings
+    from argus.text.embed import EMBEDDING_VERSION
     from argus.trusthub import GRAPH_VERSION
 
-    def content(ids: Sequence[str]) -> list[str]:
-        samples: list[Sample] = [data.prepared[i].sample for i in ids]
-        return [
-            f"{s.id} {s.content_key} {json.dumps(s.to_dict()['trojan_lines'])}" for s in samples
-        ]
-
-    from argus.exp.registry import DESCRIPTIONS
-
     spec = DESCRIPTIONS[model.split("/")[0]]
+    scores = {}
+    if model.split("/")[0] == "llm-prompt" and config.llm_scores:
+        scores["llm"] = Path(config.llm_scores).read_text(encoding="utf-8")
     return cache_key(
-        {part: "\n".join(content(getattr(fold, part))) for part in ("train", "val", "test")},
+        {"data": _data_key(data, fold), **scores},
         {
             "model": model,
             "seed": seed,
-            "embeddings": config.embeddings.get("model") if spec.text else None,
-            "train": dict(config.train) if spec.network is not None else None,
-            "prepare": PREPARE_VERSION,
-            "graph": GRAPH_VERSION,
+            "embeddings": [config.embeddings.get("model"), EMBEDDING_VERSION]
+            if spec.text
+            else None,
+            "settings": settings(model, config.train),
+            "versions": [MODEL_VERSION, METRIC_VERSION, PREPARE_VERSION, GRAPH_VERSION, TOP_K],
         },
     )
 
@@ -303,11 +334,12 @@ def _run_one(
         line_scores = scores(p)
         result = DesignResult(
             p.sample.id,
-            p.sample.base,
+            _cluster(p.sample),
             p.sample.is_trojan,
             line_scores[p.ranked],
             p.y_line[p.ranked],
             p.sample.dataset,
+            p.has_node[p.ranked],
         )
         records.append(DesignRecord.of(result, TOP_K))
         kept[sample_id] = line_scores.astype(np.float32)
@@ -328,11 +360,13 @@ def _run_one(
         "model": name,
         "seed": seed,
         "fingerprint": fingerprint,
+        "data_key": _data_key(data, fold),
         "threshold": threshold,
         "top_k": TOP_K,
         "n_train": len(train),
         "n_val": len(val),
         "hosts_left_out": data.dropped,
+        "not_prepared": data.failed,
         "embeddings": config.embeddings.get("model") if needs(name) else None,
         "train": dict(config.train),
         "epochs": len(getattr(model, "history", [])),

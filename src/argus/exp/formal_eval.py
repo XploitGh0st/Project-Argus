@@ -19,10 +19,10 @@ from typing import Any
 
 import numpy as np
 
-from argus.cache import atomic_write_text
+from argus.cache import atomic_write_text, cache_key
 from argus.dataset import Sample
 from argus.exp.prepare import line_arrays
-from argus.formal import FormalConfig, confirm_alerts
+from argus.formal import FORMAL_VERSION, FormalConfig, confirm_alerts
 
 __all__ = ["check_designs", "select_designs", "summarize_checks"]
 
@@ -52,6 +52,9 @@ def check_designs(
 ) -> dict[str, Any]:
     """Check the top alerts of every design; resumes from ``out``.
 
+    A stored design is checked again if its source, its top lines or the formal stage changed. The
+    summary covers exactly the given designs.
+
     Args:
         samples: the designs.
         scores: line scores per sample id, aligned to the code lines of the sample.
@@ -59,21 +62,33 @@ def check_designs(
         config: limits of the formal stage.
         workers: checks at the same time.
     """
+    config = config or FormalConfig()
     path = Path(out)
     doc: dict[str, Any] = {"designs": {}}
     if path.is_file():
         doc = json.loads(path.read_text(encoding="utf-8"))
     for i, sample in enumerate(samples, start=1):
-        if sample.id in doc["designs"]:
-            continue
         lines, ranked, y_line = line_arrays(sample)
         values = scores[sample.id]
         order = [j for j in np.argsort(-values, kind="stable") if ranked[j]][: max(KS)]
+        key = cache_key(
+            sample.files,
+            {
+                "top": sample.top, "lines": [lines[j] for j in order],
+                "labels": [int(y_line[j]) for j in order], "formal": FORMAL_VERSION,
+                "depth": config.depth, "timeout": config.timeout,
+                "abstract_timeout": config.abstract_timeout,
+                "max_conditions": config.max_conditions,
+            },
+        )  # fmt: skip
+        if doc["designs"].get(sample.id, {}).get("key") == key:
+            continue
         start = time.perf_counter()
         results = confirm_alerts(
             sample.files, sample.top, [lines[j] for j in order], config, max_workers=workers
         )
         doc["designs"][sample.id] = {
+            "key": key,
             "dataset": sample.dataset,
             "is_trojan": sample.is_trojan,
             "seconds": round(time.perf_counter() - start, 2),
@@ -88,6 +103,7 @@ def check_designs(
         }  # fmt: skip
         atomic_write_text(path, json.dumps(doc, indent=1) + "\n")
         print(f"{i}/{len(samples)} {sample.id}", flush=True)
+    doc["designs"] = {s.id: doc["designs"][s.id] for s in samples}
     doc["summary"] = summarize_checks(doc["designs"])
     atomic_write_text(path, json.dumps(doc, indent=1) + "\n")
     return doc

@@ -198,21 +198,22 @@ def _cmd_scan(args: argparse.Namespace) -> int:
 
 
 def _scan_v2(args: argparse.Namespace, target: str) -> int:
-    from argus.detect import DEFAULT_CHECKPOINT, GRAPH_CHECKPOINT, detect, format_report
+    from argus.detect import (
+        DEFAULT_CHECKPOINT,
+        GRAPH_CHECKPOINT,
+        detect,
+        format_report,
+        load_design,
+    )
     from argus.formal import FormalConfig
-    from argus.formal.tools import ToolsNotFoundError
-    from argus.scan import load_target_files
 
     if args.graph_out or args.metadata:
         print("error: --graph-out and --metadata need --engine v1", file=sys.stderr)
         return 2
     checkpoint = args.model or (GRAPH_CHECKPOINT if args.no_text else DEFAULT_CHECKPOINT)
     try:
-        path = Path(target).resolve()
-        found = load_target_files(path)
-        root = path if path.is_dir() else path.parent
-        files = {Path(name).relative_to(root).as_posix(): text for name, text in found.items()}
-        folders = dict.fromkeys([str(Path(name).parent) for name in found] + args.include_dir)
+        files, folders = load_design(target)
+        folders += args.include_dir
         report = detect(
             files,
             args.top,
@@ -231,10 +232,13 @@ def _scan_v2(args: argparse.Namespace, target: str) -> int:
             file=sys.stderr,
         )
         return 2
-    except (OSError, ValueError, ToolsNotFoundError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 - exit code 1 means "suspicious", so never leak one
+        kind = "" if isinstance(exc, (OSError, ValueError)) else f"{type(exc).__name__}: "
+        print(f"error: {kind}{exc}", file=sys.stderr)
         return 2
-    print(json.dumps(report, indent=2) if args.format == "json" else format_report(report))
+    text = json.dumps(report, indent=2) if args.format == "json" else format_report(report)
+    encoding = sys.stdout.encoding or "utf-8"
+    print(text.encode(encoding, "replace").decode(encoding))
     return 1 if report["verdict"] == "suspicious" else 0
 
 

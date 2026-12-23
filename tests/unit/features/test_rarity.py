@@ -120,3 +120,16 @@ always @(*) if (en) l = d;
 endmodule"""
     values = rarity_matrix(GraphIndex(build_graph({"t.v": text})))
     assert np.isfinite(values).all() and values.max() <= 1.0 and values.min() >= 0.0
+
+
+@pytest.mark.parametrize("declared, part", [("[8:1]", "[8:5]"), ("[1:48]", "[43:48]")])
+def test_part_select_of_a_range_that_does_not_start_at_zero(declared, part):
+    # The declared range is not in the graph; the result must be a guess, not a crash or a huge
+    # table.
+    text = f"""module t(input clk, input {declared} a, input {declared} b, output reg q);
+wire {declared} w;
+assign w = a ^ b;
+always @(posedge clk) if (w{part} == 4'h5 && w{part} != 4'h3) q <= 1;
+endmodule"""
+    values = rarity_matrix(GraphIndex(build_graph({"t.v": text})))
+    assert np.isfinite(values).all() and values.max() <= 1.0 and values.min() >= 0.0

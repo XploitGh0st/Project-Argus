@@ -141,7 +141,9 @@ class FusionNet(nn.Module):
         for conv, norm in zip(self.convs, self.norms[1:], strict=True):
             step = conv(h) if self.arch == "mlp" else conv(h, edges, relation)
             h = h + F.dropout(F.gelu(norm(step)), self.dropout, self.training)
-        return self.head(torch.cat([h, first], dim=1)).squeeze(1)
+        # In bfloat16 many lines would get exactly the same logit, and ties count as misses.
+        with torch.autocast(h.device.type, enabled=False):
+            return self.head(torch.cat([h, first], dim=1).float()).squeeze(1)
 
 
 def line_logits(batch: Batch, logits: torch.Tensor) -> torch.Tensor:

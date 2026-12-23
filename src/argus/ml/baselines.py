@@ -7,6 +7,7 @@ interface as :class:`argus.ml.train.FusionModel`, and returns one score per code
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,7 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 from argus.exp.prepare import Prepared
+from argus.frontend.normalize import blank_comments
 from argus.ml.options import GraphOptions
 from argus.ml.text import TextReducer, neighbour_mean
 
@@ -157,6 +159,42 @@ class RandomRanking:
     def predict(self, p: Prepared, text: Any | None = None) -> np.ndarray:
         """Score every code line."""
         return self.random(len(p.lines))
+
+
+class ConstantCompare:
+    """A one-line rule: a line that tests equality with a wide constant is suspicious.
+
+    The score is the width of the constant in bits. Nothing is learned. The rule shows how much of a
+    result needs no model at all, because most generated triggers compare with a rare value.
+    """
+
+    _RULE = re.compile(r"[!=]==?\s*(\d+)\s*'|(\d+)\s*'\s*[sS]?[bodhBODH]\s*[0-9a-fA-F_]+\s*[!=]==?")
+
+    def fit(
+        self,
+        train: Sequence[Prepared],
+        val: Sequence[Prepared],
+        texts: dict[str, Any] | None = None,
+        seed: int = 0,
+    ) -> ConstantCompare:
+        """Nothing to learn."""
+        return self
+
+    def predict(self, p: Prepared, text: Any | None = None) -> np.ndarray:
+        """Width of the widest constant that each line is compared with, 0 without one."""
+        source = {
+            name: blank_comments(content.replace("\r\n", "\n").replace("\r", "\n")).split("\n")
+            for name, content in p.sample.files.items()
+        }
+        return np.array(
+            [
+                max(
+                    (float(a or b) for a, b in self._RULE.findall(source[name][line - 1])),
+                    default=0.0,
+                )
+                for name, line in p.lines
+            ]
+        )
 
 
 class PrecomputedScores:

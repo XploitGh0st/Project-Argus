@@ -19,6 +19,7 @@ _ARGUS, _OTHER, _TEXT, _MUTED, _GRID = "#257de0", "#8a8a8a", "#191919", "#666666
 _SHORT = {
     "random": "Random ranking",
     "rarity": "Rarity ranking",
+    "const-compare": "Constant rule",
     "llm-prompt": "Prompted LLM",
     "hgb-62": "Phase 1 HGB",
     "rgcn-62": "Phase 1 R-GCN",

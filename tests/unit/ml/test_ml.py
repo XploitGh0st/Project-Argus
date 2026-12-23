@@ -214,3 +214,14 @@ def test_neighbour_mean():
     x = np.arange(6, dtype=np.float32)[:, None]
     assert neighbour_mean(x, 1)[:, 0].tolist() == [1, 1, 2, 3, 4, 4]
     assert neighbour_mean(x[:1], 3)[0, 0] == 0
+
+
+def test_output_layer_keeps_full_precision(designs, texts):
+    # Under bfloat16 autocast most lines of a design would share a score, and ties are misses.
+    options = GraphOptions(use_text=False)
+    batch = batch_of(designs[:4], options)
+    net = FusionNet(batch.x.shape[1], 0, "rgcn", 16, 2, 0.0).eval()
+    with torch.no_grad(), torch.autocast("cpu", torch.bfloat16):
+        logits = net(batch)
+    assert logits.dtype == torch.float32
+    assert len(logits.unique()) > 0.5 * len(logits)

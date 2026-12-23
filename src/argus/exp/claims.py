@@ -1,6 +1,7 @@
 """Decide the pre-registered hypotheses H1 to H6 (``docs/preregistration_v2.md``) from the runs.
 
-The rules are those of the pre-registration; nothing is decided by hand.
+The rules are those of the pre-registration; nothing is decided by hand. A hypothesis stays open
+until all registered seeds and folds of the models it compares are there.
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from argus.exp.report import Results
 
-__all__ = ["MISSING", "PRIMARY", "verdicts"]
+__all__ = ["MISSING", "PRIMARY", "controls", "verdicts"]
 
 PRIMARY = "line_top5pct_recall"
 MISSING = "not measured yet"
@@ -33,6 +34,8 @@ def _differences(
 ) -> tuple[str, dict[str, bool | None]]:
     from argus.exp.report import paired_difference
 
+    if any(not results.complete(t, m) for t in tests for m in (model, *references)):
+        return MISSING, {_NAMES[t]: None for t in tests}
     measured: list[str] = []
     holds: dict[str, bool | None] = {}
     for test in tests:
@@ -52,6 +55,31 @@ def _differences(
         ]
         measured.append(f"{_NAMES[test]}: {', '.join(parts)}")
     return "; ".join(measured), holds
+
+
+def controls(results: Results, models: tuple[str, ...]) -> list[list[str]]:
+    """Leakage check of models trained on shuffled labels: rows ``[model, test, differences, ok]``.
+
+    A control passes if its line AUROC and design AUROC do not differ from a random ranking of the
+    same designs (the interval includes 0) or differ by less than 0.05.
+    """
+    from argus.exp.report import paired_difference
+
+    rows = []
+    for model in models:
+        for test, title in {"S1": "S1", **_NAMES}.items():
+            found = [
+                paired_difference(results, test, model, "random", m, results.n_resamples)
+                for m in ("line_auroc", "design_auroc")
+            ]
+            if any(f is None for f in found):
+                rows.append([f"`{model}`", title, MISSING, MISSING, MISSING])
+                continue
+            known = [f for f in found if f is not None]
+            passed = all(low <= 0 <= high or abs(point) < 0.05 for point, low, high in known)
+            cells = [f"{point:+.3f} [{low:+.3f}, {high:+.3f}]" for point, low, high in known]
+            rows.append([f"`{model}`", title, *cells, "Pass" if passed else "FAIL"])
+    return rows
 
 
 def verdicts(
@@ -92,7 +120,10 @@ def verdicts(
             else "Supported" if removed >= 1 and survival >= 0.95 else "Not supported",
         ])  # fmt: skip
 
-    values = {t: results.cells(t, best).get(PRIMARY) for t in ("S1", *_HARD)}
+    values = {
+        t: results.cells(t, best).get(PRIMARY) if results.complete(t, best) else None
+        for t in ("S1", *_HARD)
+    }
     claim = "A random split overstates performance"
     if any(c is None for c in values.values()):
         rows.append(["H5", claim, MISSING, MISSING])

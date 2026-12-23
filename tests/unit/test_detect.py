@@ -8,8 +8,9 @@ pytest.importorskip("torch")
 
 from argus.cli import main  # noqa: E402
 from argus.dataset import Sample  # noqa: E402
-from argus.detect import detect, format_report, rerank  # noqa: E402
+from argus.detect import detect, format_report, load_design, rerank  # noqa: E402
 from argus.exp.prepare import prepare_graph  # noqa: E402
+from argus.frontend.source import load_sources  # noqa: E402
 from argus.graph.digraph import build_graph  # noqa: E402
 from argus.ml.tensors import GraphOptions  # noqa: E402
 from argus.ml.train import FusionModel, TrainConfig  # noqa: E402
@@ -75,6 +76,39 @@ def test_command_line(checkpoint, tmp_path, capsys):
     assert "Most suspicious lines" in capsys.readouterr().out
     assert main(["scan", str(tmp_path / "rtl"), "--model", str(tmp_path / "no.pt")]) == 2
     assert "no model at" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "text", ["module m(input a); assign = ; endmodule", "", "`K\nmodule m(input a);\x0c\nendmodule"]
+)
+def test_unreadable_designs_exit_with_2(checkpoint, tmp_path, capsys, text):
+    (tmp_path / "m.v").write_text(text, encoding="utf-8")
+    assert main(["scan", str(tmp_path / "m.v"), "--model", str(checkpoint)]) == 2
+    assert capsys.readouterr().err.startswith("error: ")
+
+
+def test_a_file_that_is_no_model_exits_with_2(tmp_path, capsys):
+    (tmp_path / "m.v").write_text(CLEAN, encoding="utf-8")
+    assert main(["scan", str(tmp_path / "m.v"), "--model", str(tmp_path / "m.v")]) == 2
+    assert capsys.readouterr().err.startswith("error: ")
+
+
+def test_headers_belong_to_the_design(checkpoint, tmp_path, monkeypatch):
+    for folder, value in (("a", 5), ("b", 9)):
+        (tmp_path / "rtl" / folder).mkdir(parents=True)
+        header = f"`define K 8'd{value}\n"
+        (tmp_path / "rtl" / folder / "defs.vh").write_text(header, encoding="utf-8")
+    top = '`include "defs.vh"\n' + INFECTED.replace("8'hA7", "`K") + '`include "gone.vh"\n'
+    (tmp_path / "rtl" / "b" / "m.v").write_text(top, encoding="utf-8")
+    (tmp_path / "defs.vh").write_text("`define K 8'd200\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)  # a header in the current directory must not be used
+    files, folders = load_design("rtl")
+    assert list(files) == ["a/defs.vh", "b/defs.vh", "b/m.v"] and folders == []
+    unit = load_sources(files)
+    assert "`define K 8'd9" in unit.text and "8'd200" not in unit.text and "8'd5" not in unit.text
+    report = detect(files, checkpoint=checkpoint, device="cpu")
+    assert report["warnings"] == ['b/m.v:9: `include "gone.vh" not found']
+    assert "gone.vh" in format_report(report)
 
 
 @pytest.mark.formal

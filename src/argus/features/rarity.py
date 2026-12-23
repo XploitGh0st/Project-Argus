@@ -441,7 +441,9 @@ class Probabilities:
         size = abs(high - low) + 1
         offset = min(high, low) % have  # the declared range may not start at 0
         if offset + size > have:
-            return self._input(size)
+            # The declared range is not known here, so which bits these are is not known either.
+            half = np.full(self._widths[number], 0.5)
+            return _Bits(half, half, cone, exact=False, known=False)
         one, zero = whole.one[offset : offset + size], whole.zero[offset : offset + size]
         if not self._operands(variable) and whole.cone:
             # Part of an input: it depends on these bits only.

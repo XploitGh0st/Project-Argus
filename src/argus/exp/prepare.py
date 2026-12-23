@@ -32,7 +32,7 @@ __all__ = [
 ]
 
 #: Bump when the arrays of an unchanged sample change.
-PREPARE_VERSION = 1
+PREPARE_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -70,6 +70,13 @@ class Prepared:
     def n_nodes(self) -> int:
         """Number of graph nodes."""
         return len(self.x_v2)
+
+    @property
+    def has_node(self) -> np.ndarray:
+        """Which code lines carry a graph node."""
+        out = np.zeros(len(self.lines), dtype=bool)
+        out[self.pair_line] = True
+        return out
 
     def line_scores(self, node_scores: np.ndarray, fill: float = 0.0) -> np.ndarray:
         """Score of a line = largest score among its nodes; ``fill`` for lines without nodes."""
@@ -197,6 +204,8 @@ def prepare(sample: Sample, config: GraphConfig | None = None) -> Prepared:
 def _warm(sample: Sample) -> str | None:
     try:
         prepare(sample)
+    except MemoryError:
+        raise  # a full machine must stop the run, not shrink the test set
     except Exception as exc:  # noqa: BLE001 - reported per sample by prepare_all
         return f"{type(exc).__name__}: {exc}"[:300]
     return None
@@ -209,9 +218,12 @@ def prepare_all(
 
     Returns:
         The prepared samples in input order, and ``{sample id: error}`` for the failures.
+
+    Raises:
+        MemoryError: a design did not fit; use fewer ``jobs`` (an AES design needs about 1 GB).
     """
     samples = list(samples)
-    jobs = jobs or min(6, os.cpu_count() or 1)
+    jobs = jobs or min(3, os.cpu_count() or 1)
     if jobs > 1 and len(samples) > 1:
         with ProcessPoolExecutor(max_workers=jobs) as pool:
             errors: Sequence[str | None] = list(pool.map(_warm, samples, chunksize=4))

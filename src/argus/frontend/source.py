@@ -237,9 +237,10 @@ def load_sources(
                 pass
         return Path(name).as_posix()
 
-    search = list(
-        dict.fromkeys([Path(name).parent for name in texts] + list(map(Path, include_dirs)))
-    )
+    # A relative name in a mapping is a label, not a place on disk: without this rule, a header in
+    # the current directory could replace the one that belongs to the design.
+    on_disk = [Path(n).parent for n in texts if mapped is None or Path(n).is_absolute()]
+    search = list(dict.fromkeys(on_disk + list(map(Path, include_dirs))))
     files: list[str] = []
     file_index: dict[str, int] = {}
     out: list[str] = []
@@ -253,8 +254,9 @@ def load_sources(
             files.append(shown)
         return file_index[shown]
 
-    def resolve(name: str, from_dir: Path) -> Path | None:
-        for directory in [from_dir, *search]:
+    def resolve(name: str, including: Path) -> Path | None:
+        beside = [including.parent] if mapped is None or including.is_absolute() else []
+        for directory in [*beside, *search]:
             for candidate in (directory / name, directory / Path(name).name):
                 if candidate.is_file():
                     return candidate
@@ -269,7 +271,7 @@ def load_sources(
                 entries.append((index, number))
                 continue
             key = mapped.find(match.group(1), name) if mapped is not None else None
-            target = Path(key) if key is not None else resolve(match.group(1), Path(name).parent)
+            target = Path(key) if key is not None else resolve(match.group(1), Path(name))
             problem = None
             if target is None:
                 problem = f'`include "{match.group(1)}" not found'
