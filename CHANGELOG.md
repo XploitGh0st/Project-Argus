@@ -15,6 +15,23 @@ recorded in the repository or from a results file produced by a script in the re
   report whose tables and hypothesis verdicts are computed from the run files.
 - `argus.detect`: the scan with the v2 network, from files to ranked lines.
 - `mkdocs.yml` and workflows for the documentation site and for releases.
+- `const-compare`, a hand-written rule as a baseline, and an automatic check of the models trained on
+  shuffled labels.
+- `notebooks/colab/02_train.ipynb`, and `tests/test_readme.py`, which runs every command of the README.
+
+#### Changed
+- `argus scan` uses the v2 network by default. `--engine v1` gives the Phase 1 model and its output. The
+  tests that pin Phase 1 output now pass `--engine v1`; their expected output did not change.
+- `argus scan` exits with 2 for every error, never with 1, which means "suspicious". It reads the headers of
+  a folder and reports includes that it did not find.
+
+#### Fixed (review before training; the evaluation changes are amendments to the pre-registration)
+- Near-copies of a host stay in one part of a split and count as one design in the bootstrap. External
+  designs are resampled by host family.
+- Runs on different data are not compared, and a run is repeated when any setting, label or model version
+  changed. A hypothesis is decided only when all seeds and folds are there.
+- The network computes its line scores in full precision; in half precision many lines were tied.
+- Part selects of signals whose range does not start at 0 no longer break the rarity features.
 
 ### WP7: fusion network
 

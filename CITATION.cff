@@ -5,7 +5,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata in this file."
 type: software
 title: "Project Argus"
-abstract: "A Python tool that builds dependency graphs from Verilog RTL and ranks graph nodes by how likely they are to belong to a hardware Trojan."
+abstract: "A Python tool that ranks the source lines of Verilog RTL by how likely they are to belong to a hardware Trojan, from a dependency graph and line embeddings, and checks formally whether the condition behind an alert can occur."
 authors:
   - given-names: "Nanda Kumaran"
     family-names: "G"

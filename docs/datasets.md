@@ -5,7 +5,7 @@ Argus commits manifests, checksums and instructions. It does not redistribute be
 | Set | Purpose | Status |
 | --- | --- | --- |
 | [Trust-Hub](#trust-hub) | Phase 1 training and evaluation; external test set in v2 | In use; download it yourself |
-| [Generated Trojans](#generated-trojans-planned) | Training set for v2 | Does not exist yet |
+| [Generated Trojans](#generated-trojans) | Training set for v2 | In use; see the [dataset card](dataset_card.md) |
 | [GHOST](#ghost) | External test set for v2 | 17 samples; fetched from a pinned commit |
 | [Clean real IP](#clean-real-ip) | False-alarm rate on clean designs | 70 samples; fetched from pinned commits |
 
@@ -80,29 +80,28 @@ the benchmark's own readme. Three cases need care:
 More detail: [`data/trusthub/README.md`](../data/trusthub/README.md). What Phase 1 measured on this set:
 [results-v1.md](results-v1.md).
 
-## Generated Trojans (planned)
+## Generated Trojans
 
-**This set does not exist yet.** It is work package WP4. No sample has been generated, so there are no
-counts or pass rates to report, and there is no dataset card yet. The rules it must follow are:
+The training set of v2: small open-source Verilog modules, each clean and with a Trojan that a language model
+inserted. The [dataset card](dataset_card.md) has the counts, pass rates and known weaknesses. The RTL is not
+in the repository, because the license of the single host files is not known; [Reproduce](reproduce.md) says
+how to build it.
 
-- **Clean designs:** single-module, synthesizable Verilog from an open corpus. A design must parse with
-  Argus, have 30 to 800 lines and at least one clocked `always` block, and have a testbench or be
-  drivable by random input.
-- **Insertion:** a language model inserts one Trojan of a given type (functional change, information leak,
-  denial of service or performance degradation) with a rare trigger. Two model families are used, and
-  each sample records which model made it.
-- **Quality gate:** a sample is kept only if it passes every check. The reason for each rejection is
+- **Clean designs:** single clocked modules from the public corpus `shailja/Verilog_GitHub` that Argus and
+  Icarus Verilog accept. Designs that resemble a Trust-Hub or GHOST host are left out.
+- **Insertion:** two model families, Qwen2.5-Coder 7B and Gemma 4 E4B, each insert one Trojan of a given
+  type with a rare trigger. Each sample records which model wrote it.
+- **Quality gate:** a sample is kept only if it passes every check; the reason for each rejection is
   recorded.
-  - It parses with Argus and compiles with Icarus Verilog.
-  - While the trigger does not fire, its outputs match the clean design over N random cycles (N starts at
-    10,000).
-  - A formal cover check shows that the trigger can be reached.
-  - The trigger does not fire during the random cycles.
-- **Leakage scrub:** comments are removed, and identifiers are renamed the same way in the clean and the
-  infected version. A sample is dropped if its changed lines contain words such as `trojan`, `trigger`,
-  `payload` or `malicious` before renaming.
-- **Labels:** from the source difference between the clean and the infected version (WP2).
-- **Split:** by clean base design, so that no host design is in both training and test data.
+    - It parses with Argus and compiles with Icarus Verilog.
+    - While the trigger does not fire, its outputs match the clean design over 10,000 random cycles per seed,
+      and the trigger does not fire during these cycles.
+    - A formal check finds that the trigger can be reached.
+    - The payload has an effect when the trigger is forced.
+- **Leakage scrub:** comments are removed, and identifiers and notation are rewritten the same way in the
+  clean and the infected version.
+- **Labels:** from the source difference between the two versions.
+- **Split:** by host design. Hosts that are near-copies of each other count as one.
 
 ## GHOST
 
