@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib.util
+import sys
 import tempfile
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -23,8 +25,26 @@ from argus.frontend.source import SourceUnit, load_sources
 
 __all__ = ["parse_sources", "parse_verilog", "parse_verilog_text"]
 
-# LALR tables are cached here so only the first parse in a process pays for them.
-_TABLE_DIR = Path(tempfile.gettempdir()) / "argus_ast_parsetab"
+# PLY looks for its LALR tables in this module, which an installed pyverilog does not have.
+_TABLE_MODULE = "pyverilog.vparser.parsetab"
+
+
+def _verilog_parser() -> VerilogParser:
+    """A pyverilog parser that computes its tables only once per process.
+
+    Without the table module every parser spends about half a second on the tables. PLY checks
+    the signature of the grammar before it uses a table, so a stale one is never used.
+    """
+    with tempfile.TemporaryDirectory(prefix="argus_tables_") as folder:
+        parser = VerilogParser(outputdir=folder, debug=False)
+        if _TABLE_MODULE not in sys.modules:
+            path = Path(folder) / "parsetab.py"
+            spec = importlib.util.spec_from_file_location(_TABLE_MODULE, path)
+            if path.is_file() and spec is not None and spec.loader is not None:
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                sys.modules[_TABLE_MODULE] = module
+    return parser
 
 
 def _as_paths(paths: str | Path | Iterable[str | Path]) -> list[Path]:
@@ -67,8 +87,7 @@ def parse_verilog_text(
         text = rename_module(text, top_module, rename_top_to)
         top_module = rename_top_to
 
-    parser = VerilogParser(outputdir=str(_TABLE_DIR), debug=False)
-    ast = parser.parse(text)
+    ast = _verilog_parser().parse(text)
     return ASTArtifact(top_module=top_module, source_files=source_files, ast=ast)
 
 
@@ -130,7 +149,7 @@ def parse_sources(
         top_module = find_top_module(text)
     elif top_module not in spans:
         raise TopModuleError(f"top module {top_module!r} not defined (found: {list(spans)})")
-    ast = VerilogParser(outputdir=str(_TABLE_DIR), debug=False).parse(text)
+    ast = _verilog_parser().parse(text)
     return ASTArtifact(
         top_module=top_module,
         source_files=unit.files,
