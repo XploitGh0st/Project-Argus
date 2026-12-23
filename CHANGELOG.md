@@ -7,6 +7,22 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### WP2: exact labels
+
+#### Added
+- `argus.labels.diff` and `argus label diff`: Trojan lines from the source diff of the clean and
+  the infected design, and their graph nodes. Reviewed exceptions for single Trust-Hub designs
+  are in `data/trusthub/label_overrides.json`.
+- `results/labels_summary.json` (`scripts/eval/label_summary.py`): over 47 Trust-Hub pairs, 1.69%
+  of all nodes are Trojan nodes with exact labels and 26.77% with the Phase 1 WL-3 labels. A
+  clean design compared with itself has no Trojan line and no positive node in any pair.
+- `docs/label_audit.md`: labels of 10 designs compared with the Trust-Hub descriptions. The
+  audit was done by an AI assistant; a human still has to sign it off.
+
+#### Known limitations
+- 1629 of the 2646 Trojan lines carry a graph node; the others are lines such as `end`, `else`
+  and `begin`. A ranking of graph nodes alone cannot reach them.
+
 ### WP1: source provenance
 
 #### Added

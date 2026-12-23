@@ -1,0 +1,143 @@
+{
+  "about": "Reviewed exceptions to the source-diff labels (argus.labels.diff). exclude/include: file of the infected version -> 1-based lines. Reviewed by an AI assistant; human sign-off pending (docs/label_audit.md).",
+  "benchmarks": {
+    "AES-T100": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 30, 33]
+      }
+    },
+    "AES-T1000": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 31, 35]
+      }
+    },
+    "AES-T1100": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 31, 35]
+      }
+    },
+    "AES-T1200": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 31, 35]
+      }
+    },
+    "AES-T1300": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer and the host's own ports (clk, state, key, out). The aes_128 instance stays marked because it also carries the round keys tapped by the Trojan.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 27, 36]
+      }
+    },
+    "AES-T1400": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer and the host's own ports (clk, state, key, out). The aes_128 instance stays marked because it also carries the round keys tapped by the Trojan.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 27, 36]
+      }
+    },
+    "AES-T1500": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer and the host's own ports (clk, state, key, out). The aes_128 instance stays marked because it also carries the round keys tapped by the Trojan.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 27, 36]
+      }
+    },
+    "AES-T1600": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 29, 33]
+      }
+    },
+    "AES-T1700": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 29, 33]
+      }
+    },
+    "AES-T1800": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 26, 29]
+      }
+    },
+    "AES-T1900": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 26, 29]
+      }
+    },
+    "AES-T200": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 30, 33]
+      }
+    },
+    "AES-T2000": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 26, 30]
+      }
+    },
+    "AES-T2100": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 26, 30]
+      }
+    },
+    "AES-T300": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer and the host's own ports (clk, state, key, out). The aes_128 instance stays marked because it also carries the round keys tapped by the Trojan.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 27, 34]
+      }
+    },
+    "AES-T400": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 29, 33]
+      }
+    },
+    "AES-T500": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 26, 29]
+      }
+    },
+    "AES-T600": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [23, 24, 26, 30]
+      }
+    },
+    "AES-T700": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 32, 36]
+      }
+    },
+    "AES-T800": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 31, 35]
+      }
+    },
+    "AES-T900": {
+      "reason": "top.v is a wrapper that only the infected version has. The excluded lines hold nothing but the host: the module header or footer, the host's own ports (clk, state, key, out) and the aes_128 instance connected to them.",
+      "exclude": {
+        "top.v": [21, 22, 24, 25, 26, 28, 31, 35]
+      }
+    },
+    "RS232-T900": {
+      "reason": "Host comparisons of the 4-bit register bitCell_cntrH, rewritten with 5-bit literals of the same value; the behaviour is unchanged.",
+      "exclude": {
+        "u_xmit.v": [115, 136]
+      }
+    },
+    "RS232-T901": {
+      "reason": "Host comparisons of the 4-bit register bitCell_cntrH, rewritten with 5-bit literals of the same value; the behaviour is unchanged.",
+      "exclude": {
+        "u_xmit.v": [117, 138]
+      }
+    }
+  }
+}

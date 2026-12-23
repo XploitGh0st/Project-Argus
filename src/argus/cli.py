@@ -1,4 +1,4 @@
-"""Command line interface: ``argus parse | graph | scan | data``.
+"""Command line interface: ``argus parse | graph | label | scan | data``.
 
 Examples::
 
@@ -8,6 +8,7 @@ Examples::
     argus graph dfg out/ast.pkl --out out/              # dfg.json
     argus graph fsm out/ast.pkl --out out/              # cfg.json
     argus graph merge out/cfg.json out/dfg.json --out out/
+    argus label diff --clean a/ --infected b/ -o l.json # exact Trojan lines
     argus scan design.v --format json                   # Phase 1 HGB model
     argus data verify data/trusthub                     # check benchmarks against SHA256SUMS
 
@@ -255,6 +256,7 @@ def _cmd_data_checksums(args: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------- parser
 def _build_parser() -> argparse.ArgumentParser:
+    from argus.labels import cli as label_cli
     from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
 
     ap = argparse.ArgumentParser(prog="argus", description="Find hardware Trojans in Verilog RTL.")
@@ -335,6 +337,7 @@ def _build_parser() -> argparse.ArgumentParser:
     c.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
     c.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
     c.set_defaults(func=_cmd_data_checksums)
+    label_cli.add_cli(sub)
     return ap
 
 
