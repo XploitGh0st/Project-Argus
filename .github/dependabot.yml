@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    ignore:
+      # Pinned in the [ml] extra: scikit-learn is the version models/v1-hgb/model.joblib was
+      # saved with, and torch / torch_geometric are a pair that works together (pyproject.toml).
+      # Change them by hand, with a `make reproduce-v1` run.
+      - dependency-name: scikit-learn
+      - dependency-name: torch
+      - dependency-name: torch_geometric
+      - dependency-name: torch-geometric
+      # The ruff pin must stay equal to the hook version in .pre-commit-config.yaml, which this
+      # update would not change. Change both by hand in one commit.
+      - dependency-name: ruff
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

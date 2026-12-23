@@ -1,0 +1,18 @@
+# No DOI yet: one will be added here when a release is archived.
+# No paper reference yet: one will be added when a paper is accepted.
+# Keep `version` equal to `__version__` in src/argus/__init__.py.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+type: software
+title: "Project Argus"
+abstract: "A Python tool that builds dependency graphs from Verilog RTL and ranks graph nodes by how likely they are to belong to a hardware Trojan."
+authors:
+  - given-names: "Nanda Kumaran"
+    family-names: "G"
+version: "0.2.0.dev0"
+license: MIT
+repository-code: "https://github.com/XploitGh0st/Project-Argus"
+keywords:
+  - hardware-security
+  - hardware-trojan
+  - verilog

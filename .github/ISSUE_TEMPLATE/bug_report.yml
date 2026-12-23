@@ -1,0 +1,59 @@
+name: Bug report
+description: Argus crashes, rejects valid Verilog or gives a wrong result
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report vulnerabilities here; see [SECURITY.md](https://github.com/XploitGh0st/Project-Argus/blob/main/SECURITY.md).
+        Do not paste confidential RTL or Trust-Hub files. For a Trust-Hub design, give its ID (for example `RS232-T100`).
+  - type: input
+    id: version
+    attributes:
+      label: Argus version
+      description: Output of `argus --version`, and the commit (`git rev-parse HEAD`) if you use a checkout.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python version
+      placeholder: Ubuntu 24.04, Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command, or the Python code, that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: verilog
+    attributes:
+      label: Minimal Verilog
+      description: The smallest design that shows the problem. Write "not applicable" if no Verilog is involved.
+      render: verilog
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the full output or traceback.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Output of `pip list`, other versions you tried, a workaround.

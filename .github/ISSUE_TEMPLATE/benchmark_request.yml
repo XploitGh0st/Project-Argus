@@ -1,0 +1,68 @@
+name: Benchmark request
+description: Propose a benchmark design or benchmark set
+title: "benchmark: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach benchmark files. Link to the source instead: Argus commits manifests and checksums, not the designs.
+        [docs/datasets.md](https://github.com/XploitGh0st/Project-Argus/blob/main/docs/datasets.md) lists the current sets.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Where anyone can get the files, with a version, tag or commit if there is one.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: SPDX identifier if there is one, or "unknown". Name the license of the base designs too if it differs.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Trojan designs with a clean reference
+        - Trojan designs without a clean reference
+        - Clean designs only
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: Argus parses Verilog. VHDL designs are out of scope.
+      options:
+        - Verilog
+        - SystemVerilog
+        - VHDL
+        - Mixed
+    validations:
+      required: true
+  - type: textarea
+    id: trojans
+    attributes:
+      label: Trojan description
+      description: Trigger, payload and where they are in the source, or a link to the documentation. Leave empty for clean designs.
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Overlap with existing sets
+      description: Does it share a base design with Trust-Hub or another set in docs/datasets.md?
+    validations:
+      required: true
+  - type: textarea
+    id: parse
+    attributes:
+      label: Does Argus parse it?
+      description: Result of `argus graph build <folder> -o out/digraph.json`, or "not tried".
