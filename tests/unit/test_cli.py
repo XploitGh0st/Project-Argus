@@ -17,6 +17,7 @@ from argus.cli import main
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 TROJAN_V = FIXTURES / "verilog" / "trojan_trigger.v"
 GOLDEN = FIXTURES / "golden" / "v1" / "scan"
+V1 = ["--engine", "v1"]
 
 
 def _golden_digraph() -> dict:
@@ -61,7 +62,7 @@ def test_graph_stages_compose_to_the_same_digraph(tmp_path: Path):
 
 def test_scan_json_and_graph_out(tmp_path: Path, capsys):
     graph_out = tmp_path / "graph.json"
-    code = main(["scan", str(TROJAN_V), "--format", "json", "--graph-out", str(graph_out)])
+    code = main(["scan", str(TROJAN_V), *V1, "--format", "json", "--graph-out", str(graph_out)])
     assert code == 1  # Phase 1 exit code: 1 = Trojan suspect
     report = json.loads(capsys.readouterr().out)
     assert report["status"] == "trojan_suspect"
@@ -70,15 +71,22 @@ def test_scan_json_and_graph_out(tmp_path: Path, capsys):
 
 
 def test_scan_text_output(capsys):
-    assert main(["scan", "--target", str(TROJAN_V)]) == 1
+    assert main(["scan", *V1, "--target", str(TROJAN_V)]) == 1
     out = capsys.readouterr().out
     assert "ARGUS HARDWARE TROJAN SCANNER REPORT" in out
     assert "Total Nodes:  14" in out
 
 
 def test_scan_missing_model(tmp_path: Path, capsys):
-    assert main(["scan", str(TROJAN_V), "--model", str(tmp_path / "none.joblib")]) == 2
+    assert main(["scan", str(TROJAN_V), *V1, "--model", str(tmp_path / "none.joblib")]) == 2
     assert "Model file not found" in capsys.readouterr().err
+
+
+def test_scan_options_of_the_other_engine_are_errors(tmp_path: Path, capsys):
+    assert main(["scan", str(TROJAN_V), *V1, "--confirm"]) == 2
+    assert "--engine v2" in capsys.readouterr().err
+    assert main(["scan", str(TROJAN_V), "--graph-out", str(tmp_path / "g.json")]) == 2
+    assert "--engine v1" in capsys.readouterr().err
 
 
 def test_python_dash_m_argus():

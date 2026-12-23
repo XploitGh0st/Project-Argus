@@ -9,7 +9,8 @@ Examples::
     argus graph fsm out/ast.pkl --out out/              # cfg.json
     argus graph merge out/cfg.json out/dfg.json --out out/
     argus label diff --clean a/ --infected b/ -o l.json # exact Trojan lines
-    argus scan design.v --format json                   # Phase 1 HGB model
+    argus scan rtl/ --confirm                           # rank lines, check the top ones formally
+    argus scan design.v --engine v1 --format json       # Phase 1 HGB model
     argus data verify data/trusthub                     # check benchmarks against SHA256SUMS
     argus dataset generate --server URL --generator M   # insert Trojans with a local model
     argus external build                                # Trust-Hub, GHOST and clean IP samples
@@ -19,8 +20,8 @@ Examples::
 
 ``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
 and exit codes of the former ``argus-ast``, ``argus-dfg``, ``argus-cfg`` and
-``argus-digraph`` commands. ``scan`` keeps those of ``scripts/v1/scan.py`` (exit 0: clean,
-1: Trojan suspect, 2: error).
+``argus-digraph`` commands. ``scan`` exits with 0 (no finding), 1 (suspicious) or 2 (error), like
+``scripts/v1/scan.py``; ``--engine v1`` also keeps the output of that script.
 """
 
 from __future__ import annotations
@@ -189,20 +190,67 @@ def _cmd_graph_merge(args: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------- scan
 def _cmd_scan(args: argparse.Namespace) -> int:
-    from argus.scan import format_text_report, scan
-
     target = args.target or args.target_opt
     if not target:
         print("error: a target file or folder is required", file=sys.stderr)
         return 2
+    return _scan_v1(args, target) if args.engine == "v1" else _scan_v2(args, target)
 
+
+def _scan_v2(args: argparse.Namespace, target: str) -> int:
+    from argus.detect import DEFAULT_CHECKPOINT, GRAPH_CHECKPOINT, detect, format_report
+    from argus.formal import FormalConfig
+    from argus.formal.tools import ToolsNotFoundError
+    from argus.scan import load_target_files
+
+    if args.graph_out or args.metadata:
+        print("error: --graph-out and --metadata need --engine v1", file=sys.stderr)
+        return 2
+    checkpoint = args.model or (GRAPH_CHECKPOINT if args.no_text else DEFAULT_CHECKPOINT)
+    try:
+        path = Path(target).resolve()
+        found = load_target_files(path)
+        root = path if path.is_dir() else path.parent
+        files = {Path(name).relative_to(root).as_posix(): text for name, text in found.items()}
+        folders = dict.fromkeys([str(Path(name).parent) for name in found] + args.include_dir)
+        report = detect(
+            files,
+            args.top,
+            checkpoint=checkpoint,
+            top_k=args.top_k,
+            threshold=args.threshold,
+            confirm=args.confirm,
+            formal=FormalConfig(depth=args.depth, include_dirs=tuple(folders)),
+            include_dirs=tuple(folders),
+            device=args.device,
+        )
+    except ImportError as exc:
+        print(
+            f"error: {exc}\nThe v2 scan needs `pip install argus-rtl[ml,text]`; with --no-text, "
+            "[ml] is enough, and --engine v1 needs neither.",
+            file=sys.stderr,
+        )
+        return 2
+    except (OSError, ValueError, ToolsNotFoundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2) if args.format == "json" else format_report(report))
+    return 1 if report["verdict"] == "suspicious" else 0
+
+
+def _scan_v1(args: argparse.Namespace, target: str) -> int:
+    from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH, format_text_report, scan
+
+    if args.confirm or args.no_text:
+        print("error: --confirm and --no-text need --engine v2", file=sys.stderr)
+        return 2
     try:
         report, digraph = scan(
             target,
             args.top,
             threshold=args.threshold,
-            model_path=args.model,
-            metadata_path=args.metadata,
+            model_path=args.model or str(DEFAULT_MODEL_PATH),
+            metadata_path=args.metadata or str(DEFAULT_META_PATH),
         )
     except FileNotFoundError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -266,7 +314,6 @@ def _build_parser() -> argparse.ArgumentParser:
     from argus.external.cli import add_cli as add_external
     from argus.formal.cli import add_cli as add_formal
     from argus.labels.cli import add_cli as add_label
-    from argus.scan import DEFAULT_META_PATH, DEFAULT_MODEL_PATH
     from argus.text.cli import add_cli as add_text
 
     ap = argparse.ArgumentParser(prog="argus", description="Find hardware Trojans in Verilog RTL.")
@@ -324,7 +371,7 @@ def _build_parser() -> argparse.ArgumentParser:
     m.add_argument("--out", default="out", help="output directory (default: out)")
     m.set_defaults(func=_cmd_graph_merge)
 
-    s = sub.add_parser("scan", help="scan a design with the Phase 1 HGB model")
+    s = sub.add_parser("scan", help="rank the lines of a design by how suspicious they are")
     s.add_argument("target", nargs="?", default=None, help="RTL Verilog file or folder")
     s.add_argument(
         "--target", dest="target_opt", default=None, help="same as the positional target"
@@ -332,9 +379,16 @@ def _build_parser() -> argparse.ArgumentParser:
     s.add_argument("--top", default=None, help="top module (autodetected if omitted)")
     s.add_argument("--format", choices=["text", "json"], default="text", help="output format")
     s.add_argument("--threshold", type=float, default=None, help="suspicion threshold")
-    s.add_argument("--model", default=str(DEFAULT_MODEL_PATH), help="path to model.joblib")
-    s.add_argument("--metadata", default=str(DEFAULT_META_PATH), help="path to metadata.json")
-    s.add_argument("--graph-out", default=None, help="also write the digraph JSON here")
+    s.add_argument("--model", default=None, help="model file (default: the released model)")
+    s.add_argument("--engine", choices=["v2", "v1"], default="v2", help="v1: the Phase 1 model")
+    s.add_argument("--top-k", type=int, default=10, help="lines to report (default: 10)")
+    s.add_argument("--confirm", action="store_true", help="check the reported lines formally")
+    s.add_argument("--depth", type=int, default=30, help="clock cycles explored by --confirm")
+    s.add_argument("--no-text", action="store_true", help="graph-only model, no language model")
+    s.add_argument("-I", "--include-dir", action="append", default=[], help="include folder")
+    s.add_argument("--device", default=None, help="cpu or cuda (default: the GPU if present)")
+    s.add_argument("--metadata", default=None, help="v1 only: path to metadata.json")
+    s.add_argument("--graph-out", default=None, help="v1 only: also write the digraph JSON here")
     s.set_defaults(func=_cmd_scan)
 
     dat = sub.add_parser("data", help="dataset checksums")

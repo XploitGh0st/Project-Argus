@@ -1,0 +1,28 @@
+# Main comparison: every model on S1 to S5 (E2, E6, E7, E8). See docs/preregistration_v2.md.
+generated: [data/generated/samples.jsonl]
+external: [data/trusthub/samples.jsonl, data/ghost/samples.jsonl, data/clean_ip/samples.jsonl]
+external_canonical:
+  - data/trusthub/samples_canonical.jsonl
+  - data/ghost/samples_canonical.jsonl
+embeddings: {root: data/emb, model: qwen2.5-coder-1.5b}
+splits: [S1, S2, S3, S4]
+seeds: [0, 1, 2, 3, 4]
+models:
+  - random
+  - rarity
+  - llm-prompt
+  - hgb-62
+  - hgb-v2
+  - text-hgb
+  - fusion-hgb
+  - rgcn-62
+  - text-net
+  - graph-rgcn
+  - fusion-rgcn
+  - fusion-hgt
+  - hgb-62/shuffled
+  - fusion-rgcn/shuffled
+train: {}
+llm_scores: data/llm/scores.json
+line_scores: runs/scores
+checkpoints: runs/models

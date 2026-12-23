@@ -6,6 +6,7 @@ import pytest
 
 pytest.importorskip("torch")
 
+from argus.cli import main  # noqa: E402
 from argus.dataset import Sample  # noqa: E402
 from argus.detect import detect, format_report, rerank  # noqa: E402
 from argus.exp.prepare import prepare_graph  # noqa: E402
@@ -60,6 +61,30 @@ def test_threshold_sets_the_verdict(checkpoint):
     for threshold, verdict in ((0.0, "suspicious"), (1.1, "no_finding")):
         report = detect({"m.v": CLEAN}, checkpoint=checkpoint, threshold=threshold, device="cpu")
         assert report["verdict"] == verdict
+
+
+def test_command_line(checkpoint, tmp_path, capsys):
+    (tmp_path / "rtl").mkdir()
+    (tmp_path / "rtl" / "m.v").write_text(INFECTED, encoding="utf-8")
+    options = ["--model", str(checkpoint), "--device", "cpu", "--top-k", "2"]
+    code = main(["scan", str(tmp_path / "rtl"), *options, "--format", "json"])
+    report = json.loads(capsys.readouterr().out)
+    assert code == int(report["verdict"] == "suspicious")
+    assert [a["file"] for a in report["alerts"]] == ["m.v", "m.v"]
+    assert main(["scan", str(tmp_path / "rtl"), *options, "--threshold", "1.1"]) == 0
+    assert "Most suspicious lines" in capsys.readouterr().out
+    assert main(["scan", str(tmp_path / "rtl"), "--model", str(tmp_path / "no.pt")]) == 2
+    assert "no model at" in capsys.readouterr().err
+
+
+@pytest.mark.formal
+def test_command_line_confirm(checkpoint, tmp_path, capsys):
+    (tmp_path / "m.v").write_text(INFECTED, encoding="utf-8")
+    main(["scan", str(tmp_path), "--model", str(checkpoint), "--device", "cpu",
+          "--confirm", "--format", "json"])  # fmt: skip
+    alerts = json.loads(capsys.readouterr().out)["alerts"]
+    status = {a["line"]: a["status"] for a in alerts}
+    assert status[5] == "reachable_from_reset"
 
 
 def test_errors(checkpoint, tmp_path):

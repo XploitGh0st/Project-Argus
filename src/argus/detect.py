@@ -16,10 +16,12 @@ from typing import Any
 
 import numpy as np
 
-__all__ = ["DEFAULT_CHECKPOINT", "detect", "format_report", "rerank"]
+__all__ = ["DEFAULT_CHECKPOINT", "GRAPH_CHECKPOINT", "detect", "format_report", "rerank"]
 
 #: The released model in a source checkout.
 DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[2] / "models" / "v2" / "model.pt"
+#: The graph-only model; it needs no language model.
+GRAPH_CHECKPOINT = DEFAULT_CHECKPOINT.with_name("model-graph.pt")
 
 #: How a formal status moves an alert: proved unreachable alerts go to the end.
 _FORMAL_ORDER = {
