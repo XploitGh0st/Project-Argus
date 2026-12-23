@@ -15,7 +15,7 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 from argus.exp.prepare import Prepared
-from argus.ml.tensors import GraphOptions
+from argus.ml.options import GraphOptions
 from argus.ml.text import TextReducer, neighbour_mean
 
 __all__ = ["LineBoosting", "NodeBoosting", "PrecomputedScores", "RandomRanking", "RarityRanking"]

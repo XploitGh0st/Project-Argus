@@ -104,7 +104,7 @@ def make_model(
 
     spec, changes = _parse(name)
     if spec.network is not None:
-        from argus.ml.tensors import GraphOptions
+        from argus.ml.options import GraphOptions
         from argus.ml.train import FusionModel, TrainConfig
 
         settings = {**(train or {}), **spec.network, **changes}
