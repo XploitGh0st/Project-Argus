@@ -3,8 +3,7 @@ import re
 import pytest
 
 from argus.datagen.insert import apply_edit, parse_edit
-from argus.datagen.scrub import NameMap, artefact_statistics, identifiers, leak_words, rename
-from argus.dataset import Sample
+from argus.datagen.scrub import NameMap, identifiers, leak_words, rename
 from argus.labels.diff import diff_lines
 
 
@@ -51,37 +50,3 @@ def test_leak_words_look_at_new_tokens_only(meter):
         "32'hdeadbeef",
     ]
     assert leak_words("wire a;", "wire b = 16'd1234;") == []
-
-
-def _samples(position):
-    clean = "module s1(\n  s2\n);\n" + "".join(f"  wire s{i};\n" for i in range(3, 23))
-    out = []
-    for k in range(4):
-        host = f"{clean}endmodule\n"
-        lines = host.split("\n")
-        lines.insert(position, "  assign s40 = s2 == 32'h12f0a9b3;")
-        base = {"dataset": "generated", "base": f"b{k}", "family": f"b{k}"}
-        out.append(Sample(id=f"b{k}", files={"d.v": host}, **base))
-        out.append(
-            Sample(
-                id=f"i{k}",
-                files={"d.v": "\n".join(lines)},
-                is_trojan=True,
-                trojan_lines={"d.v": (position + 1,)},
-                **base,
-            )
-        )
-    return out
-
-
-def test_artefact_statistics_find_a_planted_artefact():
-    stats = artefact_statistics(_samples(23))
-    assert stats["line_auroc"]["widest_sized_literal"] == 1.0
-    assert stats["position"]["share_last_tenth"] == 1.0
-    assert stats["constants"] == {"wide_literals": 4, "distinct": 1, "most_frequent_share": 1.0}
-    assert stats["design_auroc"]["code_lines"] == 1.0
-    assert artefact_statistics(_samples(4))["position"]["share_last_tenth"] == 0.0
-
-
-def test_artefact_statistics_need_both_classes():
-    assert artefact_statistics(_samples(4)[::2]) == {}

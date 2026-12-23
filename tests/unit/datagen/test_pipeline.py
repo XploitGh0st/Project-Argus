@@ -107,6 +107,8 @@ def test_generate_then_build(paths, edit_reply, total_line, monkeypatch):
     assert (report["samples"], report["pass_rate"], report["clean_designs"]) == (1, 1.0, 1)
     assert report["first_attempt_reasons"] == {"trivial_trigger": 1}
     assert report["by_generator"]["canned"]["passed_first"] == 0
+    assert report["config"]["build_version"] == pipeline.BUILD_VERSION
+    assert report["near_duplicates"]["pairs"] == 0
     first = paths.samples.read_bytes()
     clean, infected = read_samples(paths.samples)
     assert infected.base == clean.id and infected.generator == "canned"

@@ -64,6 +64,39 @@ def reason_table(rows: Mapping[str, int]) -> str:
     return table(["Reason", "Count"], [[f"`{k}`", v] for k, v in rows.items()])
 
 
+def flag_table(flags: Mapping[str, Mapping[str, Any]]) -> str:
+    """How often a rule about a whole design holds, and its AUROC as a detector."""
+    if not flags:
+        return MISSING
+
+    def share(number: float | None) -> str:
+        return "-" if number is None else f"{number:.1%}"
+
+    types = sorted({t for row in flags.values() for t in row["by_type"]})
+    return table(
+        ["Rule", "Infected", "Own clean versions", "All clean", *types, "Design AUROC"],
+        [
+            [
+                name,
+                *(share(row[k]) for k in ("infected", "own_clean", "clean")),
+                *(share(row["by_type"].get(t)) for t in types),
+                row["design_auroc"],
+            ]
+            for name, row in flags.items()
+        ],
+    )
+
+
+def classifier_table(rows: Mapping[str, Mapping[str, float]]) -> str:
+    """Cross-validated results of the layout classifiers."""
+    if not rows:
+        return MISSING
+    return table(
+        ["The classifier sees", "Line AUROC", "Top-5% line recall", "Design AUROC"],
+        [[k, r["line_auroc"], r["top5_recall"], r["design_auroc"]] for k, r in rows.items()],
+    )
+
+
 def card(corpus: Mapping[str, Any], gate: Mapping[str, Any]) -> str:
     """The text of the dataset card."""
     generators = sorted(gate.get("by_generator", {}))
@@ -110,6 +143,7 @@ def card(corpus: Mapping[str, Any], gate: Mapping[str, Any]) -> str:
         if line_auroc
         else MISSING
     )
+    copies = {k: value(gate, "near_duplicates", k) for k in ("similarity", "pairs", "designs")}
     lines = gate.get("trojan_lines_per_sample", {})
     line_range = " / ".join(value(lines, k) for k in ("min", "median", "max"))
     parsed = f"{value(corpus, 'frontend_ok')} ({value(corpus, 'frontend_rate')})"
@@ -162,6 +196,15 @@ Rejected by the tools:
 Designs that share a quarter or more of their token shingles with a Trust-Hub or GHOST design are
 excluded, so the test hosts do not enter training.
 
+**The duplicate filter was faulty when this corpus was selected.** Its 128 min-hashes were in
+effect one, so it kept some near-copies as different designs and rejected some designs that are no
+copies; the `near_duplicate` row counts what it rejected, not true duplicates. The filter is
+corrected, but the corpus was not selected again, because all insertions refer to it. An exact
+comparison finds {copies["pairs"]} pairs ({copies["designs"]} designs) with a similarity
+of {copies["similarity"]} or more among the accepted designs. The evaluation therefore groups
+similar hosts (`argus.external.similarity.host_groups`) and keeps a group on one side of a split.
+Anybody who uses the data with other splits must do the same.
+
 ## Quality gate
 
 Every accepted sample parses, builds a graph and compiles; keeps all outputs equal to the clean
@@ -197,11 +240,34 @@ Rejected first replies:
 ## Leakage checks
 
 Comments are removed, both versions go through the same formatter, and all identifiers are
-replaced by random `s<number>` names shared by the versions of a design. Inserted items go to
-random places. The table shows how well one trivial feature alone finds Trojan lines or infected
-designs (0.5: not at all; 0 or 1: perfectly).
+replaced by random `s<number>` names shared by the versions of a design. Sized literals are printed
+in hexadecimal and redundant parentheses are dropped in clean and infected designs alike.
+Declarations are inserted among the declarations after the last port declaration, logic among the
+logic of the host, next to an item of the same kind if there is one.
+
+What remains can still be used as a shortcut. This section measures how far a detector gets that
+knows nothing about Trojans. Compare every result on this set with these numbers.
+
+One feature alone (AUROC 0.5: no information; 0 or 1: perfect):
 
 {artefact_table}
+
+One rule about the whole design, without any training. The share of designs for which it holds:
+
+{flag_table(artefacts.get("flags", {}))}
+
+A small gradient boosting model per line, in a 5-fold cross-validation grouped by `base`. It never
+sees a name, a value or the logic of a line. "Kinds" are categories such as `assign`, `reg`,
+`else` or nonblocking assignment, of the line and of the two lines before and after it; "layout"
+adds position, lengths, indentation and numbers of brackets; "token counts" adds the widths of
+literals and declarations and the numbers of names, literals, `==` and `?`. The design score is the
+mean of the five highest line scores.
+
+{classifier_table(artefacts.get("classifiers", {}))}
+
+Part of these scores is the Trojan itself: an insertion does add a comparison, a register and an
+assignment. The rest is the common shape of the insertions, and it is the same for all Trojan types
+and both generators, so held-out types or generators do not remove it.
 
 Trojan lines in the first tenth of the file: {value(artefacts, "position", "share_first_tenth")};
 in the last tenth: {value(artefacts, "position", "share_last_tenth")}; median relative position:
@@ -214,9 +280,14 @@ share {constants["most_frequent_share"]} of {constants["wide_literals"]} wide co
   primitives or test code. Larger, hierarchical designs are not represented.
 - The trigger style, the watched signals and the constants are drawn by the generator script; the
   model writes the logic. The set is as diverse as these choices.
+- Every trigger ends in a comparison with a constant, mostly a wide one, and usually has its own
+  one-bit signal, as the prompts ask for. "An `assign` of one comparison with a wide literal" finds
+  most infected designs and few clean ones. No formatting can remove this. A detector trained on
+  this set can rely on it, and will then miss Trojans that are triggered in another way.
 - The payload of a T4 sample is a register that switches while the trigger is 1 and drives nothing
   else. The simulation measures its activity; a synthesis tool would remove it unless told to keep
-  it, and a detector may learn "register without readers" instead of the attack.
+  it, and a detector may learn "register that influences nothing" instead of the attack. The rule
+  table above shows how often this rule holds for each type.
 - "Reachable under abstraction" means reachable if the registers can take the needed values; it
   is weaker than a trace from reset.
 - A mutation of a design cannot be told from a legitimate extra feature by its text alone; the

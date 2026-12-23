@@ -23,8 +23,9 @@ import numpy as np
 
 from argus.cache import atomic_write_text
 from argus.datagen.design import DesignError, analyze, parse_design
-from argus.datagen.format import FormatError, format_verilog, source_tokens
+from argus.datagen.format import FormatError, format_verilog, join_operators, source_tokens
 from argus.datagen.gate import TestbenchConfig, clean_activity
+from argus.datagen.notation import canonical_literal, redundant_parentheses
 from argus.datagen.tools import (
     InlineExecutor,
     ToolError,
@@ -45,6 +46,7 @@ __all__ = [
     "build_corpus",
     "iter_corpus",
     "quick_reject",
+    "similar_pairs",
     "shingles",
 ]
 
@@ -145,9 +147,42 @@ def _shape(texts: Iterable[str]) -> list[str]:
     ]
 
 
+def _shape_in_one_notation(text: str) -> list[str]:
+    """Like :func:`_shape`, with canonical literals and without redundant parentheses."""
+    code = blank_comments(text)
+    texts: list[str] = []
+    kinds: list[str] = []
+    for tok in join_operators(code, tokenize(code)):
+        if texts and texts[-1] == "`":  # a directive or a macro is one token
+            texts[-1] += tok.text
+        else:
+            texts.append(tok.text)
+            kinds.append(tok.kind)
+    drop = {i for pair in redundant_parentheses(texts) for i in pair}
+    out: list[str] = []
+    for i, (kind, token) in enumerate(zip(kinds, texts, strict=True)):
+        if i in drop:
+            continue
+        if kind == "ident":
+            out.append(token if token in KEYWORDS else "I")
+        elif kind == "number":
+            out.append(canonical_literal(re.sub(r"\s", "", token)))
+        elif token[0] == "`" and len(token) > 1:
+            out += ["`", token[1:] if token[1:] in KEYWORDS else "I"]
+        elif kind == "punct":
+            out += token
+        else:
+            out.append(token.lower())
+    return out
+
+
 def shingles(text: str, size: int = 9) -> frozenset[int]:
-    """Hashes of all runs of ``size`` tokens, identifiers ignored."""
-    shape = _shape([text])
+    """Hashes of all runs of ``size`` tokens; identifiers and notation are ignored.
+
+    Generated designs are printed in one notation and external ones as they were published, so
+    both are brought into the same notation before they are compared.
+    """
+    shape = _shape_in_one_notation(text)
     runs = (" ".join(shape[i : i + size]) for i in range(max(1, len(shape) - size + 1)))
     return frozenset(
         int.from_bytes(hashlib.blake2b(r.encode(), digest_size=8).digest(), "little") for r in runs
@@ -155,28 +190,66 @@ def shingles(text: str, size: int = 9) -> frozenset[int]:
 
 
 class NearDuplicates:
-    """Finds designs similar to an earlier one, with 128 min-hashes per design."""
+    """Finds designs similar to an earlier one, with 128 min-hashes per design.
 
-    _PRIME = (1 << 61) - 1
+    Every min-hash orders the shingles by ``(a * v + b) mod 2**64`` with its own odd ``a``. This
+    is a permutation of the 64-bit values, so two sets have the same minimum with a probability
+    close to their Jaccard similarity, and the share of equal minima estimates it.
+
+    The published corpus was selected with an earlier version whose product never wrapped. All
+    of its 128 orders were the same one, which made the estimate either about 0 or about 1.
+    """
 
     def __init__(self, similarity: float) -> None:
         """Create an empty index with the given similarity threshold."""
         rng = np.random.default_rng(0)
-        self._a = rng.integers(1, 1 << 32, 128, dtype=np.uint64)
-        self._b = rng.integers(0, 1 << 32, 128, dtype=np.uint64)
+        self._a = rng.integers(0, 1 << 64, 128, dtype=np.uint64) | np.uint64(1)
+        self._b = rng.integers(0, 1 << 64, 128, dtype=np.uint64)
         self._similarity = similarity
         self._signatures: list[np.ndarray] = []
 
+    def signature(self, hashes: frozenset[int]) -> np.ndarray:
+        """The 128 min-hashes of a set of 64-bit values."""
+        values = np.fromiter(hashes, dtype=np.uint64, count=len(hashes))
+        minima: np.ndarray = (values[:, None] * self._a + self._b).min(axis=0)  # wraps
+        return minima
+
+    def estimate(self, first: frozenset[int], second: frozenset[int]) -> float:
+        """Estimated Jaccard similarity of two sets."""
+        return float((self.signature(first) == self.signature(second)).mean())
+
     def seen(self, hashes: frozenset[int]) -> bool:
         """Whether a similar design was added before; adds this one if not."""
-        values = np.fromiter((h & 0xFFFFFFFF for h in hashes), dtype=np.uint64, count=len(hashes))
-        signature = ((values[:, None] * self._a + self._b) >> np.uint64(32)).min(axis=0)
+        signature = self.signature(hashes)
         if self._signatures:
             same = (np.stack(self._signatures) == signature).mean(axis=1)
             if same.max() >= self._similarity:
                 return True
         self._signatures.append(signature)
         return False
+
+
+def similar_pairs(
+    designs: Mapping[str, frozenset[int]], similarity: float
+) -> list[tuple[str, str, float]]:
+    """All pairs of designs with at least this exact Jaccard similarity, most similar first.
+
+    Args:
+        designs: shingles of every design.
+        similarity: smallest Jaccard similarity to report, above 0.
+    """
+    where: dict[int, list[str]] = {}
+    shared: Counter[tuple[str, str]] = Counter()
+    for name, hashes in sorted(designs.items()):
+        for value in hashes:
+            earlier = where.setdefault(value, [])
+            shared.update((other, name) for other in earlier)
+            earlier.append(name)
+    pairs = [
+        (a, b, count / (len(designs[a]) + len(designs[b]) - count))
+        for (a, b), count in shared.items()
+    ]
+    return sorted((p for p in pairs if p[2] >= similarity), key=lambda p: (-p[2], p[0], p[1]))
 
 
 class HostIndex:
@@ -248,7 +321,8 @@ def _check(job: tuple[str, CorpusConfig, bool]) -> dict[str, Any]:
             return {**row, "parsed": False, "reason": "frontend", "detail": detail[:200]}
         row["parsed"] = True
         try:
-            layout = format_verilog(text)
+            # The corpus keeps the author's notation: the prompts show these texts.
+            layout = format_verilog(text, notation=False)
             canonical = layout.text
             before = [t.text for t in source_tokens(text)]
             if [t.text for t in source_tokens(canonical)] != before:

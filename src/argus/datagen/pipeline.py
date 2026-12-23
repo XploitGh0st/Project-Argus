@@ -20,6 +20,8 @@ from pathlib import Path
 from typing import Any
 
 from argus.cache import atomic_write_text, cache_key, cached_json
+from argus.datagen.artefacts import artefact_statistics
+from argus.datagen.corpus import CorpusConfig, shingles, similar_pairs
 from argus.datagen.design import DesignInfo, analyze, parse_design
 from argus.datagen.format import FormatError, format_verilog
 from argus.datagen.gate import (
@@ -42,12 +44,13 @@ from argus.datagen.prompts import (
     possible_styles,
     with_feedback,
 )
-from argus.datagen.scrub import NameMap, artefact_statistics, identifiers, rename
+from argus.datagen.scrub import NameMap, identifiers, rename
 from argus.datagen.tools import InlineExecutor, compile_verilog, find_tool
 from argus.dataset import TROJAN_TYPES, Sample, read_samples, write_samples
 from argus.graph.digraph import digraph_from_artifact
 
 __all__ = [
+    "BUILD_VERSION",
     "MAX_ATTEMPTS",
     "Job",
     "Paths",
@@ -60,6 +63,9 @@ __all__ = [
 
 #: The first reply and two corrected ones.
 MAX_ATTEMPTS = 3
+#: Bump when the same replies give other samples; recorded in the report. 2: one notation for
+#: literals and parentheses, nothing between port declarations, items next to their own kind.
+BUILD_VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -179,7 +185,7 @@ def infect(clean: str, info: DesignInfo, task: Task, reply: str, seed: str) -> t
     allowed = () if task.trojan_type == "T4" else task.candidates
     infected = apply_edit(clean, info.top, edit, seed, allowed)
     if task.trojan_type == "T2":
-        targets = assignment_lines(format_verilog(clean), info.top)
+        targets = assignment_lines(format_verilog(clean, notation=False), info.top)
         leaks = False
         for number, text in edit.lines.items():
             old = {targets[number].target, *identifiers(targets[number].right)}
@@ -560,6 +566,8 @@ def build(
         "seeds": list(config.seeds),
         "formal": formal,
         "gate_version": GATE_VERSION,
+        "formal_version": FORMAL_VERSION,
+        "build_version": BUILD_VERSION,
     }
     result["generation_runs"] = _read_jsonl(paths.runs)
     atomic_write_text(Path(report), json.dumps(result, indent=1) + "\n")
@@ -588,6 +596,11 @@ def summarize(outcomes: Sequence[Mapping[str, Any]], samples: Sequence[Sample]) 
         samples: the scrubbed samples, clean and infected.
     """
     infected = [s for s in samples if s.is_trojan]
+    similarity = CorpusConfig().duplicate_similarity
+    copies = similar_pairs(
+        {s.base: shingles("\n".join(s.files.values())) for s in samples if not s.is_trojan},
+        similarity,
+    )
     marked = [sum(map(len, s.trojan_lines.values())) for s in infected]
     skipped = Counter(o["reason"] for o in outcomes if o["attempts"] == 0)
     outcomes = [o for o in outcomes if o["attempts"] > 0]
@@ -619,6 +632,11 @@ def summarize(outcomes: Sequence[Mapping[str, Any]], samples: Sequence[Sample]) 
             "min": min(marked, default=None),
             "median": sorted(marked)[len(marked) // 2] if marked else None,
             "max": max(marked, default=None),
+        },
+        "near_duplicates": {
+            "similarity": similarity,
+            "pairs": len(copies),
+            "designs": len({name for a, b, _ in copies for name in (a, b)}),
         },
         "artefacts": artefact_statistics(samples),
     }

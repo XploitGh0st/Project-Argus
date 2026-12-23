@@ -20,6 +20,21 @@ def test_missing_numbers_are_named(script):
     assert "None" not in text
 
 
+def test_the_card_discloses_shortcuts_and_the_faulty_filter(script):
+    flag = {"infected": 0.75, "own_clean": None, "clean": 0.1, "by_type": {"T1": 1.0},
+            "design_auroc": 0.825}  # fmt: skip
+    model = {"line_auroc": 0.95, "top5_recall": 0.4, "design_auroc": 0.93}
+    gate = {
+        "near_duplicates": {"similarity": 0.6, "pairs": 13, "designs": 26},
+        "artefacts": {"flags": {"a rule": flag}, "classifiers": {"kinds": model}},
+    }
+    text = script.card({}, gate)
+    assert "| a rule | 75.0% | - | 10.0% | 100.0% | 0.825 |" in text
+    assert "| kinds | 0.95 | 0.4 | 0.93 |" in text
+    assert "13 pairs (26 designs)" in text
+    assert "duplicate filter was faulty" in script.card({}, {})
+
+
 def test_numbers_come_from_the_reports(script):
     row = {"jobs": 8, "passed": 6, "passed_first": 5, "pass_rate": 0.75}
     gate = {

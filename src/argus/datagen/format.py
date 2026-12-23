@@ -1,8 +1,9 @@
 """Canonical Verilog layout, applied to clean and infected designs alike.
 
 The layout depends only on the token stream: comments, macros and the author's spacing are
-gone, there is one statement per line, and literals are lower case. Two versions of a design
-therefore differ only where their tokens differ, and nobody can tell inserted code by its style.
+gone, there is one statement per line, and literals and parentheses have one notation
+(:mod:`argus.datagen.notation`). Two versions of a design therefore differ only where their logic
+differs, and nobody can tell inserted code by its style.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from argus.datagen.notation import canonical_literal, redundant_parentheses
 from argus.frontend.normalize import (
     KEYWORDS,
     Token,
@@ -28,6 +30,7 @@ __all__ = [
     "Layout",
     "format_snippet",
     "format_verilog",
+    "join_operators",
     "source_tokens",
 ]
 
@@ -87,6 +90,23 @@ class Layout:
         return "\n".join(self.lines) + "\n"
 
 
+def join_operators(text: str, tokens: Sequence[Token]) -> list[Token]:
+    """``tokens`` of ``text`` with every operator of several characters as one token."""
+    out: list[Token] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok.kind == "punct":
+            operator = next((op for op in _OPERATORS if text.startswith(op, tok.start)), None)
+            if operator is not None:
+                out.append(Token("punct", operator, tok.start, tok.start + len(operator)))
+                i += len(operator)
+                continue
+        out.append(tok)
+        i += 1
+    return out
+
+
 def source_tokens(text: str) -> list[Token]:
     """Tokens of ``text`` after comments, macros and attributes are resolved.
 
@@ -100,26 +120,23 @@ def source_tokens(text: str) -> list[Token]:
     if "`" in text:
         raise FormatError("undefined macro")
     tokens: list[Token] = []
-    raw = tokenize(text)
-    i = 0
-    while i < len(raw):
-        tok = raw[i]
+    for tok in join_operators(text, tokenize(text)):
         if tok.kind == "ident" and tok.text.startswith("\\"):
             raise FormatError("escaped identifier")
         if tok.kind == "number":
-            number = re.sub(r"\s", "", tok.text).lower()
-            tokens.append(Token(tok.kind, number, tok.start, tok.end))
-            i += 1
-            continue
-        if tok.kind == "punct":
-            operator = next((op for op in _OPERATORS if text.startswith(op, tok.start)), None)
-            if operator is not None:
-                tokens.append(Token("punct", operator, tok.start, tok.start + len(operator)))
-                i += len(operator)
-                continue
+            tok = Token(tok.kind, re.sub(r"\s", "", tok.text).lower(), tok.start, tok.end)
         tokens.append(tok)
-        i += 1
     return tokens
+
+
+def _in_one_notation(tokens: Sequence[Token]) -> list[Token]:
+    """The tokens with canonical literals and without redundant parentheses."""
+    drop = {i for pair in redundant_parentheses([t.text for t in tokens]) for i in pair}
+    return [
+        Token(t.kind, canonical_literal(t.text), t.start, t.end) if t.kind == "number" else t
+        for i, t in enumerate(tokens)
+        if i not in drop
+    ]
 
 
 def _is_operand_end(tok: Token) -> bool:
@@ -347,19 +364,25 @@ class _Printer:
         self.i += 1
 
 
-def format_verilog(text: str) -> Layout:
+def format_verilog(text: str, *, notation: bool = True) -> Layout:
     """Format whole modules.
+
+    Args:
+        text: source of one or more modules.
+        notation: whether to bring literals and parentheses into one notation. Without it the
+            token stream stays as it is; the lines are the same ones in both cases.
 
     Raises:
         FormatError: the text cannot be formatted.
     """
-    printer = _Printer(source_tokens(text))
+    tokens = source_tokens(text)
+    printer = _Printer(_in_one_notation(tokens) if notation else tokens)
     printer.source()
     return Layout(tuple(printer.lines), printer.modules)
 
 
 def format_snippet(text: str, depth: int = 0) -> tuple[list[str], list[Item]]:
-    """Format a run of module items or statements.
+    """Format a run of module items or statements; the token stream stays as it is.
 
     Returns:
         The lines and one :class:`Item` per top-level statement.

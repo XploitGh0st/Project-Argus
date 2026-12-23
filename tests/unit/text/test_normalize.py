@@ -42,9 +42,9 @@ def test_golden_output(names_files):
         '(* s7 = "" *) wire s8 = & s5 & ~| s5[3:0];\n'
         "reg [7:0] s9;\n"
         "always @(posedge s4 or negedge s8) begin: s10\n"
-        "if (`s0(s5)) s9 <= {s9[6:0], 1'b1};\n"
+        "if (`s0(s5)) s9 <= {s9[6:0], 1'h1};\n"
         "else case (s9)\n"
-        "8'h00, 8'h01: s6 <= #1 s9[4+:4] ? 1.5e3: - 1;\n"
+        "8'h0, 8'h1: s6 <= #1 s9[4+:4] ? 1.5e3: - 1;\n"
         "default:;\n"
         "endcase\n"
         "end\n"
@@ -145,6 +145,67 @@ def test_output_does_not_depend_on_names_comments_or_layout(fixtures_dir, name):
 def test_normalization_is_idempotent(names_files):
     once = normalize_design(names_files)
     assert normalize_design({"x.v": once.text}).lines == once.lines
+
+
+def test_literals_and_parentheses_get_one_notation():
+    """A published design reads like a generated one, without moving a line."""
+    design = design_of(
+        "module m(input [27:0] n, output hit);\n"
+        "assign hit = (n == 28'd163843607);\n"
+        "always @(posedge n) if ((n[0])) q <= (n <= (3'b1?0)) ? (16'HFF_00) : (8'd05);\n"
+        "endmodule\n"
+    )
+    assert design.lines[1] == "assign s2 = s1 == 28'h9c40e17;"
+    assert design.lines[2] == (
+        "always @(posedge s1) if (s1[0]) s3 <= s1 <= (3'b1z0) ? 16'hff00: 8'h5;"
+    )
+
+
+def test_expressions_over_several_lines_keep_one_output_line_per_line():
+    text = """assign a = (b &
+  c);
+assign d = (
+  e | f
+);
+assign g = ((h
+  ));
+assign k = l
+  <= (m == n);
+`define SUM (x) = (y); \\
+  z = (y);
+assign p = `SUM((q), r);
+assign t = (
+  u
+)
+;
+"""
+    design = design_of(text)
+    assert list(design.line_map) == code_lines({"a.v": text})
+    assert design.lines == (
+        "assign s0 = s1 &",
+        "s2;",
+        "assign s3 =",
+        "s4 | s5",
+        ";",
+        "assign s6 = s7",
+        ";",
+        "assign s8 = s9",
+        "<= (s10 == s11);",  # a comparison, although the line looks like an assignment
+        "`define s12(s13) = (s14); \\",
+        "s15 = (s14);",
+        "assign s16 = `s12((s17), s18);",
+        "assign s19 = (",  # without the parentheses, one line would be empty
+        "s20",
+        ")",
+        ";",
+    )
+    assert design_of(design.text).lines == design.lines
+
+
+@pytest.mark.parametrize("name", FIXTURE_FILES)
+def test_a_second_pass_changes_nothing(fixtures_dir, name):
+    once = design_of((fixtures_dir / name).read_text(encoding="utf-8"))
+    assert design_of(once.text).lines == once.lines
 
 
 def test_names_are_shared_across_files():

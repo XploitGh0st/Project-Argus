@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -211,6 +212,28 @@ def test_canonical_samples_keep_logic_and_trojan_lines(ghost_dir):
     left = {line for n, line in enumerate(lines, 1) if n not in marked}
     assert left <= set(clean.files[CANONICAL_FILE].split("\n")) | {"    end", "    else"}
     assert build.check_sample(infected)["ok"]
+
+
+def test_canonical_labels_leave_out_the_unchanged_part_of_a_line():
+    """One changed source line becomes several canonical lines; only the new ones are Trojan."""
+    clean = "module m(clk, a, q);\ninput clk, a;\noutput q;\nassign q = a;\nendmodule\n"
+    bad = clean.replace("a, q)", "a, q, t)").replace("output q;", "output q;\ninput t;")
+    bad = bad.replace("q = a;", "q = (a ^ t);\nwire spare = 1'b1;")
+    lines = {"m.v": (1, 4, 5)}  # a review excluded the spare wire in line 6
+    assert diff_lines({"m.v": clean}, {"m.v": bad})["m.v"] == (*lines["m.v"], 6)
+    samples = [
+        Sample("c", "ghost", "c", "c", {"m.v": clean}, "m"),
+        Sample("x", "ghost", "c", "c", {"m.v": bad}, "m", is_trojan=True, trojan_lines=lines),
+    ]
+    (_, infected), failed = canonical_samples(samples)
+    assert not failed
+    code = infected.files[CANONICAL_FILE].split("\n")
+    marked = [code[n - 1].strip() for n in infected.trojan_lines[CANONICAL_FILE]]
+    assert len(marked) == 3  # not `module m(`, `clk,`, `a,` and `);`
+    assert re.fullmatch(r"s\d+", marked[0])
+    assert marked[1].startswith("input ")
+    assert re.fullmatch(r"assign s\d+ = s\d+ \^ s\d+;", marked[2])
+    assert any(line.endswith("= 1'h1;") for line in code)
 
 
 def test_canonical_samples_report_what_they_cannot_convert():

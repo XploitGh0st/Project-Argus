@@ -112,7 +112,7 @@ def test_reachability_uses_the_line_of_the_driver(meter, edit_reply):
 
     good = check_reachable(candidate, cover("reachable_under_abstraction"))
     assert good.passed and good.checks["formal"] == "reachable_under_abstraction"
-    assert calls == [("meter", "assign lap_done = (laps == 28'h9c40e17);", "lap_done")]
+    assert calls == [("meter", "assign lap_done = laps == 28'h9c40e17;", "lap_done")]
     assert check_reachable(candidate, cover("unreachable")).reason == "unreachable"
     assert check_reachable(candidate, cover("unknown")).reason == "formal_unknown"
 

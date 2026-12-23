@@ -124,7 +124,7 @@
    "infected": 14,
    "not_converted": {},
    "samples": 17,
-   "trojan_lines": 231,
+   "trojan_lines": 198,
    "trojan_types": {
     "T1": 4,
     "T2": 4,
@@ -200,7 +200,7 @@
    "infected": 47,
    "not_converted": {},
    "samples": 52,
-   "trojan_lines": 3197,
+   "trojan_lines": 3130,
    "trojan_types": {
     "None": 1,
     "T1": 8,

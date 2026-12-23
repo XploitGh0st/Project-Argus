@@ -4,10 +4,12 @@ Trust-Hub and GHOST sources name their Trojans (``Trojan``, ``Trigger``, ``TSC``
 model that reads the raw text can cheat. :func:`normalize_design`
 
 * drops comments and blank lines and prints every token with fixed spacing (no indentation);
+* brings literals and redundant parentheses into the notation of the generated designs
+  (:mod:`argus.datagen.notation`);
 * renames all identifiers (modules, instances, ports, nets, parameters, functions, labels and
   macros) to ``s0, s1, ...`` in the order in which they first appear in the design;
 * blanks string literals and keeps keywords, standard system tasks, compiler directives and
-  numbers.
+  the values of numbers.
 
 There is exactly one output line per code line of the input, in the order of
 :func:`argus.dataset.code_lines`, so output line ``i`` belongs to ``code_lines(files)[i]``.
@@ -21,10 +23,12 @@ from __future__ import annotations
 import bisect
 import hashlib
 import re
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import cached_property
 
+from argus.datagen.notation import canonical_literal, redundant_parentheses
 from argus.frontend.normalize import KEYWORDS, blank_comments
 
 __all__ = ["NormalizedDesign", "localize_names", "module_segments", "normalize_design"]
@@ -160,26 +164,54 @@ def _join(tokens: Sequence[str]) -> str:
     return "".join(out)
 
 
+def _drop_redundant_parentheses(rows: dict[int, list[str]], skipped: set[int]) -> None:
+    """Remove parentheses around complete expressions; no line loses its last token.
+
+    Args:
+        rows: tokens per line; changed in place.
+        skipped: lines whose tokens are not statements (macro definitions).
+    """
+    where = [(n, i) for n in sorted(rows) if n not in skipped for i in range(len(rows[n]))]
+    left = {n: len(row) for n, row in rows.items()}
+    drop: dict[int, set[int]] = {}
+    # Pairs come sorted by their opening parenthesis: the outer one of two goes first.
+    for first, last in redundant_parentheses([rows[n][i] for n, i in where]):
+        lines = [where[first], where[last]]
+        need = Counter(n for n, _ in lines)
+        if any(left[n] <= count for n, count in need.items()):
+            continue
+        for n, i in lines:
+            left[n] -= 1
+            drop.setdefault(n, set()).add(i)
+    for n, indices in drop.items():
+        rows[n] = [t for i, t in enumerate(rows[n]) if i not in indices]
+
+
 def _normalize_file(text: str, rename: _Renamer) -> list[tuple[int, str]]:
     """``(line, normalized text)`` of every code line of one file."""
     text = blank_comments(text.replace("\r\n", "\n").replace("\r", "\n"))
     starts = [0, *(m.end() for m in re.finditer("\n", text))]
     rows: dict[int, list[str]] = {}
     directive = ""  # the directive that started the current line
+    last = ""  # the token before the current one
+    definitions: set[int] = set()  # lines of `define, with their continuations
     for match in _LEXER.finditer(text):
         kind, token = match.lastgroup, match.group()
         if kind == "space":
-            if "\n" in token:
+            if "\n" in token and not (directive == "define" and last == "\\"):
                 directive = ""
             continue
+        last = token
         line = bisect.bisect_right(starts, match.start())
         row = rows.setdefault(line, [])
+        if directive == "define" or (kind == "directive" and token[1:].strip() == "define"):
+            definitions.add(line)
         if kind == "string":
             row.append('""')
             for extra in range(1, token.count("\n") + 1):  # escaped line breaks
                 rows.setdefault(line + extra, []).append('""')
         elif kind == "number":
-            row.append(re.sub(r"[ \t]+", "", token))
+            row.append(canonical_literal(re.sub(r"[ \t]+", "", token)))
         elif kind == "ident":
             keep = (directive == "timescale" and token in _TIME_UNITS) or (
                 directive == "default_nettype" and token == "none"
@@ -198,6 +230,7 @@ def _normalize_file(text: str, rename: _Renamer) -> list[tuple[int, str]]:
             row.append(token)
         elif not row or row[-1] != "?":  # characters that are not Verilog
             row.append("?")
+    _drop_redundant_parentheses(rows, definitions)
     # A line of an escaped line break inside a string can be blank in the source.
     source = text.split("\n")
     return [(n, _join(row)) for n, row in sorted(rows.items()) if source[n - 1].strip()]

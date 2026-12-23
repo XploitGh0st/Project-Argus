@@ -56,8 +56,8 @@ __all__ = [
     "read_runs",
 ]
 
-#: Bump when the vectors of an unchanged text change.
-EMBEDDING_VERSION = 1
+#: Bump when the vectors of an unchanged design change (2: one notation of literals).
+EMBEDDING_VERSION = 2
 
 _QUANTIZED_SUFFIX = "-4bit"
 

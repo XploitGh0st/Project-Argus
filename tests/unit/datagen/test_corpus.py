@@ -1,6 +1,8 @@
 import csv
 import json
+import random
 import shutil
+import statistics
 
 import pytest
 
@@ -12,6 +14,7 @@ from argus.datagen.corpus import (
     iter_corpus,
     quick_reject,
     shingles,
+    similar_pairs,
 )
 from argus.dataset import read_samples
 
@@ -68,6 +71,51 @@ def test_similar_designs_ignore_names(meter):
     assert index.seen(shingles(renamed.replace("take ? BUSY : IDLE", "take ? BUSY : DONE")))
     other = "module x(input c, output reg q); always @(posedge c) q <= ~q; endmodule"
     assert not index.seen(shingles(other))
+
+
+@pytest.mark.parametrize("similarity", [0.3, 0.5, 0.7, 0.9])
+def test_the_estimate_is_close_to_the_true_similarity(similarity):
+    rng = random.Random(similarity)
+    index = NearDuplicates(0.6)
+    size = 600
+    shared = round(2 * size * similarity / (1 + similarity))
+    estimates = []
+    for _ in range(40):
+        values = [rng.getrandbits(64) for _ in range(2 * size - shared)]
+        first, second = frozenset(values[:size]), frozenset(values[size - shared :])
+        assert len(first & second) / len(first | second) == pytest.approx(similarity, abs=0.01)
+        estimates.append(index.estimate(first, second))
+    # The standard deviation of one estimate is sqrt(s * (1 - s) / 128), at most 0.044.
+    assert statistics.mean(estimates) == pytest.approx(similarity, abs=0.03)
+    assert all(abs(e - similarity) < 0.18 for e in estimates)
+
+
+def test_similar_real_designs_are_found_and_others_kept(meter):
+    index = NearDuplicates(0.6)
+    assert not index.seen(shingles(meter))
+    items = "".join(f"  wire [{k}:0] w{k} = total[{k}:0] ^ last;\n" for k in range(1, 40))
+    extended = meter.replace("endmodule", items + "endmodule")
+    exact = len(shingles(meter) & shingles(extended)) / len(shingles(meter) | shingles(extended))
+    assert exact < 0.5
+    assert not index.seen(shingles(extended))
+    assert index.seen(shingles(extended.replace("w7", "other")))
+
+
+def test_similar_pairs_are_exact():
+    designs = {
+        "c": frozenset(range(100)),
+        "a": frozenset(range(10, 100)),
+        "b": frozenset(range(55, 100)),
+        "d": frozenset(range(500, 600)),
+    }
+    assert similar_pairs(designs, 0.5) == [("a", "c", 0.9), ("a", "b", 0.5)]
+    assert len(similar_pairs(designs, 0.01)) == 3
+
+
+def test_shingles_ignore_the_notation(meter_source, meter):
+    assert shingles(meter_source.replace("`LIMIT", "24'h100000")) >= shingles(meter)
+    assert shingles("assign a = (b == 8'd255);") == shingles("assign c = d == 8'hFF;")
+    assert shingles("assign a = b == 8'd255;") != shingles("assign a = b == 8'd254;")
 
 
 def test_test_hosts_are_recognised(meter, tmp_path):

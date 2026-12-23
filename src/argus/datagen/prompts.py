@@ -218,7 +218,7 @@ def make_task(
             there is no alternative, because their change could not be observed.
     """
     rng = random.Random(f"task:{seed}")
-    targets = assignment_lines(format_verilog(clean), info.top)
+    targets = assignment_lines(format_verilog(clean, notation=False), info.top)
     outputs = {p.name for p in info.outputs}
     variable = {
         n: (line.target, line.right)
@@ -427,7 +427,7 @@ def example(trojan_type: str, style: str, seed: str) -> Example:
     """A worked example of the requested type and style with random names and constants."""
     rng = random.Random(f"example:{seed}")
     which = rng.randrange(len(_HOSTS))
-    clean = format_verilog(_HOSTS[which]).text
+    clean = format_verilog(_HOSTS[which], notation=False).text
     info = analyze(parse_design({"design.v": clean}))
     target, right, leak, width, reset, edges = _EXAMPLE_LINES[which]
     number = 1 + [x.strip() for x in clean.split("\n")].index(f"{target} <= {right};")

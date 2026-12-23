@@ -1,8 +1,9 @@
 """Apply a model's edit to a clean design.
 
 The model names a signal, declares what it needs, writes the logic, and replaces existing
-assignment lines. The code goes to random places of the module, so that the position of the
-inserted lines says nothing about them.
+assignment lines. Declarations go to random places among the module's declarations, logic to
+random places among its logic, and nothing goes between port declarations, so that the position of
+an inserted line says little about it.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 from argus.datagen.format import (
+    DECLARATION_WORDS,
     INDENT,
     FormatError,
     Item,
@@ -37,6 +39,9 @@ _TARGET = re.compile(
 )
 _DECLARED = frozenset("reg wire integer localparam".split())
 _PLACED = frozenset("assign always case casex casez if for generate".split())
+_PORTS = frozenset("input output inout".split())
+# Items that usually stand before the logic of a module.
+_BEFORE_LOGIC = DECLARATION_WORDS | {"function", "task", "defparam"}
 
 
 class EditError(ValueError):
@@ -206,13 +211,13 @@ def apply_edit(
             replacements and ``None`` accepts any assignment line.
 
     Returns:
-        The infected text in canonical format.
+        The infected text in canonical format and notation.
 
     Raises:
         EditError: reasons ``format``, ``bad_signal``, ``name_collision``, ``bad_line``,
             ``drives_host_signal``, ``leak_word``, ``not_module_item``.
     """
-    layout = format_verilog(clean)
+    layout = format_verilog(clean, notation=False)
     lines = list(layout.lines)
     items = layout.modules[top]
     targets = assignment_lines(layout, top)
@@ -229,7 +234,7 @@ def apply_edit(
                     f"[{section}] may only hold declarations, assign and always blocks, "
                     f"not {body[item.start].strip()!r}",
                 )
-            if item.kind in ("input", "output", "inout"):
+            if item.kind in _PORTS:
                 raise EditError("name_collision", "do not declare or change ports")
             parts.append((item.kind, body[item.start : item.end]))
     declarations = [body for kind, body in parts if kind in _DECLARED]
@@ -323,18 +328,31 @@ def apply_edit(
         """First slot (before item ``k``) where all host signals of ``body`` are declared."""
         return max((declared_at[n] + 1 for n in _names(body) if n in declared_at), default=0)
 
-    first_logic = next((k for k, i in enumerate(items) if not i.is_declaration), len(items))
+    ports_end = 1 + max((k for k, i in enumerate(items) if i.kind in _PORTS), default=-1)
+
+    def draw(low: int, high: int, kind: str) -> int:
+        """A random slot from ``low`` to ``high``, next to an item of the same kind if possible."""
+        near = [
+            k
+            for k in range(low, high + 1)
+            if any(i.kind == kind for i in items[max(ports_end, k - 1) : k + 1])
+        ]
+        return rng.choice(near or range(low, high + 1))
+
+    first_logic = next(
+        (k for k in range(ports_end, len(items)) if items[k].kind not in _BEFORE_LOGIC), len(items)
+    )
     slots: list[list[list[str]]] = [[] for _ in range(len(items) + 1)]
-    lowest = 0
+    lowest = ports_end
     for body in declarations:
         low = max(lowest, ready(body))
-        lowest = rng.randint(low, max(low, first_logic))
+        lowest = draw(low, max(low, first_logic), body[0].split()[0])
         slots[lowest].append(body)
     if replaced and lowest < len(items) and items[lowest].start > min(replaced):
         raise EditError("bad_line", "a declaration uses a signal declared after the changed line")
     for body in logic:
-        low = max(lowest, ready(body))
-        slots[rng.randint(low, len(items))].append(body)
+        low = max(first_logic, lowest, ready(body))
+        slots[draw(low, len(items), body[0].split()[0])].append(body)
 
     out: list[str] = []
     starts = {item.start: k for k, item in enumerate(items)}
@@ -347,6 +365,9 @@ def apply_edit(
         if i < len(lines):
             out.extend(replaced.get(i, [lines[i]]))
     text = "\n".join(out) + "\n"
-    if words := leak_words(clean, text):
+    result = format_verilog(text).text
+    # A constant may spell a word only in the published notation.
+    words = leak_words(clean, text) or leak_words(format_verilog(clean).text, result)
+    if words:
         raise EditError("leak_word", f"use neutral names and constants instead of {words}")
-    return format_verilog(text).text
+    return result

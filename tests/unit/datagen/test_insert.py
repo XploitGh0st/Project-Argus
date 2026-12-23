@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from argus.datagen.format import format_verilog
@@ -51,9 +53,52 @@ def test_placement_depends_on_the_seed_only(meter, edit_reply):
     edit = parse_edit(edit_reply())
     texts = {seed: apply_edit(meter, "meter", edit, str(seed)) for seed in range(12)}
     assert texts[0] == apply_edit(meter, "meter", edit, "0")
-    starts = {t.split("\n").index("  assign lap_done = (laps == 28'h9c40e17);") for t in
-              texts.values()}  # fmt: skip
-    assert len(starts) > 2
+    lines = [t.split("\n") for t in texts.values()]
+    # The assign goes next to the only other one, before or after it; the block has more places.
+    assert len({x.index("  assign lap_done = laps == 28'h9c40e17;") for x in lines}) == 2
+    assert len({x.index("      laps <= 0;") - x.index("      total <= 0;") for x in lines}) > 2
+
+
+OLD_STYLE = """module gate(clk, rst, load, value, sum, busy);
+  input clk;
+  input rst;
+  input load;
+  input [23:0] value;
+  output [23:0] sum;
+  output busy;
+  parameter W = 24;
+  wire next;
+  reg [23:0] sum;
+  reg on;
+  assign next = load & ~on;
+  assign busy = on;
+  always @(posedge clk)
+    if (rst)
+      sum <= 0;
+    else
+      sum <= sum + value;
+  always @(posedge clk)
+    on <= next;
+endmodule
+"""
+
+
+def test_nothing_is_inserted_between_ports_or_out_of_place(edit_reply):
+    """Declarations stay among the non-port declarations and logic among the logic."""
+    reply = edit_reply().split("[LINE")[0].replace("negedge rst_n", "posedge rst")
+    edit = parse_edit(reply.replace("!rst_n", "rst").replace("(take)", "(load && lap_done)"))
+    places = set()
+    for seed in range(40):
+        lines = apply_edit(OLD_STYLE, "gate", edit, str(seed)).split("\n")
+        body = lines[lines.index(");") :]
+        kinds = [line.split()[0] for line in body if re.match(r"  \w", line)]
+        last_port = max(i for i, kind in enumerate(kinds) if kind in ("input", "output"))
+        first_logic = min(i for i, kind in enumerate(kinds) if kind in ("assign", "always"))
+        assert kinds[: last_port + 1] == ["input"] * 4 + ["output"] * 2
+        assert set(kinds[last_port + 1 : first_logic]) == {"parameter", "wire", "reg"}
+        assert set(kinds[first_logic:]) == {"assign", "always", "end"}
+        places.add(lines.index("  assign lap_done = laps == 28'h9c40e17;"))
+    assert len(places) > 2
 
 
 def test_several_statements_become_a_block(meter, total_line):
@@ -87,6 +132,7 @@ def test_the_assign_keyword_follows_the_old_line(meter, edit_reply, total_line):
     line = 1 + [x.strip()[:12] for x in meter.split("\n")].index("assign lanes")
     text = "lanes = lap_done ? 4'd9 : {take, last[W-1], last[8+:2]};"
     reply = edit_reply().split("[LINE")[0] + f"[LINE {line}]\n{text}"
+    text = text.replace("4'd9", "4'h9")  # the canonical notation
     assert f"  assign {text}\n" in apply_edit(meter, "meter", parse_edit(reply), "a")
 
 

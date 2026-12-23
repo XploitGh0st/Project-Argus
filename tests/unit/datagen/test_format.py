@@ -11,7 +11,11 @@ def _tokens(text):
 
 
 def test_layout_keeps_the_token_stream(meter_source, meter):
-    assert _tokens(meter) == _tokens(meter_source)
+    plain = format_verilog(meter_source, notation=False)
+    assert _tokens(plain.text) == _tokens(meter_source)
+    assert format_verilog(plain.text, notation=False).text == plain.text
+    assert len(plain.lines) == meter.count("\n")  # the notation moves no line
+    assert format_verilog(plain.text).text == meter
     assert format_verilog(meter).text == meter  # a fixed point
 
 
