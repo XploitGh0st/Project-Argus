@@ -49,7 +49,7 @@ def main() -> int:
     parser.add_argument("--example", action="store_true")
     args = parser.parse_args()
     if args.example:
-        command = ["scan", FIXTURE, "--no-text", "--top-k", "3", "--confirm", "--device", "cpu"]
+        command = ["scan", FIXTURE, "--top-k", "3", "--confirm", "--device", "cpu"]
         done = subprocess.run(
             [sys.executable, "-m", "argus", *command],
             capture_output=True, text=True, cwd=ROOT, check=False,

@@ -11,7 +11,7 @@ the condition behind an alert can ever become true.
 ```mermaid
 graph LR
     V[Verilog] --> G[Dependency graph<br/>every node has a line]
-    V --> T[Line embeddings<br/>names removed]
+    V --> T[Text of each line<br/>names removed]
     G --> M[Fusion network]
     T --> M
     M --> R[Ranked lines]
@@ -34,16 +34,15 @@ Python 3.10 or newer. The models are in the repository, so install from a clone:
 ```bash
 git clone https://github.com/XploitGh0st/Project-Argus.git
 cd Project-Argus
-pip install -e ".[ml]"          # graph-only model
-pip install -e ".[ml,text]"     # full model; downloads a 3 GB code language model on first use
+pip install -e ".[ml]"          # scan; no GPU and no download of a language model needed
 pip install -e ".[ml,formal]"   # adds --confirm
 ```
 
 ## Quickstart
 
 ```bash
-argus scan tests/fixtures/verilog/trojan_trigger.v --no-text
-argus scan tests/fixtures/verilog/trojan_trigger.v --no-text --confirm
+argus scan tests/fixtures/verilog/trojan_trigger.v
+argus scan tests/fixtures/verilog/trojan_trigger.v --confirm
 argus graph build tests/fixtures/verilog/trojan_trigger.v -o out/digraph.json
 ```
 
@@ -51,8 +50,8 @@ argus graph build tests/fixtures/verilog/trojan_trigger.v -o out/digraph.json
 <!-- example:end -->
 
 `argus scan` takes a file or a folder and exits with 0 (no finding), 1 (suspicious) or 2 (error).
-`--format json` writes a [machine-readable report](docs/schemas.md#scan-report). Without `--no-text` it uses
-the full model.
+`--format json` writes a [machine-readable report](docs/schemas.md#scan-report). `--no-text` uses a model that
+only sees the graph.
 
 ## Results
 

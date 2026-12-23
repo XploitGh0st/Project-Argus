@@ -22,7 +22,7 @@ graph LR
 | `argus.graph` | Data-flow graph with register, control-dependence and state-machine edges; every node has a file and a line. Constant tables (`case` with 16 or more constant entries) become one node | `build_graph`, `Digraph` |
 | `argus.labels` | Exact Trojan lines from the difference between clean and infected source; the Phase 1 labels for comparison | `diff_lines`, `node_labels` |
 | `argus.features` | Rarity of conditions, structure, and the 62 Phase 1 features | `node_matrix`, `legacy_matrix` |
-| `argus.text` | Removes comments and names, then embeds every code line with a code language model | `normalize_design`, `embed_designs` |
+| `argus.text` | Removes comments and names, then turns every code line into a vector: hashed tokens by default, or a code language model | `normalize_design`, `embed_designs` |
 | `argus.ml` | Baselines and the fusion network (R-GCN or HGT) | `FusionModel` |
 | `argus.formal` | Turns an alert into a cover property and checks it with `yosys-smtbmc`, the engine of SymbiYosys | `check_cover`, `confirm_alerts` |
 | `argus.datagen` | Inserts Trojans into clean designs with a language model and checks each one | `argus dataset` |

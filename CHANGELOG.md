@@ -63,6 +63,9 @@ recorded in the repository or from a results file produced by a script in the re
 - `scripts/eval/embedding_choice.py` and `notebooks/colab/01_embed.ipynb`.
 
 #### Deviations
+- The line embeddings are hashed tokens, not a code language model: on validation designs they gave the best
+  line PR-AUC of the three candidates (`results/embedding_choice.json`). A model with the embeddings of the
+  better language model is trained as a comparison.
 - No 7B Verilog model with a clear licence and a ready 4-bit file was found, so the second candidate
   is `henil08/verilog-coder-1.5b`. `CodeV-QW-7B` is configured but untested.
 

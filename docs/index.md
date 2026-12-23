@@ -5,7 +5,7 @@ are, and can check formally whether the condition behind an alert can ever becom
 
 ```bash
 pip install -e ".[ml]"
-argus scan tests/fixtures/verilog/trojan_trigger.v --no-text
+argus scan tests/fixtures/verilog/trojan_trigger.v
 ```
 
 - [Architecture](architecture.md): the stages of a scan and the packages behind them
