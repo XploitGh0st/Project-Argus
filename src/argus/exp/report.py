@@ -19,7 +19,7 @@ import numpy as np
 from argus.exp.claims import controls, verdicts
 from argus.exp.figures import write_figures
 from argus.exp.metrics import DesignRecord, Run, bootstrap_ci, run_metrics
-from argus.exp.registry import DESCRIPTIONS, VARIANTS
+from argus.exp.registry import DESCRIPTIONS, TEXT_VARIANTS, VARIANTS
 
 __all__ = ["METRICS", "TESTS", "Cell", "Results", "markdown_table", "write_report"]
 
@@ -450,6 +450,17 @@ def write_report(
             results, tests, [(best, f"{best}/{v}") for v in VARIANTS], "line_top5pct_recall"
         ),
     )
+    for metric in ("line_top5pct_recall", "design_auroc"):
+        table(
+            f"Hashed tokens against a code language model as line embeddings, {METRICS[metric][0]}",
+            ["Comparison", *tests],
+            _difference_rows(
+                results,
+                tests,
+                [(m, f"{m}/{v}") for v in TEXT_VARIANTS for m in ("text-hgb", best)],
+                metric,
+            ),
+        )
     text += ["## E5: effect of the formal stage on the alerts", ""]
     if formal is None:
         text += ["not measured yet", ""]

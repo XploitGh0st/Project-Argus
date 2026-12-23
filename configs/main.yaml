@@ -4,7 +4,7 @@ external: [data/trusthub/samples.jsonl, data/ghost/samples.jsonl, data/clean_ip/
 external_canonical:
   - data/trusthub/samples_canonical.jsonl
   - data/ghost/samples_canonical.jsonl
-embeddings: {root: data/emb, model: qwen2.5-coder-1.5b}
+embeddings: {root: data/emb, model: hash}
 splits: [S1, S2, S3, S4]
 seeds: [0, 1, 2, 3, 4]
 models:

@@ -68,14 +68,15 @@ reproduce-v1:
 # v2 evaluation; see docs/reproduce.md.
 SAMPLES := data/generated/samples.jsonl $(wildcard data/*/samples_canonical.jsonl) \
 	data/trusthub/samples.jsonl data/ghost/samples.jsonl data/clean_ip/samples.jsonl
-EMBEDDING ?= qwen2.5-coder-1.5b
+EMBEDDINGS ?= hash verilog-coder-1.5b
 
 dataset:
 	$(PY) -m argus dataset build
 	$(PY) scripts/eval/dataset_card.py
 
 embed:
-	$(PY) -m argus text embed --samples $(SAMPLES) --model $(EMBEDDING)
+	for model in $(EMBEDDINGS); do \
+		$(PY) -m argus text embed --samples $(SAMPLES) --model $$model || exit 1; done
 
 train eval:
 	$(PY) -m argus exp run configs/main.yaml

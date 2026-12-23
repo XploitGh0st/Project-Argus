@@ -19,9 +19,11 @@ __all__ = [
     "DESCRIPTIONS",
     "MODEL_VERSION",
     "SHUFFLED",
+    "TEXT_VARIANTS",
     "VARIANTS",
     "Detector",
     "ModelSpec",
+    "embedding_model",
     "make_model",
     "needs",
     "settings",
@@ -83,6 +85,9 @@ VARIANTS: dict[str, dict[str, Any]] = {
     "no-messages": {"arch": "mlp"},
 }
 
+#: Variants of the models with text: the same model on the embeddings of a code language model.
+TEXT_VARIANTS = {"verilog-coder": "verilog-coder-1.5b"}
+
 
 def _parse(name: str) -> tuple[ModelSpec, dict[str, Any]]:
     base, *variants = name.split("/")
@@ -91,7 +96,7 @@ def _parse(name: str) -> tuple[ModelSpec, dict[str, Any]]:
     spec = DESCRIPTIONS[base]
     changes: dict[str, Any] = {}
     for variant in variants:
-        if variant == SHUFFLED:
+        if variant == SHUFFLED or (variant in TEXT_VARIANTS and spec.text):
             continue
         if variant not in VARIANTS or spec.network is None:
             raise ValueError(f"model {base!r} has no variant {variant!r}")
@@ -102,6 +107,14 @@ def _parse(name: str) -> tuple[ModelSpec, dict[str, Any]]:
 def needs(name: str) -> bool:
     """Whether the model needs text embeddings; raises ``ValueError`` for an unknown name."""
     return _parse(name)[0].text
+
+
+def embedding_model(name: str, default: str | None) -> str | None:
+    """Which embeddings a model reads: those of its variant, else ``default``; None without text."""
+    if not needs(name):
+        return None
+    chosen = [TEXT_VARIANTS[v] for v in name.split("/")[1:] if v in TEXT_VARIANTS]
+    return chosen[-1] if chosen else default
 
 
 def _train_config(name: str, train: Mapping[str, Any] | None) -> Any:

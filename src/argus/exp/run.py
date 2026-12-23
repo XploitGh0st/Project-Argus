@@ -55,7 +55,7 @@ from argus.exp.metrics import (
     run_metrics,
 )
 from argus.exp.prepare import PREPARE_VERSION, Prepared, prepare_all
-from argus.exp.registry import SHUFFLED, Detector, make_model, needs
+from argus.exp.registry import SHUFFLED, Detector, embedding_model, make_model, needs
 from argus.exp.splits import Fold, make_folds
 
 __all__ = ["ExperimentConfig", "load_run", "load_samples", "run_experiment", "shuffled"]
@@ -234,23 +234,25 @@ class _Data:
         self.external = [s for s in self.external if s.id in self.prepared]
         self.config = config
         self._texts: dict[str, Any] = {}
+        self._loaded: str | None = None
 
-    def texts(self, ids: Iterable[str]) -> dict[str, Any]:
+    def texts(self, ids: Iterable[str], model: str) -> dict[str, Any]:
         """Line embeddings of samples; missing ones are an error, not a silent zero."""
         from argus.text.embed import load_embeddings
 
+        if model != self._loaded:  # keep one kind in memory, they are large
+            self._texts, self._loaded = {}, model
         ids = list(ids)
         for sample_id in ids:
             if sample_id not in self._texts:
                 found = load_embeddings(
                     self.prepared[sample_id].sample.files,
-                    self.config.embeddings["model"],
+                    model,
                     self.config.embeddings["root"],
                 )
                 if found is None:
                     raise FileNotFoundError(
-                        f"no {self.config.embeddings['model']} embeddings for {sample_id}; "
-                        "run `argus text embed` first"
+                        f"no {model} embeddings for {sample_id}; run `argus text embed` first"
                     )
                 self._texts[sample_id] = found
         return {i: self._texts[i] for i in ids}
@@ -285,11 +287,11 @@ def _data_key(data: _Data, fold: Fold) -> str:
 
 def _fingerprint(config: ExperimentConfig, data: _Data, fold: Fold, model: str, seed: int) -> str:
     """Hash of everything that decides the result of a run."""
-    from argus.exp.registry import DESCRIPTIONS, MODEL_VERSION, settings
+    from argus.exp.registry import MODEL_VERSION, settings
     from argus.text.embed import EMBEDDING_VERSION
     from argus.trusthub import GRAPH_VERSION
 
-    spec = DESCRIPTIONS[model.split("/")[0]]
+    embeddings = embedding_model(model, config.embeddings.get("model"))
     scores = {}
     if model.split("/")[0] == "llm-prompt" and config.llm_scores:
         scores["llm"] = Path(config.llm_scores).read_text(encoding="utf-8")
@@ -298,9 +300,7 @@ def _fingerprint(config: ExperimentConfig, data: _Data, fold: Fold, model: str, 
         {
             "model": model,
             "seed": seed,
-            "embeddings": [config.embeddings.get("model"), EMBEDDING_VERSION]
-            if spec.text
-            else None,
+            "embeddings": [embeddings, EMBEDDING_VERSION] if embeddings else None,
             "settings": settings(model, config.train),
             "versions": [MODEL_VERSION, METRIC_VERSION, PREPARE_VERSION, GRAPH_VERSION, TOP_K],
         },
@@ -312,7 +312,9 @@ def _run_one(
 ) -> dict[str, Any]:
     train = [data.prepared[i] for i in fold.train]
     val = [data.prepared[i] for i in fold.val]
-    texts = data.texts([*fold.train, *fold.val, *fold.test]) if needs(name) else {}
+    embeddings = embedding_model(name, config.embeddings.get("model"))
+    ids = [*fold.train, *fold.val, *fold.test]
+    texts = data.texts(ids, embeddings) if embeddings else {}
     model: Detector = make_model(name, config.train, config.llm_scores)
     start = time.perf_counter()
     if SHUFFLED in name.split("/"):
@@ -352,7 +354,7 @@ def _run_one(
     if config.checkpoints and hasattr(model, "save"):
         model.save(
             Path(config.checkpoints) / stem.with_suffix(".pt"),
-            {"threshold": threshold, "embeddings": config.embeddings.get("model", "")},
+            {"threshold": threshold, "embeddings": embeddings or ""},
         )
     return {
         "split": fold.split,
@@ -367,7 +369,7 @@ def _run_one(
         "n_val": len(val),
         "hosts_left_out": data.dropped,
         "not_prepared": data.failed,
-        "embeddings": config.embeddings.get("model") if needs(name) else None,
+        "embeddings": embeddings,
         "train": dict(config.train),
         "epochs": len(getattr(model, "history", [])),
         "fit_seconds": round(fit_seconds, 2),

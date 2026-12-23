@@ -39,6 +39,7 @@ _VARIANTS = {
     "no-struct": "without structural features",
     "untyped": "with untyped edges",
     "no-messages": "without message passing",
+    "verilog-coder": "with language model embeddings",
 }
 
 

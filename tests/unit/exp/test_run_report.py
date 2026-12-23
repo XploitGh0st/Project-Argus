@@ -11,7 +11,7 @@ import pytest
 from argus.dataset import Sample, write_samples
 from argus.exp import run as run_module
 from argus.exp.prepare import Prepared
-from argus.exp.registry import DESCRIPTIONS, VARIANTS, make_model, needs
+from argus.exp.registry import DESCRIPTIONS, VARIANTS, embedding_model, make_model, needs
 from argus.exp.report import Results, paired_difference, write_report
 from argus.exp.run import ExperimentConfig, load_run, load_samples, run_experiment, shuffled
 
@@ -241,3 +241,12 @@ def test_precomputed_scores(tmp_path):
     assert model.predict(p).tolist() == [0, 0.7] + [0] * (LINES - 2)
     with pytest.raises(KeyError):
         model.predict(SimpleNamespace(sample=SimpleNamespace(id="x"), lines=()))
+
+
+def test_embeddings_of_a_variant():
+    assert embedding_model("fusion-rgcn", "hash") == "hash"
+    assert embedding_model("fusion-rgcn/verilog-coder", "hash") == "verilog-coder-1.5b"
+    assert embedding_model("text-hgb/verilog-coder", "hash") == "verilog-coder-1.5b"
+    assert embedding_model("graph-rgcn", "hash") is None
+    with pytest.raises(ValueError, match="no variant"):
+        embedding_model("graph-rgcn/verilog-coder", "hash")

@@ -1,0 +1,216 @@
+{
+ "question": "Which line-embedding model gives the best text-only line-level PR-AUC?",
+ "selected": "hash",
+ "samples": {
+  "files": {
+   "runs/trainval.jsonl": "bcdd0ddca2f0257706e6bad1c6c0ec90f310b45dc824c71491fd7cf3028cefa6"
+  },
+  "designs": 202,
+  "bases": 59,
+  "trojan_designs": 136,
+  "code_lines": 23608
+ },
+ "config": {
+  "designs": 200,
+  "valid_fraction": 0.3,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "components": 128
+ },
+ "run": {
+  "commit": "b893f9b2a07e86e93a575ca7b9434ca8cf292bda",
+  "started": "2026-12-23T19:40:55+00:00",
+  "seconds": 319.8,
+  "machine": "Windows-11-10.0.26300-SP0"
+ },
+ "models": [
+  {
+   "model": "hash",
+   "dimension": 256,
+   "pr_auc_mean": 0.7409470785780841,
+   "pr_auc_std": 0.04592179602579761,
+   "folds": [
+    {
+     "seed": 0,
+     "pr_auc": 0.7686049300982924,
+     "pr_auc_mean_per_trojan_design": 0.7890388364122953,
+     "trojan_line_share": 0.06987239340180516,
+     "train_designs": 146,
+     "valid_designs": 56,
+     "valid_lines": 6426
+    },
+    {
+     "seed": 1,
+     "pr_auc": 0.7679766143412066,
+     "pr_auc_mean_per_trojan_design": 0.812434244522917,
+     "trojan_line_share": 0.09578966721823864,
+     "train_designs": 145,
+     "valid_designs": 57,
+     "valid_lines": 5439
+    },
+    {
+     "seed": 2,
+     "pr_auc": 0.6780354225996893,
+     "pr_auc_mean_per_trojan_design": 0.7460802810303713,
+     "trojan_line_share": 0.0810417340666451,
+     "train_designs": 140,
+     "valid_designs": 62,
+     "valid_lines": 6182
+    },
+    {
+     "seed": 3,
+     "pr_auc": 0.7834519016236471,
+     "pr_auc_mean_per_trojan_design": 0.7664321963965754,
+     "trojan_line_share": 0.09853249475890985,
+     "train_designs": 140,
+     "valid_designs": 62,
+     "valid_lines": 5724
+    },
+    {
+     "seed": 4,
+     "pr_auc": 0.7066665242275851,
+     "pr_auc_mean_per_trojan_design": 0.7537105083261794,
+     "trojan_line_share": 0.07413406429105407,
+     "train_designs": 131,
+     "valid_designs": 71,
+     "valid_lines": 8026
+    }
+   ],
+   "cost": {
+    "device": "cpu",
+    "dtype": "float32",
+    "designs_embedded": 202,
+    "seconds_per_design": 0.0034009900990099014,
+    "seconds_per_1000_computed_lines": 0.02910030498136225,
+    "peak_memory_mb": null
+   }
+  },
+  {
+   "model": "qwen2.5-coder-1.5b",
+   "dimension": 1536,
+   "pr_auc_mean": 0.6627559862558505,
+   "pr_auc_std": 0.04349400149871051,
+   "folds": [
+    {
+     "seed": 0,
+     "pr_auc": 0.7343884076874623,
+     "pr_auc_mean_per_trojan_design": 0.7397474841581497,
+     "trojan_line_share": 0.06987239340180516,
+     "train_designs": 146,
+     "valid_designs": 56,
+     "valid_lines": 6426
+    },
+    {
+     "seed": 1,
+     "pr_auc": 0.6586012401980879,
+     "pr_auc_mean_per_trojan_design": 0.7353437333541576,
+     "trojan_line_share": 0.09578966721823864,
+     "train_designs": 145,
+     "valid_designs": 57,
+     "valid_lines": 5439
+    },
+    {
+     "seed": 2,
+     "pr_auc": 0.6168301877068455,
+     "pr_auc_mean_per_trojan_design": 0.6778027050664185,
+     "trojan_line_share": 0.0810417340666451,
+     "train_designs": 140,
+     "valid_designs": 62,
+     "valid_lines": 6182
+    },
+    {
+     "seed": 3,
+     "pr_auc": 0.6581859434604359,
+     "pr_auc_mean_per_trojan_design": 0.6872485128234384,
+     "trojan_line_share": 0.09853249475890985,
+     "train_designs": 140,
+     "valid_designs": 62,
+     "valid_lines": 5724
+    },
+    {
+     "seed": 4,
+     "pr_auc": 0.645774152226421,
+     "pr_auc_mean_per_trojan_design": 0.7065364820280077,
+     "trojan_line_share": 0.07413406429105407,
+     "train_designs": 131,
+     "valid_designs": 71,
+     "valid_lines": 8026
+    }
+   ],
+   "cost": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "dtype": "bfloat16",
+    "designs_embedded": 214,
+    "seconds_per_design": 0.1898411214953271,
+    "seconds_per_1000_computed_lines": 1.6294721642868604,
+    "peak_memory_mb": 4501.1
+   }
+  },
+  {
+   "model": "verilog-coder-1.5b",
+   "dimension": 1536,
+   "pr_auc_mean": 0.6906133206805258,
+   "pr_auc_std": 0.04565573569995091,
+   "folds": [
+    {
+     "seed": 0,
+     "pr_auc": 0.7258774631614351,
+     "pr_auc_mean_per_trojan_design": 0.7524491963387945,
+     "trojan_line_share": 0.06987239340180516,
+     "train_designs": 146,
+     "valid_designs": 56,
+     "valid_lines": 6426
+    },
+    {
+     "seed": 1,
+     "pr_auc": 0.7455182692063933,
+     "pr_auc_mean_per_trojan_design": 0.7621951272184158,
+     "trojan_line_share": 0.09578966721823864,
+     "train_designs": 145,
+     "valid_designs": 57,
+     "valid_lines": 5439
+    },
+    {
+     "seed": 2,
+     "pr_auc": 0.652858261848133,
+     "pr_auc_mean_per_trojan_design": 0.6992401437100826,
+     "trojan_line_share": 0.0810417340666451,
+     "train_designs": 140,
+     "valid_designs": 62,
+     "valid_lines": 6182
+    },
+    {
+     "seed": 3,
+     "pr_auc": 0.6897105714256978,
+     "pr_auc_mean_per_trojan_design": 0.7611064775798678,
+     "trojan_line_share": 0.09853249475890985,
+     "train_designs": 140,
+     "valid_designs": 62,
+     "valid_lines": 5724
+    },
+    {
+     "seed": 4,
+     "pr_auc": 0.63910203776097,
+     "pr_auc_mean_per_trojan_design": 0.7232477416613334,
+     "trojan_line_share": 0.07413406429105407,
+     "train_designs": 131,
+     "valid_designs": 71,
+     "valid_lines": 8026
+    }
+   ],
+   "cost": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "dtype": "bfloat16",
+    "designs_embedded": 202,
+    "seconds_per_design": 0.18533663366336633,
+    "seconds_per_1000_computed_lines": 1.5858183666553711,
+    "peak_memory_mb": 4501.9
+   }
+  }
+ ]
+}

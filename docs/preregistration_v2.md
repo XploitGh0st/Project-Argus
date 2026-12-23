@@ -105,3 +105,12 @@ and its results do not show generalization to new hosts.
    H6 is still decided on the primary metric; the report says if the other metric disagrees.
 10. **Completeness.** A hypothesis is decided only when all five seeds and all folds of the models it
     compares are present.
+
+**2026-12-24, after the choice of the embeddings on validation data, before any test result**
+
+11. **Hashed tokens are the line embeddings.** On 200 designs of the training and validation parts, the rule
+    above picks the hashing of tokens and character triples over both code language models
+    (`results/embedding_choice.json`). All registered models with text use it.
+12. **Added comparison.** `text-hgb` and `fusion-rgcn` are also trained on the embeddings of the better language
+    model, on S2 and S4, and reported as an ablation. The result does not change which model is the main
+    one, even if the language model does better on a test set.
