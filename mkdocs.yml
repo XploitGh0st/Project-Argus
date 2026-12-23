@@ -1,0 +1,55 @@
+site_name: Project Argus
+site_description: Find hardware Trojans in Verilog RTL, localize them to source lines and confirm alerts formally.
+repo_url: https://github.com/XploitGh0st/Project-Argus
+edit_uri: edit/main/docs/
+strict: true
+
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy, search.highlight]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options: {docstring_style: google, show_source: false, show_root_heading: true}
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+exclude_docs: |
+  history/
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Results: results.md
+  - Formal confirmation: formal.md
+  - Data:
+      - Datasets: datasets.md
+      - Generated dataset card: dataset_card.md
+      - Label audit: label_audit.md
+  - Reproduce: reproduce.md
+  - Reference:
+      - Schemas: schemas.md
+      - Python API: api.md
+  - Evaluation plan: preregistration_v2.md
+  - Phase 1:
+      - Results: results-v1.md
+      - Graph build notes: GRAPH_BUILD_NOTES.md
