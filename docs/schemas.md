@@ -1,209 +1,104 @@
-# Stage hand-off schemas
+# File formats
 
-The JSON/pickle contracts between Argus stages. Until WP0 Step C rewrites this page,
-it is the five former per-module `CONTRACT.md` files, merged unchanged in pipeline order.
-They still use the old package names: `argus_ast` = `argus.frontend`,
-`argus_dfg` = `argus.graph.dfg`, `argus_cfg` = `argus.graph.fsm`,
-`argus_digraph` = `argus.graph.merge_v1`, `argus_ml` = `argus.labels` / `argus.features`.
+Every format has a `kind` or `schema` and a version. Readers reject versions they do not know. The Phase 1
+formats (AST, DFG, CFG and digraph 1.0) are described in the repository under
+`docs/history/schemas-1.0.md`; `argus parse`, `argus graph dfg|fsm|merge` and
+`argus graph build --schema 1.0` still write them.
 
----
+## Digraph 2.0
 
-<!-- from modules/verilog_ast_parser/CONTRACT.md -->
-# CONTRACT: AST (schema 1.0)
-
-This module **produces** the AST artifact. It consumes only raw Verilog.
-
-## Output
-
-`parse_verilog(...) -> ASTArtifact`
-
-| Field | Type | Meaning |
-|---|---|---|
-| `top_module` | `str` | name of the top module (after optional rename) |
-| `source_files` | `tuple[str, ...]` | provenance |
-| `ast` | `pyverilog.vparser.ast.Source` | the lossless AST root |
-
-### On disk (`artifact.save(dir)`)
-
-* `ast.pkl` - **the interchange format**. A pickled dict:
-  `{"schema_version": "1.0", "kind": "ast", "top_module": str, "source_files": [str], "ast": Source}`.
-  Downstream modules load it with `pickle.load` (trusted input only) and must check
-  `kind == "ast"` and `schema_version == "1.0"`.
-* `ast.json` - human-readable view, **not** an interchange format:
-  `{"schema_version", "kind", "top_module", "source_files", "ast": {"type", "attrs", "lineno", "children": [...]}}`.
-
-## Versioning
-
-Any breaking change to the pickle payload bumps `schema_version` (major). Consumers
-must reject unknown versions.
-
----
-
-<!-- from modules/ast_to_dfg/CONTRACT.md -->
-# DFG Contract (Schema 1.0)
-
-## Input Contract
-
-This module accepts the Argus AST artifact (`ast.pkl`). It reads the `Source` node and generates a Data Flow Graph by walking the PyVerilog dataflow structures.
-
-## Output Contract
-
-The DFG is emitted as `dfg.json`. It encodes a directed multi-graph tracking the data flow of the design.
-
-### Graph Rules
-* **Nodes**: Represent either signals (nets, registers, ports) or operators/constants.
-* **Edges**: Directed from operand (source) to operator (destination), matching the flow of data.
-* **`sequential` attribute**: True if the edge terminates into a register updated on a clock edge (non-blocking assignments).
-
-### Node Types
-* `signal`: Verilog nets/registers.
-* `const`: Constants and eval values.
-* `operator`: Unary and binary operations (e.g. `+`, `&`, `~`).
-* `branch`: Conditionals. `COND` -> branch, `TRUE` -> branch, `FALSE` -> branch.
-* `concat`: Concatenation of signals.
-* `partselect`: Selecting bits from a signal.
-* `pointer`: Pointer dereference into an array.
-* `delay`: Delay operator.
-* `syscall`: System calls like `$display`.
-* `undefined`: Undefined nodes.
-* `highz`: High impedance nodes.
-* `unknown`: Unknown/Unsupported PyVerilog nodes.
-
-### Schema: `dfg.json`
+Written by `argus graph build`, read by `argus.graph.digraph.load_digraph`.
 
 ```json
 {
-  "schema_version": "1.0",
-  "kind": "dfg",
-  "top_module": "top",
+  "schema_version": "2.0",
+  "kind": "digraph",
+  "top_module": "trojan_demo",
+  "files": ["trojan_trigger.v"],
   "nodes": [
-    {
-      "id": "top.clk",
-      "type": "signal",
-      "label": "clk",
-      "termtype": ["Input"]
-    },
-    {
-      "id": "op_1",
-      "type": "operator",
-      "label": "And"
-    }
+    {"id": "trojan_demo.clk", "type": "signal", "label": "clk", "termtype": ["Input"],
+     "file": 0, "line": 2, "module": "trojan_demo", "width": 1}
   ],
   "edges": [
-    {
-      "src": "top.clk",
-      "dst": "op_1",
-      "label": "0",
-      "sequential": false
-    },
-    {
-      "src": "op_1",
-      "dst": "top.out",
-      "label": "assign",
-      "sequential": true
-    }
+    {"src": "trojan_demo.trojan_active", "dst": "br_1", "kind": "cond", "label": "COND"}
   ]
 }
 ```
 
----
+| Node field | Meaning |
+| --- | --- |
+| `id` | Hierarchical name of a signal, or a number for other nodes. Unique in the document |
+| `type` | `signal`, `const`, `operator`, `branch`, `concat`, `partselect`, `pointer`, `lut` (a constant table) and a few rare PyVerilog node types |
+| `label` | Name, value or operator |
+| `file`, `line` | Index into `files` and 1-based line in that file; `null` if unknown |
+| `module` | Module that contains the node |
+| `width` | Bits, or `null` if unknown |
 
-<!-- from modules/ast_to_cfg/CONTRACT.md -->
-# CONTRACTS: AST (input) and CFG (output), schema 1.0
+| Edge kind | From | To |
+| --- | --- | --- |
+| `data` | operand | the operator or signal that uses it |
+| `cond` | condition | the branch it selects |
+| `register` | next value | a signal assigned on a clock edge |
+| `control_dep` | condition | a signal whose assignment depends on it; `label` is `direct` or `nested` |
+| `control_dep_v1` | register in a condition | the Phase 1 rule, kept for comparison |
+| `fsm_trans` | next-state constant | the state register; `label` is `current->next` |
 
-## Input - AST (`ast.pkl`, produced by `argus_ast`)
+Nodes and edges are sorted, so equal input gives equal bytes.
 
-A pickled dict (trusted input only):
+## Samples
 
-```text
-{"schema_version": "1.0", "kind": "ast", "top_module": str,
- "source_files": [str], "ast": <pyverilog.vparser.ast.Source>}
-```
+One dataset is one JSON Lines file, one design version per line (`argus.dataset.Sample`).
 
-`build_cfg` also accepts a bare pyverilog `Source` node plus `top_module`. It rejects
-any other `kind` or `schema_version`. This module re-implements the check locally; it
-does **not** import `argus_ast`.
+| Field | Meaning |
+| --- | --- |
+| `id`, `dataset` | Name, and the set it belongs to: `generated`, `trusthub`, `ghost`, `clean_ip` |
+| `base` | The clean design it derives from. Splits never separate designs with the same base |
+| `family` | Coarse group for reports |
+| `files`, `top` | File name to Verilog text; top module or `null` |
+| `is_trojan`, `trojan_type` | `T1` functional change, `T2` leak, `T3` denial of service, `T4` performance |
+| `trojan_lines` | File name to 1-based lines that the Trojan added or changed |
+| `generator` | Who inserted the Trojan |
+| `meta` | Source, license, trigger and gate results |
 
-## Output - CFG document
+## Scan report
+
+`argus scan --format json`:
 
 ```json
 {
-  "schema_version": "1.0",
-  "kind": "cfg",
-  "top_module": "traffic",
-  "fsms": [
-    {
-      "signal": "traffic.state",
-      "delay_cnt": 0,
-      "states": ["0", "1", "2"],
-      "transitions": [
-        {"src": "0", "dst": "1", "condition": "(traffic_start>'d0)"},
-        {"src": "1", "dst": "2", "condition": null}
-      ]
-    }
+  "schema": "argus-scan/2.0",
+  "verdict": "suspicious",
+  "score": 0.0,
+  "threshold": 0.0,
+  "top_module": "top",
+  "model": "models/v2/model.pt",
+  "nodes": 0,
+  "lines": 0,
+  "alerts": [
+    {"rank": 1, "file": "top.v", "line": 11, "score": 0.0, "code": "...",
+     "status": "reachable_from_reset", "detail": "...", "witness": "....vcd", "conditions": []}
   ]
 }
 ```
 
-| Field | Rule |
-|---|---|
-| `fsms[].signal` | hierarchical register name, e.g. `traffic.state`. **Join key** used by the digraph module to find the same signal in the DFG |
-| `fsms[].states` | state labels as strings, numerically sorted |
-| `transitions[].src` | a declared state, or `"*"` meaning "from every state" |
-| `transitions[].dst` | always a declared state (never an edge label) |
-| `transitions[].condition` | `null` = unconditional, else a readable expression (flattened names, `.` becomes `_`) |
+`verdict` is `suspicious` or `no_finding`. The last four fields of an alert appear only with `--confirm`;
+[formal confirmation](formal.md) explains the statuses. The exit code is 0 for `no_finding`, 1 for
+`suspicious` and 2 for an error.
 
-Designs with no detected FSM produce `"fsms": []` (valid).
+## Run files
 
-`argus_cfg.validate_cfg_document(doc)` enforces all of the above; consumers should call
-an equivalent check at their boundary.
+`argus exp run` writes `results/v2/runs/<split>/<fold>/<model>/seed<k>.json.gz`: the settings, the
+library versions, the commit, the design threshold, and per tested design its score and line metrics.
+`argus exp report` computes every table from these files. The variant separator `/` in a model name
+becomes `+` in the folder name.
 
-## Graph view
+## Module names of Phase 1
 
-`CFGResult.to_networkx()` -> `DiGraph`. Node id `"{signal}::state::{state}"`
-(`kind="fsm_state"`); edges `kind="control_flow"` with `condition`.
-
-## Versioning
-
-A breaking change bumps `schema_version`'s major number; consumers must reject
-versions they do not know.
-
----
-
-<!-- from modules/dependency_digraph/CONTRACT.md -->
-# Dependency Digraph Contract (Schema 1.0)
-
-## Input Contract
-
-Accepts `cfg.json` and `dfg.json` conforming to their respective 1.0 schemas. Both must correspond to the same `top_module`.
-
-## Output Contract
-
-Emits `digraph.json`. This merges data flow and control flow dependencies into a single networkx-compatible graph structure.
-
-### Graph Rules
-* Merges all nodes from the DFG.
-* Adds `fsm_state` nodes representing FSM states.
-* Adds control dependency edges (`control_dep`) connecting:
-  * FSM state registers to signal assignments that occur in conditionals relying on them.
-  * FSM state registers to their specific FSM states.
-* Adds FSM transitions (`fsm_trans`).
-
-### Edge Kinds
-* `dataflow`: pure dataflow (inherited from DFG).
-* `control_dep`: Control dependency from FSM logic.
-* `fsm_trans`: State transition between FSM states.
-
----
-
-<!-- from modules/argus_ml/CONTRACT.md -->
-# Argus ML Contract
-
-## Input Contract
-
-This module accepts `digraph.json` (the Dependency Digraph) and transforms it into a PyTorch Geometric `Data` object to feed into the graph neural networks.
-It does not depend on any specific parsing engine (e.g., PyVerilog or Yosys).
-
-## Output Contract
-
-Emits classification probabilities (Trojan likelihood) or node embeddings for hardware intellectual property analysis.
+| Phase 1 package | Now |
+| --- | --- |
+| `argus_ast` | `argus.frontend` |
+| `argus_dfg` | `argus.graph.dfg` |
+| `argus_cfg` | `argus.graph.fsm` |
+| `argus_digraph` | `argus.graph.merge_v1` |
+| `argus_ml` | `argus.labels.wl`, `argus.features.legacy` (the network code was removed) |
+| `argus_controller` | `argus.cli`, `argus.scan` |
