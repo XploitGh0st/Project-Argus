@@ -152,7 +152,7 @@ def _multi_source_bfs(adj_csr: sp.csr_matrix, sources: list[int], num_nodes: int
         return dist
     from collections import deque
 
-    q = deque()
+    q: deque = deque()
     for s in sources:
         dist[s] = 0.0
         q.append(s)

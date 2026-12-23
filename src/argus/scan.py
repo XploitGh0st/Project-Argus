@@ -154,7 +154,7 @@ def scan(
         nterm = n.get("termtype") if isinstance(n, dict) else n.termtype
         node_info[nid] = {"type": ntype, "label": nlabel or "", "termtype": nterm or ""}
 
-    flagged = []
+    flagged: list[dict[str, Any]] = []
     for i, nid in enumerate(node_ids):
         p = float(probs[i])
         if p >= threshold:

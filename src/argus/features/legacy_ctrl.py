@@ -438,7 +438,7 @@ def tune_smoothing_alpha(
         y_train = np.concatenate(y_tr_list)
         fam_counts = {f: fam_tr_list.count(f) for f in set(fam_tr_list)}
         weights = np.array([1.0 / fam_counts[f] for f in fam_tr_list], dtype=np.float32)
-        weights = weights / np.sum(weights) * len(weights)
+        weights = weights / np.sum(weights) * len(weights)  # type: ignore[assignment]
 
         clf = HistGradientBoostingClassifier(max_iter=100, l2_regularization=1.0, random_state=seed)
         clf.fit(X_train, y_train, sample_weight=weights)

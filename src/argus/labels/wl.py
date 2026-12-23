@@ -148,7 +148,7 @@ def diff_graphs(
     inf_hashes = compute_wl_hashes(inf_nodes, inf_edges, rounds=rounds, shared_dict=shared_dict)
 
     labels: dict[str, int] = {}
-    inf_seen = collections.Counter()
+    inf_seen: collections.Counter[int] = collections.Counter()
 
     for node, h in zip(inf_nodes, inf_hashes, strict=False):
         nid, ntype, _, _ = _get_node_fields(node)
