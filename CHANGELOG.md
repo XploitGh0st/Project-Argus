@@ -7,6 +7,27 @@ recorded in the repository or from a results file produced by a script in the re
 
 ## [Unreleased]
 
+### WP9: evaluation harness
+
+#### Added
+- `argus.exp` and `argus exp run|report|relabel|llm|formal`: splits S1 to S5 with a leakage check,
+  design and line metrics with bootstrap intervals over base designs, a resumable runner, and a
+  report whose tables and hypothesis verdicts are computed from the run files.
+- `argus.detect`: the scan with the v2 network, from files to ranked lines.
+- `mkdocs.yml` and workflows for the documentation site and for releases.
+
+### WP7: fusion network
+
+#### Added
+- `argus.ml`: line nodes joined with the graph, relational layers (R-GCN with basis decomposition, and
+  typed attention in the style of HGT), focal loss, temperature scaling, checkpoints, and the
+  baselines (gradient boosting on nodes or lines, rarity ranking, random ranking).
+
+#### Deviations
+- Every code line has its own node in the network, so lines without logic also get a score. The plan
+  only scored graph nodes.
+- The layers are plain PyTorch, not PyTorch Geometric, so scanning needs one dependency less.
+
 ### WP6: line embeddings
 
 #### Added

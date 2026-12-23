@@ -73,4 +73,13 @@ and its results do not show generalization to new hosts.
 
 ## Amendments
 
-None.
+**2026-12-23, before any v2 model was trained on real data**
+
+1. **Training hosts removed.** Generated host designs that also occur in Trust-Hub, GHOST or the clean IP
+   (at least half of the token shingles shared in either direction, names ignored) are left out of every
+   split. Reason: some clean IP is also in the public corpus the hosts come from.
+2. **Form of the external designs.** S4 and S5 use the published files as they are. The same designs,
+   renamed and reformatted like the generated ones, are reported in addition and do not enter any
+   hypothesis. Reason: a difference between the two shows how much the source style matters.
+3. **H4 test set.** The alerts are those of Argus with seed 0 on infected designs of S1 and S4, all
+   datasets pooled. Reason: the original text did not name the designs.

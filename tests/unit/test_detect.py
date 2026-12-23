@@ -1,0 +1,79 @@
+"""The v2 scan with a small model trained on the repository's fixtures."""
+
+import json
+
+import pytest
+
+pytest.importorskip("torch")
+
+from argus.dataset import Sample  # noqa: E402
+from argus.detect import detect, format_report, rerank  # noqa: E402
+from argus.exp.prepare import prepare_graph  # noqa: E402
+from argus.graph.digraph import build_graph  # noqa: E402
+from argus.ml.tensors import GraphOptions  # noqa: E402
+from argus.ml.train import FusionModel, TrainConfig  # noqa: E402
+from argus.text.embed import create_embedder, embed_designs, load_embeddings  # noqa: E402
+
+CLEAN = """module m(input clk, input [7:0] d, output reg [7:0] q);
+  always @(posedge clk) q <= d;
+endmodule
+"""
+INFECTED = """module m(input clk, input [7:0] d, output reg [7:0] q);
+  wire hit;
+  assign hit = d == 8'hA7;
+  always @(posedge clk)
+    if (hit) q <= ~d;
+    else q <= d;
+endmodule
+"""
+
+
+@pytest.fixture(scope="module", params=[False, True], ids=["graph", "text"])
+def checkpoint(request, tmp_path_factory):
+    root = tmp_path_factory.mktemp("model")
+    samples = [
+        Sample(id="c", dataset="d", base="b", family="f", files={"m.v": CLEAN}, is_trojan=False),
+        Sample(id="t", dataset="d", base="b", family="f", files={"m.v": INFECTED},
+               is_trojan=True, trojan_lines={"m.v": (2, 3, 5)}, trojan_type="T1"),
+    ]  # fmt: skip
+    prepared = [prepare_graph(s, build_graph(dict(s.files))) for s in samples]
+    texts = {}
+    if request.param:
+        embed_designs([s.files for s in samples], create_embedder("hash"), root)
+        texts = {s.id: load_embeddings(s.files, "hash", root) for s in samples}
+    config = TrainConfig(dim=16, layers=2, epochs=60, patience=60, dropout=0.0, text_dim=4,
+                         options=GraphOptions(use_text=request.param))  # fmt: skip
+    model = FusionModel(config, "cpu").fit(prepared, prepared, texts)
+    return model.save(root / "m.pt", {"threshold": 0.5, "embeddings": "hash"})
+
+
+def test_detect_ranks_the_trojan_first(checkpoint):
+    report = detect({"m.v": INFECTED}, checkpoint=checkpoint, top_k=3, device="cpu")
+    assert report["alerts"][0]["line"] in (2, 3, 5)
+    assert report["alerts"][0]["code"]
+    assert len(report["alerts"]) == 3
+    json.dumps(report)
+    assert "m.v:" in format_report(report)
+
+
+def test_threshold_sets_the_verdict(checkpoint):
+    for threshold, verdict in ((0.0, "suspicious"), (1.1, "no_finding")):
+        report = detect({"m.v": CLEAN}, checkpoint=checkpoint, threshold=threshold, device="cpu")
+        assert report["verdict"] == verdict
+
+
+def test_errors(checkpoint, tmp_path):
+    with pytest.raises(FileNotFoundError):
+        detect({"m.v": CLEAN}, checkpoint=tmp_path / "none.pt")
+
+
+def test_rerank_only_demotes_what_is_proved_unreachable():
+    alerts = [
+        {"rank": 1, "status": "unreachable"},
+        {"rank": 2, "status": "unknown"},
+        {"rank": 3, "status": "reachable_from_reset"},
+    ]
+    assert [a["status"] for a in rerank(alerts)] == [
+        "unknown", "reachable_from_reset", "unreachable",
+    ]  # fmt: skip
+    assert [a["rank"] for a in rerank(alerts)] == [1, 2, 3]

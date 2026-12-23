@@ -15,6 +15,7 @@ Examples::
     argus external build                                # Trust-Hub, GHOST and clean IP samples
     argus text embed samples.jsonl --model M            # line embeddings
     argus formal check design.v --line 42               # can the condition at a line hold?
+    argus exp run configs/main.yaml                     # train and evaluate; then exp report
 
 ``parse``, ``graph dfg``, ``graph fsm`` and ``graph merge`` keep the arguments, output
 and exit codes of the former ``argus-ast``, ``argus-dfg``, ``argus-cfg`` and
@@ -261,6 +262,7 @@ def _cmd_data_checksums(args: argparse.Namespace) -> int:
 # --------------------------------------------------------------------------- parser
 def _build_parser() -> argparse.ArgumentParser:
     from argus.datagen.cli import add_cli as add_dataset
+    from argus.exp.cli import add_cli as add_exp
     from argus.external.cli import add_cli as add_external
     from argus.formal.cli import add_cli as add_formal
     from argus.labels.cli import add_cli as add_label
@@ -345,7 +347,7 @@ def _build_parser() -> argparse.ArgumentParser:
     c.add_argument("data_dir", help="dataset folder, e.g. data/trusthub")
     c.add_argument("--root", default=None, help="benchmark files (default: <data_dir>/raw)")
     c.set_defaults(func=_cmd_data_checksums)
-    for add in (add_label, add_dataset, add_external, add_text, add_formal):
+    for add in (add_label, add_dataset, add_external, add_text, add_formal, add_exp):
         add(sub)
     return ap
 
