@@ -81,6 +81,11 @@ N_FOLDS = {"S1": 1, "S2": 4, "S3": 2, "S4": 1}
 SEEDS = (0, 1, 2, 3, 4)
 
 
+# The upper limit ranks all Trojan lines first, also those without a graph node. A model that ranks
+# only nodes can therefore score higher in this column, so the row is no limit there.
+NOT_A_LIMIT = ("line_top5pct_recall_on_nodes",)
+
+
 def _competes(model: str) -> bool:
     """Whether a row is a detector, not a reference for the lower or upper limit."""
     return model not in ("random", "best-possible") and "shuffled" not in model
@@ -222,7 +227,7 @@ def _metric_rows(
         row = [_title(model)]
         for column in columns:
             cell = cells[model].get(column)
-            if cell is None:
+            if cell is None or (model == "best-possible" and column in NOT_A_LIMIT):
                 row.append("–" if cells[model] else "not measured yet")
                 continue
             text = cell.text()

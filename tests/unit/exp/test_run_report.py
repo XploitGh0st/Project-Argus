@@ -250,3 +250,17 @@ def test_embeddings_of_a_variant():
     assert embedding_model("graph-rgcn", "hash") is None
     with pytest.raises(ValueError, match="no variant"):
         embedding_model("graph-rgcn/verilog-coder", "hash")
+
+
+def test_upper_limit_has_no_value_where_a_model_can_exceed_it(config, tmp_path):
+    from argus.exp.report import LINE_COLUMNS, NOT_A_LIMIT, _metric_rows
+
+    config = replace_config(config, splits=("S1",), seeds=(0,), models=("best-possible", "hgb-62"))
+    run_experiment(config)
+    results = Results(config.results, 20)
+    limit, model = _metric_rows(results, "S1", ["best-possible", "hgb-62"], LINE_COLUMNS)
+    column = 1 + LINE_COLUMNS.index(NOT_A_LIMIT[0])
+    assert limit[column] == "–"
+    assert model[column] != "–"
+    # 5% of the 12 lines is a budget of one line, for two Trojan lines.
+    assert limit[1 + LINE_COLUMNS.index("line_top5pct_recall")].startswith("0.500")
