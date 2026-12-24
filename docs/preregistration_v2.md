@@ -122,3 +122,14 @@ and its results do not show generalization to new hosts.
     therefore show little difference between models. S4 and S5 carry the evidence.
 14. **Upper limit.** `best-possible` ranks the true Trojan lines first. It is not a model. It shows the highest
     Top-5% recall that a test set allows, which is below 1 where Trojans fill more than 5% of a design.
+
+**2026-12-24, after the external tests of the main models**
+
+15. **A failed control, and what it means.** Argus trained on shuffled labels does not pass the check on S4 Trust-Hub:
+    its line AUROC is 0.063 and its design AUROC 0.127 above the random ranking. The report keeps showing this as FAIL,
+    and the rule is not changed. The search for a leak that the plan asks for found none. Networks with random
+    weights that were never trained, and so never saw a label, are as far from chance on the same designs (design AUROC
+    0.519, line AUROC 0.559, mean of 12; the shuffled control has 0.533 and 0.558; see
+    `results/v2/untrained_control.json`). The cause is the test set: 27 of the 47 infected designs share one host, so any
+    network moves them together, and the random ranking itself is at 0.406 for designs because its score grows with length.
+    Results on Trust-Hub should be read against these values, not against 0.5.

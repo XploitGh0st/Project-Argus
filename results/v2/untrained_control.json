@@ -1,0 +1,101 @@
+{
+ "designs": 52,
+ "mean": {
+  "untrained_design_auroc": 0.5191,
+  "untrained_line_auroc": 0.5586,
+  "random_design_auroc": 0.423,
+  "random_line_auroc": 0.4977
+ },
+ "std": {
+  "untrained_design_auroc": 0.0769,
+  "untrained_line_auroc": 0.0585,
+  "random_design_auroc": 0.0505,
+  "random_line_auroc": 0.0121
+ },
+ "networks": [
+  {
+   "seed": 0,
+   "untrained_design_auroc": 0.6085,
+   "untrained_line_auroc": 0.5669,
+   "random_design_auroc": 0.4213,
+   "random_line_auroc": 0.5013
+  },
+  {
+   "seed": 1,
+   "untrained_design_auroc": 0.5021,
+   "untrained_line_auroc": 0.5785,
+   "random_design_auroc": 0.4298,
+   "random_line_auroc": 0.5123
+  },
+  {
+   "seed": 2,
+   "untrained_design_auroc": 0.4809,
+   "untrained_line_auroc": 0.6462,
+   "random_design_auroc": 0.4681,
+   "random_line_auroc": 0.4804
+  },
+  {
+   "seed": 3,
+   "untrained_design_auroc": 0.4298,
+   "untrained_line_auroc": 0.5935,
+   "random_design_auroc": 0.3702,
+   "random_line_auroc": 0.494
+  },
+  {
+   "seed": 4,
+   "untrained_design_auroc": 0.5787,
+   "untrained_line_auroc": 0.5084,
+   "random_design_auroc": 0.4553,
+   "random_line_auroc": 0.5078
+  },
+  {
+   "seed": 5,
+   "untrained_design_auroc": 0.5617,
+   "untrained_line_auroc": 0.5738,
+   "random_design_auroc": 0.3064,
+   "random_line_auroc": 0.5032
+  },
+  {
+   "seed": 6,
+   "untrained_design_auroc": 0.5234,
+   "untrained_line_auroc": 0.4396,
+   "random_design_auroc": 0.5106,
+   "random_line_auroc": 0.5026
+  },
+  {
+   "seed": 7,
+   "untrained_design_auroc": 0.5064,
+   "untrained_line_auroc": 0.5507,
+   "random_design_auroc": 0.4298,
+   "random_line_auroc": 0.4864
+  },
+  {
+   "seed": 8,
+   "untrained_design_auroc": 0.4255,
+   "untrained_line_auroc": 0.5655,
+   "random_design_auroc": 0.4,
+   "random_line_auroc": 0.4731
+  },
+  {
+   "seed": 9,
+   "untrained_design_auroc": 0.6723,
+   "untrained_line_auroc": 0.4733,
+   "random_design_auroc": 0.417,
+   "random_line_auroc": 0.5018
+  },
+  {
+   "seed": 10,
+   "untrained_design_auroc": 0.4213,
+   "untrained_line_auroc": 0.6019,
+   "random_design_auroc": 0.4298,
+   "random_line_auroc": 0.4986
+  },
+  {
+   "seed": 11,
+   "untrained_design_auroc": 0.5191,
+   "untrained_line_auroc": 0.6049,
+   "random_design_auroc": 0.4383,
+   "random_line_auroc": 0.5106
+  }
+ ]
+}
