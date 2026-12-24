@@ -32,7 +32,7 @@ pp.out
 
 # Pipeline outputs
 out/
-runs/
+/runs/
 checkpoints/
 *.pt
 *.pth
