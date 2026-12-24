@@ -35,6 +35,7 @@ out/
 /runs/
 checkpoints/
 *.pt
+!models/v2/*.pt
 *.pth
 
 # TrustHub dataset (never commit)
