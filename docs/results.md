@@ -24,4 +24,17 @@ rules were [registered before training](preregistration_v2.md).
 The rest of this page is written by `scripts/eval/update_docs.py` from `results/v2/REPORT.md`.
 
 <!-- report:begin -->
+**Interim results.** The comparison models and ablations are still in training, so the full tables and the verdicts on
+the [registered hypotheses](preregistration_v2.md) are not measured yet. Finished so far, mean ± standard
+deviation over five seeds:
+
+| Model | Generated, random split: design AUROC | Trust-Hub: design AUROC | Trust-Hub: Top-5% line recall | GHOST: design AUROC | GHOST: Top-5% line recall | Clean IP flagged |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Constant rule, no learning | 0.957 ± 0.013 | 0.736 ± 0.000 | 0.040 ± 0.000 | 0.714 ± 0.000 | 0.079 ± 0.000 | 0.257 ± 0.034 |
+| Phase 1 features, gradient boosting | 0.935 ± 0.007 | 0.668 ± 0.092 | 0.298 ± 0.037 | 0.760 ± 0.076 | 0.432 ± 0.024 | 0.146 ± 0.066 |
+| Graph network without text (`model-graph.pt`) | 0.994 ± 0.003 | 0.778 ± 0.038 | 0.254 ± 0.017 | 0.683 ± 0.016 | 0.273 ± 0.019 | 0.169 ± 0.077 |
+| **Argus** (`model.pt`) | 0.994 ± 0.003 | 0.718 ± 0.038 | 0.277 ± 0.016 | 0.738 ± 0.045 | 0.343 ± 0.036 | 0.163 ± 0.095 |
+
+Argus is close to perfect on generated Trojans of the kind it was trained on, and much weaker on real benchmarks.
+There it is not shown to beat the Phase 1 features at finding Trojan lines.
 <!-- report:end -->

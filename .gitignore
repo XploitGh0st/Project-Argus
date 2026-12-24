@@ -61,8 +61,8 @@ data/*/*.jsonl
 data/emb/
 data/llm/
 
-# Experiment runs and reproductions
-runs/
+# Experiment runs and reproductions; the small run records in results/v2/runs/ are committed
+/runs/
 
 # Trained models belong in models/ only
 *.joblib

@@ -17,6 +17,10 @@ recorded in the repository or from a results file produced by a script in the re
 - `mkdocs.yml` and workflows for the documentation site and for releases.
 - `const-compare`, a hand-written rule as a baseline, and an automatic check of the models trained on
   shuffled labels.
+- `models/v2/`: the trained networks that `argus scan` uses, with a model card.
+- `results/v2/runs/`: one record per finished run (scores and metrics, no RTL). The runs are not complete yet.
+- `results/v1_relabeled/`: Phase 1 models with exact labels (E1) on collapsed graphs. Uncollapsed graphs are not
+  measured yet.
 - `notebooks/colab/02_train.ipynb`, and `tests/test_readme.py`, which runs every command of the README.
 
 #### Changed

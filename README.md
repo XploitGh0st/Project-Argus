@@ -56,6 +56,19 @@ only sees the graph.
 ## Results
 
 <!-- results:begin -->
+**Interim results.** The comparison models and ablations are still in training, so the full tables and the verdicts on
+the [registered hypotheses](docs/preregistration_v2.md) are not measured yet. Finished so far, mean ± standard
+deviation over five seeds:
+
+| Model | Generated, random split: design AUROC | Trust-Hub: design AUROC | Trust-Hub: Top-5% line recall | GHOST: design AUROC | GHOST: Top-5% line recall | Clean IP flagged |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Constant rule, no learning | 0.957 ± 0.013 | 0.736 ± 0.000 | 0.040 ± 0.000 | 0.714 ± 0.000 | 0.079 ± 0.000 | 0.257 ± 0.034 |
+| Phase 1 features, gradient boosting | 0.935 ± 0.007 | 0.668 ± 0.092 | 0.298 ± 0.037 | 0.760 ± 0.076 | 0.432 ± 0.024 | 0.146 ± 0.066 |
+| Graph network without text (`model-graph.pt`) | 0.994 ± 0.003 | 0.778 ± 0.038 | 0.254 ± 0.017 | 0.683 ± 0.016 | 0.273 ± 0.019 | 0.169 ± 0.077 |
+| **Argus** (`model.pt`) | 0.994 ± 0.003 | 0.718 ± 0.038 | 0.277 ± 0.016 | 0.738 ± 0.045 | 0.343 ± 0.036 | 0.163 ± 0.095 |
+
+Argus is close to perfect on generated Trojans of the kind it was trained on, and much weaker on real benchmarks.
+There it is not shown to beat the Phase 1 features at finding Trojan lines.
 <!-- results:end -->
 
 ## Limits
@@ -75,13 +88,13 @@ only sees the graph.
 | WP0 Open-source restructure and reproducible baseline | Done, except the deletion of old remote branches (Step D), which needs the owner |
 | WP1 Source provenance | Done |
 | WP2 Exact labels from source diffs | Done; the label audit needs a human sign-off |
-| WP3 Honest re-baseline of Phase I models | In progress |
-| WP4 Generated Trojan dataset with a quality gate | In progress: code done, full generation running |
+| WP3 Honest re-baseline of Phase I models | In progress: collapsed graphs measured, uncollapsed graphs not measured yet |
+| WP4 Generated Trojan dataset with a quality gate | Done: 1,259 Trojans in 524 hosts; the sample audit needs a human sign-off |
 | WP5 Graph v2 | Done |
-| WP6 Line embeddings | In progress: code done; the model choice needs the generated dataset |
-| WP7 Fusion GNN | In progress: code done, training needs the generated dataset |
+| WP6 Line embeddings | Done: hashed tokens chosen on validation designs |
+| WP7 Fusion GNN | In progress: main model trained and released; `fusion-hgt` and ablations in training |
 | WP8 Formal confirmation stage | Done; the optional payload check is not implemented |
-| WP9 Evaluation harness, paper and release | In progress: harness done, runs pending |
+| WP9 Evaluation harness, paper and release | In progress: harness done, runs partly finished |
 
 Phase 1 results (`results/v1/`) are historical and were measured with wrong labels; they are not the
 performance of the current method ([details](docs/results-v1.md)).
