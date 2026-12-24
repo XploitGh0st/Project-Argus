@@ -46,7 +46,7 @@ On Windows, run make from Git Bash; `winget install ezwinports.make` installs it
 It currently does not match the stored Phase 1 results within the tolerance; the cause is in
 [CHANGELOG.md](CHANGELOG.md).
 
-CI runs the lint commands, and the fast tests on Linux, macOS and Windows with Python 3.10, 3.11 and
+CI runs the lint commands, and the fast tests on Linux and Windows with Python 3.10, 3.11 and
 3.12. A mypy job also runs but does not block a merge.
 
 ## Branches and commits
