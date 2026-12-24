@@ -27,8 +27,8 @@ S5 has clean designs only: its false-positive rate is the share flagged at the t
 | ID | Claim | Measured (Top-5% recall unless stated) | Verdict |
 | --- | ---: | ---: | ---: |
 | H1 | Fusion localizes better than text only and graph only | S2: +0.056 [+0.044, +0.069] vs. `text-net`, +0.000 [-0.003, +0.003] vs. `graph-rgcn`; S3: +0.048 [+0.037, +0.058] vs. `text-net`, -0.001 [-0.004, +0.001] vs. `graph-rgcn`; S4 Trust-Hub: +0.102 [+0.075, +0.199] vs. `text-net`, +0.023 [-0.015, +0.039] vs. `graph-rgcn` | Not supported |
-| H2 | v2 control-dependence edges help | not measured yet | not measured yet |
-| H3 | Rarity v2 helps | not measured yet | not measured yet |
+| H2 | v2 control-dependence edges help | S2: +0.002 [-0.000, +0.004] vs. `fusion-rgcn/no-cdep` | Not supported |
+| H3 | Rarity v2 helps | S2: +0.003 [+0.000, +0.005] vs. `fusion-rgcn/no-rarity` | Supported |
 | H4 | Formal checks remove false alerts and keep true triggers (top 10) | not measured yet | not measured yet |
 | H5 | A random split overstates performance | S1 0.527, S2 0.525, S3 0.524, S4 Trust-Hub 0.277 | Supported |
 | H6 | Argus beats the retrained Phase 1 model | S3: +0.115 [+0.094, +0.135] vs. `hgb-62`; S4 Trust-Hub: -0.021 [-0.042, +0.028] vs. `hgb-62` | Supported only on S3 |
@@ -490,26 +490,26 @@ Difference in Top-5% recall (paired bootstrap)
 
 | Comparison | S1 | S2 | S3 | S4-trusthub | S4-ghost |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Argus fusion R-GCN − Argus fusion R-GCN, no-cdep | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, cdep-v1 | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, no-rarity | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, no-struct | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, untyped | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, no-messages | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
+| Argus fusion R-GCN − Argus fusion R-GCN, no-cdep | not measured yet | +0.002 [-0.000, +0.004] | not measured yet | +0.002 [-0.033, +0.015] | +0.014 [+0.011, +0.017] |
+| Argus fusion R-GCN − Argus fusion R-GCN, cdep-v1 | not measured yet | +0.000 [-0.001, +0.001] | not measured yet | +0.009 [-0.021, +0.025] | -0.004 [-0.031, +0.031] |
+| Argus fusion R-GCN − Argus fusion R-GCN, no-rarity | not measured yet | +0.003 [+0.000, +0.005] | not measured yet | +0.011 [-0.022, +0.028] | -0.003 [-0.043, +0.014] |
+| Argus fusion R-GCN − Argus fusion R-GCN, no-struct | not measured yet | +0.000 [-0.001, +0.002] | not measured yet | -0.007 [-0.044, +0.015] | +0.032 [-0.005, +0.060] |
+| Argus fusion R-GCN − Argus fusion R-GCN, untyped | not measured yet | +0.001 [-0.001, +0.003] | not measured yet | +0.012 [-0.005, +0.025] | +0.062 [+0.049, +0.076] |
+| Argus fusion R-GCN − Argus fusion R-GCN, no-messages | not measured yet | +0.052 [+0.041, +0.063] | not measured yet | +0.054 [+0.043, +0.096] | +0.036 [+0.013, +0.068] |
 
 Hashed tokens against a code language model as line embeddings, Top-5% recall
 
 | Comparison | S1 | S2 | S3 | S4-trusthub | S4-ghost |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Text only: HGB on line embeddings − Text only: HGB on line embeddings, verilog-coder | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, verilog-coder | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
+| Text only: HGB on line embeddings − Text only: HGB on line embeddings, verilog-coder | not measured yet | +0.008 [-0.002, +0.018] | not measured yet | -0.050 [-0.344, -0.007] | -0.016 [-0.115, +0.043] |
+| Argus fusion R-GCN − Argus fusion R-GCN, verilog-coder | not measured yet | +0.000 [-0.002, +0.002] | not measured yet | -0.001 [-0.149, +0.021] | -0.003 [-0.056, +0.062] |
 
 Hashed tokens against a code language model as line embeddings, AUROC
 
 | Comparison | S1 | S2 | S3 | S4-trusthub | S4-ghost |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Text only: HGB on line embeddings − Text only: HGB on line embeddings, verilog-coder | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
-| Argus fusion R-GCN − Argus fusion R-GCN, verilog-coder | not measured yet | not measured yet | not measured yet | not measured yet | not measured yet |
+| Text only: HGB on line embeddings − Text only: HGB on line embeddings, verilog-coder | not measured yet | -0.013 [-0.024, -0.003] | not measured yet | -0.107 [-0.272, +0.060] | -0.055 [-0.200, +0.150] |
+| Argus fusion R-GCN − Argus fusion R-GCN, verilog-coder | not measured yet | -0.001 [-0.004, +0.002] | not measured yet | +0.067 [-0.106, +0.214] | +0.062 [+0.062, +0.200] |
 
 ## E5: effect of the formal stage on the alerts
 

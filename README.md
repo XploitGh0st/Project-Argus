@@ -72,8 +72,9 @@ only sees the graph.
 
 ## Results
 
-All main models are finished, with five seeds each. The ablations, the baseline with a prompted language model and
-the effect of the formal stage are not measured yet, so H2, H3 and H4 are open. On generated Trojans the networks are
+All main models and the ablations are finished, with five seeds each. The baseline with a prompted language model and
+the effect of the formal stage are not measured yet, so H4 is open. H3 is supported by the registered rule, but the effect
+of rarity is very small. On generated Trojans the networks are
 close to the upper limit, but a hand-written rule already detects most infected designs there. The external tests, S4 and S5, are the ones that
 matter, and Argus does not clearly beat the simpler models on them.
 
@@ -104,8 +105,8 @@ S5 has clean designs only: its false-positive rate is the share flagged at the t
 | ID | Claim | Measured (Top-5% recall unless stated) | Verdict |
 | --- | ---: | ---: | ---: |
 | H1 | Fusion localizes better than text only and graph only | S2: +0.056 [+0.044, +0.069] vs. `text-net`, +0.000 [-0.003, +0.003] vs. `graph-rgcn`; S3: +0.048 [+0.037, +0.058] vs. `text-net`, -0.001 [-0.004, +0.001] vs. `graph-rgcn`; S4 Trust-Hub: +0.102 [+0.075, +0.199] vs. `text-net`, +0.023 [-0.015, +0.039] vs. `graph-rgcn` | Not supported |
-| H2 | v2 control-dependence edges help | not measured yet | not measured yet |
-| H3 | Rarity v2 helps | not measured yet | not measured yet |
+| H2 | v2 control-dependence edges help | S2: +0.002 [-0.000, +0.004] vs. `fusion-rgcn/no-cdep` | Not supported |
+| H3 | Rarity v2 helps | S2: +0.003 [+0.000, +0.005] vs. `fusion-rgcn/no-rarity` | Supported |
 | H4 | Formal checks remove false alerts and keep true triggers (top 10) | not measured yet | not measured yet |
 | H5 | A random split overstates performance | S1 0.527, S2 0.525, S3 0.524, S4 Trust-Hub 0.277 | Supported |
 | H6 | Argus beats the retrained Phase 1 model | S3: +0.115 [+0.094, +0.135] vs. `hgb-62`; S4 Trust-Hub: -0.021 [-0.042, +0.028] vs. `hgb-62` | Supported only on S3 |
@@ -133,9 +134,9 @@ S5 has clean designs only: its false-positive rate is the share flagged at the t
 | WP4 Generated Trojan dataset with a quality gate | Done: 1,259 Trojans in 524 hosts; the sample audit needs a human sign-off |
 | WP5 Graph v2 | Done |
 | WP6 Line embeddings | Done: hashed tokens chosen on validation designs |
-| WP7 Fusion GNN | In progress: main model released, `fusion-hgt` trained; ablations in training |
+| WP7 Fusion GNN | Done: main model released, `fusion-hgt` and all ablations trained |
 | WP8 Formal confirmation stage | Done; the optional payload check is not implemented |
-| WP9 Evaluation harness, paper and release | In progress: harness and main models done; ablations, language-model baseline and formal stage not measured yet |
+| WP9 Evaluation harness, paper and release | In progress: harness, main models and ablations done; language-model baseline and formal stage not measured yet |
 
 Phase 1 results (`results/v1/`) are historical and were measured with wrong labels; they are not the
 performance of the current method ([details](docs/results-v1.md)).

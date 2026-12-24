@@ -18,9 +18,9 @@ recorded in the repository or from a results file produced by a script in the re
 - `const-compare`, a hand-written rule as a baseline, and an automatic check of the models trained on
   shuffled labels.
 - `models/v2/`: the trained networks that `argus scan` uses, with a model card.
-- `results/v2/runs/`: one record per finished run (scores and metrics, no RTL). All main models are complete, the
-  ablations are not.
-- `results/v2/REPORT.md`, `matrix.csv`, `matrix.json` and two figures: results of the main models. The ablations, the
+- `results/v2/runs/`: one record per finished run (scores and metrics, no RTL). All main models and ablations are
+  complete.
+- `results/v2/REPORT.md`, `matrix.csv`, `matrix.json` and figures: results of the main models and the ablations. The
   language-model baseline and the formal stage are not measured yet.
 - `scripts/eval/untrained_control.py`: how far from chance untrained networks are on Trust-Hub. It explains why the
   shuffled-label control fails there; the report still shows the control as failed.
