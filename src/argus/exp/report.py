@@ -358,6 +358,23 @@ def _headline_rows(results: Results, models: Sequence[str]) -> list[list[str]]:
     return rows
 
 
+def _untrained_note(path: Path) -> list[str]:
+    """How far from chance untrained networks are (``scripts/eval/untrained_control.py``)."""
+    if not path.is_file():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    cell = {k: f"{doc['mean'][k]:.3f} ± {doc['std'][k]:.3f}" for k in doc["mean"]}
+    return [
+        f"For comparison, {len(doc['networks'])} networks with random weights that never saw a "
+        f"label reach on S4 Trust-Hub a line AUROC of {cell['untrained_line_auroc']} and a design "
+        f"AUROC of {cell['untrained_design_auroc']}; the random ranking has "
+        f"{cell['random_line_auroc']} and {cell['random_design_auroc']} there. A control that is "
+        "this far from the random ranking does not show a leak on that test set (amendment 15 of "
+        "the pre-registration).",
+        "",
+    ]
+
+
 MAIN_MODELS = (
     "random", "const-compare", "rarity", "llm-prompt", "hgb-62", "rgcn-62", "hgb-v2",
     "text-hgb", "text-net", "graph-rgcn", "fusion-hgb", "fusion-rgcn", "fusion-hgt",
@@ -419,6 +436,7 @@ def write_report(
         ["Model", "Test set", "Line AUROC minus random", "Design AUROC minus random", "Result"],
         controls(results, (f"{best}/shuffled", "hgb-62/shuffled")),
     )
+    text += _untrained_note(out / "untrained_control.json")
     for test, (split, _, title) in TESTS.items():
         text += [f"## {title}", "", _counts(results, test, best), ""]
         models = [m for m in MAIN_MODELS if (split, m) in results.runs]

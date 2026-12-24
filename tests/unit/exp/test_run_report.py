@@ -264,3 +264,17 @@ def test_upper_limit_has_no_value_where_a_model_can_exceed_it(config, tmp_path):
     assert model[column] != "–"
     # 5% of the 12 lines is a budget of one line, for two Trojan lines.
     assert limit[1 + LINE_COLUMNS.index("line_top5pct_recall")].startswith("0.500")
+
+
+def test_untrained_networks_are_named_below_the_controls(tmp_path):
+    from argus.exp.report import _untrained_note
+
+    path = tmp_path / "untrained_control.json"
+    assert _untrained_note(path) == []
+    names = ("untrained_line_auroc", "untrained_design_auroc", "random_line_auroc")
+    values = {**dict.fromkeys(names, 0.25), "random_design_auroc": 0.75}
+    path.write_text(json.dumps({"mean": values, "std": values, "networks": [{}, {}]}))
+    note = _untrained_note(path)[0]
+    assert "2 networks" in note
+    assert "0.250 ± 0.250" in note
+    assert "0.750" in note
