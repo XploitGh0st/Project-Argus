@@ -1,0 +1,13 @@
+$ argus scan tests/fixtures/verilog/trojan_trigger.v --top-k 3 --confirm
+top module : trojan_demo (8 lines, 14 nodes)
+verdict    : suspicious (score 0.6915, threshold 0.5716)
+
+Most suspicious lines:
+  1. 1.0000  trojan_trigger.v:4  [unknown]
+       wire trojan_active;
+  2. 1.0000  trojan_trigger.v:11  [reachable_under_abstraction]
+       assign trojan_active = (trigger_cnt == 16'hBEEF);
+  3. 1.0000  trojan_trigger.v:12  [reachable_under_abstraction]
+       assign out = trojan_active ? ~data : data;
+
+A ranking is a hint for a reviewer, not proof of a Trojan or of its absence.

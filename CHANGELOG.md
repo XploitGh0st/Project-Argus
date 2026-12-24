@@ -18,7 +18,12 @@ recorded in the repository or from a results file produced by a script in the re
 - `const-compare`, a hand-written rule as a baseline, and an automatic check of the models trained on
   shuffled labels.
 - `models/v2/`: the trained networks that `argus scan` uses, with a model card.
-- `results/v2/runs/`: one record per finished run (scores and metrics, no RTL). The runs are not complete yet.
+- `results/v2/runs/`: one record per finished run (scores and metrics, no RTL). All main models are complete, the
+  ablations are not.
+- `results/v2/REPORT.md`, `matrix.csv`, `matrix.json` and two figures: results of the main models. The ablations, the
+  language-model baseline and the formal stage are not measured yet.
+- `scripts/eval/untrained_control.py`: how far from chance untrained networks are on Trust-Hub. It explains why the
+  shuffled-label control fails there; the report still shows the control as failed.
 - `results/v1_relabeled/`: Phase 1 models with exact labels (E1) on collapsed graphs. Uncollapsed graphs are not
   measured yet.
 - `notebooks/colab/02_train.ipynb`, and `tests/test_readme.py`, which runs every command of the README.
